@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מאגורה לאקזיט</title>
+<meta name="claude:search" content="משחק טייקון ישראלי בעברית לטלפון. מחליקים מטבעות ושטרות, פותחים 17 עסקים, משקיעים בנדל״ן, במניות, בקריפטו ובקבוצות כדורגל, עוברים מאוהל במעברה עד אחוזה בקיסריה ומאופניים עד מכונית ספורט, עם משימות יומיות וחגים. Hebrew idle tycoon game: swipe shekels, illustrated Israeli streets, home upgrades, friends table.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17212b;--sub:#4f5b66;--sign:#0f4c9c;--tag:#ffdf3d;--red:#c9202b;--line:#d8dcdf;--grn:#0b6b42}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#33383d;color:var(--ink);font:500 16px/1.35 Heebo,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#app{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden}
+h2,h3,p{margin:0}h2,h3,.big{font-weight:900}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid #17212b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div id="app">
+<style>
+#hud{flex:none;position:relative;background:var(--sign);color:#fff;padding:11px 66px 9px;text-align:center;z-index:2;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff}
+#cash{font-weight:900;font-size:clamp(26px,8vw,40px);line-height:1.1;white-space:nowrap;letter-spacing:-.5px}#cash.neg{color:#ffd0c9}#cash.lg{font-size:clamp(21px,6vw,34px);line-height:1.45}
+#rate{overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:700;min-height:19px;white-space:nowrap;margin-inline:-10px}
+#info,#gg{position:absolute;top:50%;margin-top:-22px;height:44px;border-radius:7px;background:#fff;color:var(--ink);font-weight:900}
+#info{right:13px;width:44px;font-size:21px}#gg{left:13px;padding:0 8px;display:flex;align-items:center;gap:4px;font-size:17px}#gg svg{width:17px;height:21px}
+#money{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#8cc4df;cursor:grab}
+#cam{position:absolute;inset:-2.5%;animation:sway 9s ease-in-out infinite alternate;will-change:transform}#cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:92% 30%;pointer-events:none}#cam img:not([src]){display:none}#bgi{transition:opacity .5s}
+@keyframes sway{0%{transform:translate(-.7%,-.35%) scale(1)}50%{transform:translate(.4%,.3%) scale(1.012)}100%{transform:translate(.8%,-.2%) scale(1.004)}}
+#mvl{position:absolute;inset:0;pointer-events:none}.mv{position:absolute;inset:0;will-change:transform,opacity;opacity:0}#cam .mv img{opacity:0}#cam .mv img.on{opacity:1}.nite .mv{filter:brightness(.56) saturate(1.05)}.dusk .mv{filter:sepia(.3) saturate(1.25) brightness(.8)}
+#shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,#0007);pointer-events:none}
+#chips{position:absolute;top:8px;inset-inline:10px;display:flex;gap:8px;z-index:3}
+#chips button{flex:1;background:#fff;border-radius:6px;padding:6px 10px;text-align:start;font-size:13px;font-weight:700;line-height:1.25;min-height:50px;box-shadow:0 1px 3px #0005}
+#chips #bill{background:#fdf6d8}
+#chips b{display:block;font-size:15px;font-weight:900;white-space:nowrap}
+.pb{height:22px;border-radius:4px;background:#e1e5e8;position:relative;overflow:hidden;margin:4px 0;font-size:13px}
+.pb u{position:absolute;inset:0;background:#7cc49a;transform-origin:100% 0;transform:scaleX(0)}
+.pb s{position:absolute;inset:0;text-decoration:none;text-align:center;line-height:22px;font-weight:700;white-space:nowrap}
+#chips .pb{height:6px;margin:4px 0 0}#chips .pb u{background:var(--grn)}#chips #bill u{background:var(--red)}
+.sg{position:absolute;z-index:2;left:12px;top:72px;background:var(--sign);color:#fff;border-radius:6px;padding:5px 11px;text-align:center;font-size:13px;line-height:1.2;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--sign),inset 0 0 0 3px #fff,0 1px 3px #0006;pointer-events:none}
+.sg b{display:block;font-size:17px;font-weight:900}.sg span{display:block}
+#day{position:absolute;z-index:3;top:72px;right:10px;min-height:44px;background:var(--ink);color:#fff;border-radius:6px;padding:5px 11px;font-weight:700;font-size:14px}#day.rdy{background:var(--red)}
+#hb{position:absolute;z-index:2;top:124px;right:10px;display:none;align-items:center;gap:6px;background:#fff;border-radius:6px;padding:4px 9px;font-weight:900;font-size:14px;box-shadow:0 1px 3px #0005;pointer-events:none}#hb svg{width:26px;height:26px}
+#stack,#hand{position:absolute;left:50%;bottom:-2%;width:min(104vw,58vh,520px);aspect-ratio:860/740;transform:translateX(-50%)}
+#hand{pointer-events:none;z-index:5;animation:hold 3.4s ease-in-out infinite alternate}@keyframes hold{to{transform:translate(-50%,3px)}}
+.nite #stack,.nite #hand{filter:brightness(.8) saturate(.9)}.dusk #vei,.dusk #hoi{filter:sepia(.3) saturate(1.25) brightness(.8)}.nite #vei{filter:brightness(.56) saturate(1.05)}.nite #hoi{filter:brightness(.75) saturate(1.1)}
+#cu{position:absolute;z-index:6;left:10px;bottom:12px;display:none;background:var(--tag);border:2px solid var(--ink);border-radius:6px;min-height:50px;padding:5px 12px;font-weight:900;font-size:14px;line-height:1.2;text-align:start;white-space:pre-line;animation:nud .7s ease-in-out infinite alternate}
+
+#stack>div{position:absolute;inset:0}#stack img,.fl img{width:100%;height:100%;display:block;-webkit-user-drag:none}
+.un{pointer-events:none}#stack .un{transform-origin:50% 60%}.fl{position:absolute;pointer-events:none;z-index:4}.fl svg{width:100%;height:100%}
+#stack.gold .top{filter:drop-shadow(0 0 10px #fff)}
+#hint{position:absolute;bottom:47%;inset-inline:0;text-align:center;pointer-events:none;z-index:5}
+#hint span{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:18px;padding:8px 16px;border-radius:8px;animation:nud .8s ease-in-out infinite alternate}
+@keyframes nud{to{transform:translateY(-12px)}}
+#combo,#boost{position:absolute;bottom:12px;z-index:3;padding:4px 10px;border-radius:6px;visibility:hidden;pointer-events:none;font-weight:900}
+#combo{right:10px;bottom:auto!important;top:178px;font-size:18px;color:#fff;background:var(--red)}#boost{left:10px;bottom:74px!important;font-size:14px;background:var(--tag)}
+.txt{position:absolute;pointer-events:none;z-index:5;font-weight:900;font-size:23px;color:#0b3d25;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff;animation:up .8s ease-out forwards;white-space:nowrap}
+@keyframes up{to{transform:translateY(-90px);opacity:0}}
+#pita{position:absolute;width:70px;height:70px;display:none;z-index:6;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-9px) rotate(8deg)}}
+</style>
+<header id="hud"><div id="cash">0 ₪</div><div id="rate"></div>
+<button id="info" aria-label="הסבר, הישגים והגדרות">?</button><button id="gg" aria-label="גוגואים"></button></header>
+<section id="money" aria-label="מסך השקלים">
+<div id="cam"><img id="bgi" alt=""><img id="hoi" alt=""><div id="mvl"></div><img id="vei" alt=""></div><div id="shade"></div>
+<div id="sgn"></div>
+<div id="chips"><button id="goal"></button><button id="bill"></button></div>
+<button id="day"></button><div id="hb"></div>
+<button id="cu"></button>
+<div id="stack"><div class="un"></div><div class="top"></div></div><img id="hand" src="img/H.webp" alt="">
+<div id="hint"><span>להחליק את הכסף למעלה</span></div>
+<div id="boost"></div><div id="combo"></div>
+<button id="pita" aria-label="פיתת זהב"><svg viewBox="0 0 60 60"><path d="M6 24a24 24 0 0 0 48 0z" fill="#ffc928"/><path d="M6 24a24 24 0 0 0 24 24V24z" fill="#ffdf70"/><path d="M4 25q6-9 12-3 6-9 13-2 7-8 13-1 8-6 14 6z" fill="#53a63a"/><circle cx="20" cy="17" r="8" fill="#8a5420"/><circle cx="35" cy="14" r="9" fill="#a0652a"/><circle cx="46" cy="20" r="5" fill="#e0402f"/></svg></button>
+</section>
+<style>
+#panel{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:20px;background:#fff}
+#sub,#qty{display:none;gap:6px;padding:8px 12px;flex:none;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+#sub button,#qty button{flex:none;min-width:48px;height:44px;border-radius:6px;font-weight:700;background:#e9edf0;padding:0 12px;position:relative}
+#sub button[aria-pressed=true]{background:var(--sign);color:#fff}#qty button[aria-pressed=true]{background:var(--ink);color:#fff}
+#qty{align-items:center;padding-block:5px}#qty span{margin-inline-end:auto;font-size:14px;color:var(--sub)}#qty button{height:44px}
+.row{display:grid;grid-template-columns:90px minmax(0,1fr) 110px;gap:9px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.row.two{grid-template-columns:minmax(0,1fr) 116px}
+.row h3,.card h3{font-size:18px;line-height:1.15}.row p,.card p{font-size:14px;color:var(--sub);line-height:1.3}
+.pic{position:relative;width:90px;height:82px}.pic svg{width:100%;height:100%;display:block}.pic.c svg{border-radius:0}
+.pic b{position:absolute;bottom:-3px;right:-3px;background:var(--ink);color:#fff;border-radius:5px;padding:0 7px;font-size:14px}
+.spd{position:absolute;top:-3px;left:-3px;font-style:normal;font-weight:900;font-size:13px;line-height:1.35;background:var(--tag);color:var(--ink);border:1.5px solid var(--ink);border-radius:5px;padding:0 5px}
+.off .pic svg{filter:grayscale(1) opacity(.55)}
+.buy{min-height:54px;width:100%;border-radius:4px;background:var(--tag);border:2px solid #17212b;color:#17212b;font-weight:900;font-size:14px;letter-spacing:-.2px;line-height:1.2;padding:4px 2px;white-space:pre-line}
+.buy:active{transform:scale(.97)}
+.buy:disabled{background:#eceff1;border-color:#c5ccd1;color:#5a6670;cursor:default}
+.go{background:#fff}.grn{background:var(--grn);color:#fff;border-color:#06472b}.rd{background:var(--red);color:#fff;border-color:#8d121b}
+.card{padding:13px 12px;border-bottom:1px solid var(--line)}
+.card .tp{display:grid;grid-template-columns:104px 1fr;gap:12px}.card .tp>img{display:block}.pic img{width:100%;height:100%;object-fit:contain;display:block}.off .pic img{filter:grayscale(1) opacity(.55)}.card .tp>svg{width:104px;height:84px}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.card .up{color:var(--grn);font-weight:700}.card .dn{color:#b01a24;font-weight:700}
+.pad{padding:15px 12px}.pad p{margin:7px 0}.pad h2{font-size:25px;line-height:1.1}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.stat div{border-top:3px solid var(--sign);padding-top:5px;font-size:15px}.stat .big{display:block;font-size:21px;white-space:nowrap}
+.room{position:relative;aspect-ratio:800/548;overflow:hidden;background:#cfe1e8}.room img{position:absolute;inset:0;width:100%;height:100%;display:block}.room .wn{inset:2% 20% auto;width:60%;height:62%;object-fit:cover;object-position:60% 42%}.room.nt img:not(.wn){filter:brightness(.74) sepia(.12)}
+#rm{position:relative;border-bottom:4px solid var(--ink)}#rm>svg{display:block;width:100%}#rm .sg{left:auto;right:10px;top:10px}
+#chart{height:150px;background:#101820;direction:ltr;border-radius:6px;margin:10px 0}#chart svg{width:100%;height:100%;display:block}
+.chs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.chs .buy{min-height:64px}.tk{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.tk b{font-weight:900;text-align:center}.tk.ok{background:#eaf5ee}.tk .pb{height:8px;margin-bottom:0}
+.nos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.nos div{border:2px solid var(--line);border-radius:4px;padding:8px 5px;text-align:center;font-size:14px;line-height:1.2;min-height:56px;display:grid;place-items:center;color:#5f6b74}.nos .on{border-color:var(--ink);background:var(--tag);color:var(--ink);font-weight:700}
+.crd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px}.wide{grid-column:1/-1;color:var(--sub)}.cd{border:2px solid var(--ink);border-radius:6px;padding:7px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13px;line-height:1.2}.cd>b{font-size:16px;margin-top:5px}.cd>span:not(.fc){min-height:32px;color:var(--sub)}.cd em{font-style:normal;font-weight:900;margin:3px 0 6px}.cd .buy{margin-top:auto;min-height:44px}
+.fc{display:block;width:100%;aspect-ratio:1;border-radius:5px;overflow:hidden;background:#cfe1e8}.fc img{width:100%;height:100%;display:block;object-fit:cover}.q1{background:#8fbdf0}.q2{background:#ffd84a}.t0{color:var(--sub)}.t1{color:#0f4c9c}.t2{color:#8a5a00}
+.sh{display:grid;grid-template-columns:66px minmax(0,1fr) 100px;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.sh h3{font-size:18px;line-height:1.15}.sh p{font-size:14px;color:var(--sub);line-height:1.25}.sh .pwr{color:var(--grn);font-weight:700}.slot{width:66px}.add{display:grid;place-items:center;font-size:30px;font-weight:900;background:#fff;border:2px dashed #7b8790;color:var(--sub)}.okk{text-align:center;color:var(--grn);font-weight:900}
+.alb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px 16px}.alb button{font-size:14px;line-height:1.2;text-align:center}.alb b{display:block;margin-top:3px}.alb i{font-style:normal;font-size:13px;color:var(--sub);white-space:nowrap}.lk .fc img,.spc .lk img{filter:brightness(0) opacity(.45)}
+.spc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.spc>div{border:2px solid var(--line);border-radius:6px;padding:8px;text-align:center;font-size:14px;line-height:1.25}.spc img{width:100%;aspect-ratio:86/70;object-fit:contain;display:block}.spc b{display:block;font-size:16px;font-weight:900}.spc p{margin:5px 0}.spc em{font-style:normal;font-weight:700;color:var(--grn)}.spc .lk em{color:var(--sub)}.spc span{color:var(--sub)}
+.big1{width:150px;margin:0 auto 10px}.pk button{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;width:100%;text-align:start;font-size:14px}.pk span:not(.fc) b{display:block;font-size:16px}
+.fld{display:block;width:100%;min-height:48px;border:2px solid var(--ink);border-radius:4px;padding:8px 10px;font-size:16px;margin:6px 0 10px;background:#fff}
+textarea.fld{min-height:74px;resize:none}
+.lb{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:11px 12px;border-bottom:1px solid var(--line);align-items:center}
+.lb b{font-weight:900}.lb i{font-style:normal;font-weight:900;font-size:20px;color:var(--sign)}.lb span{display:block;font-size:13px;color:var(--sub)}.lb.me{background:#fff7c9}
+#coach{display:none;flex:none;width:100%;min-height:46px;background:var(--grn);color:#fff;font-weight:700;font-size:15px;padding:7px 12px;text-align:center}
+nav button.pt{animation:pt .7s ease-in-out infinite alternate}@keyframes pt{to{background:var(--grn)}}
+#panel>*{animation:inn .22s ease-out}@keyframes inn{from{opacity:.3;transform:translateY(8px)}}
+#msg{display:none;flex:none;align-items:center;gap:10px;width:100%;min-height:50px;background:var(--tag);padding:7px 12px;text-align:start;font-weight:700;border-top:2px solid var(--ink)}
+#msg b{margin-inline-start:auto;background:var(--ink);color:#fff;padding:6px 12px;border-radius:5px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:#2b3035;color:#fff;flex:none}
+nav button{height:62px;font-size:14px;font-weight:700;position:relative;display:grid;place-items:center;align-content:center;gap:2px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+nav button[aria-selected=true]{background:var(--sign)}
+nav button:focus-visible{outline-color:#fff;outline-offset:-5px}
+nav i,#sub i{position:absolute;top:6px;left:12px;width:10px;height:10px;border-radius:50%;background:var(--tag);display:none}#sub i{left:3px;top:3px;background:var(--red)}
+</style>
+<div id="sub"></div>
+<div id="qty"><span>כמה לקנות בכל פעם</span><button data-q="1">1</button><button data-q="10">10</button><button data-q="0">מקס׳</button></div>
+<main id="panel" hidden></main>
+<button id="coach"></button>
+<button id="msg"><span id="msgt"></span><b>לפתוח</b></button>
+<nav role="tablist">
+<button role="tab" data-tab="cash"><svg viewBox="0 0 24 24"><path d="M2 7h20v11H2z"/><circle cx="12" cy="12.500" r="2.500"/></svg>שקלים</button>
+<button role="tab" data-tab="biz"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>עסקים<i></i></button>
+<button role="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>הבית<i></i></button>
+<button role="tab" data-tab="inv"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 15l5-5 4 3 7-8M15 5h5v5"/></svg>השקעות<i></i></button>
+<button role="tab" data-tab="more"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM2 5h20v4H2zM12 5v15M12 5q-6-5-7 0M12 5q6-5 7 0"/></svg>עוד<i></i></button>
+</nav>
+<style>
+#toast{position:absolute;bottom:84px;inset-inline:16px;background:var(--ink);color:#fff;border-radius:7px;padding:12px 16px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:8;font-weight:700}
+#ov{position:absolute;inset:0;background:#0b131ab8;display:none;place-items:center;padding:18px;z-index:9;overflow:auto}
+#dlg{background:#fff;border-radius:8px;padding:22px 18px 18px;width:100%;max-width:420px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--sign)}
+#dlg h2{font-size:25px;line-height:1.15}#dlg p{margin:10px 0 14px;font-size:17px}#dlg .buy{font-size:16px;margin-top:9px;display:block}
+#dlg ul{margin:0;padding:0;list-style:none;max-height:32vh;overflow:auto}#dlg li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}#dlg li.no{color:#5f6b74}
+#dlg .ln{display:flex;justify-content:space-between;gap:10px}#dlg .lk{width:100%;min-height:44px;text-decoration:underline}
+</style>
+<div id="toast" role="status"></div>
+<div id="ov"><div id="dlg" role="dialog" aria-modal="true"></div></div>
+</div>
+<script id="core">
+@@core@@
+</script>
+<script>
+{
+@@p_fmt@@
+@@art@@
+@@p_gog@@
+const IM=n=>`img/${n}.webp`;
+const CK=k=>k<6?'C'+k:'N'+[20,50,100,200][k-6];
+const wm=new Set();const warm=n=>{if(!wm.has(n)){wm.add(n);new Image().src=IM(n)}};
+@@p_sound@@
+/* ===== תצוגה ===== */
+let tab='cash',key='',pk='',sk='',cm='',gold=0,gT=0,bt=null,bh=[],lbw=0;
+const SUB={biz:[['biz','העסקים'],['mng','מנהלים'],['upg','שדרוגים']],home:[['home','הבית'],['car','כלי רכב']],inv:[['est','נדל״ן'],['stk','מניות'],['cry','קריפטו'],['fc','כדורגל'],['bin','בינארי']],more:[['day','משימות'],['exit','אקזיט'],['bat','קרב שבועי'],['gog','גוגואים'],['alb','אלבום'],['frn','טבלה'],['hol','חגים'],['bak','גיבוי']]},cur={biz:'biz',home:'home',inv:'est',more:'day'};
+const vis=()=>BIZ.map((_,i)=>i).filter(i=>i===0||S.u[i]||S.u[i-1]);
+const ups=()=>{const a=[];if(COINS[S.coin+1])a.push({c:COINS[S.coin+1][1],lk:!coinOk(),a:'coin',i:0,h:COINS[S.coin+1][2],p:coinOk()?'כל החלקה במסך השקלים שווה יותר':`נפתח כשיש לך ${COINS[S.coin+1][3]} סוגי עסקים. כרגע: ${kinds()}`,s:coinSvg(S.coin+1,'q')});
+ BIZ.forEach((b,i)=>{if(!S.u[i])return;if(S.up[i]<3)a.push({c:upC(i),a:'upg',i,h:UPS[i][S.up[i]],p:`${b.n}: הכנסה כפולה`,s:PIC[i]})});return a.sort((x,y)=>x.c-y.c)};
+const view=()=>SUB[tab]?cur[tab]:tab;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const mkRows=k=>MK.map((m,i)=>m.k!==k?'':`<div class="card" id="m${i}"><div class="hd"><h3>${m.n}</h3><b class="pr"></b></div><p>${m.t}</p><div class="sp"></div><p class="ow"></p><div class="bt"><button class="buy" data-a="mb1" data-i="${i}"></button><button class="buy" data-a="mb5" data-i="${i}"></button><button class="buy go" data-a="msell" data-i="${i}">למכור הכול</button></div></div>`).join('');
+const eVis=k=>k<2||S.e[k].u||S.run>=EST[k].p*.4;
+const KN={inc:'הכנסות החנות עולות',all:'כל ההכנסות עולות',bill:'חשבונות החנות יורדים',cost:'מחיר יחידה בחנות יורד',gog:'הסיכוי לגוגו עולה',prot:'ההמתנה לפרוטקציה מתקצרת',bad:'ההפסדים מאירועים יורדים'};
+const pwT=(x,d=1)=>{const k=TEAM[x].k,m={bill:1,cost:.6,prot:.8,bad:.9}[k]||99;return `${KN[k]} ב-${Math.round(Math.min(m,pw(x)*d)*100)}%`};
+const face=x=>`<span class="fc q${TEAM[x].q}"><img src="${IM('m'+x)}" alt=""></span>`;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const T={
+ mng(){return `<div class="pad" style="padding-bottom:6px"><h2>לוח דרושים</h2><p id="bdt"></p></div><div class="crd">${S.bd.c.map(x=>`<div class="cd">${face(x)}<b>${TEAM[x].n}</b><span>${TEAM[x].r}</span><em class="t${TEAM[x].q}">${S.st[x]?'לרמה '+(S.st[x]+1):QN[TEAM[x].q]}</em><button class="buy" data-a="hire" data-i="${x}" data-c="${stC(x)}">${f(stC(x))}</button></div>`).join('')||'<p class="wide">אין כרגע מועמדים בלוח.</p>'}</div><div class="pad" style="padding-block:10px 0"><button class="buy go" data-a="redeal" data-i="0" id="rdl">מועמדים חדשים עכשיו · 3 גוגואים</button></div>
+ <div class="pad" style="padding-bottom:4px"><h2 style="font-size:22px">החנויות שלי</h2><p>מנהל קבוע מפעיל את החנות. לצידו אפשר לשבץ מישהו מהאוסף, שמביא איתו כוח. בחנות האהובה עליו הכוח כפול.</p></div>`+(BIZ.map((b,i)=>!S.u[i]?'':`<div class="sh"><button class="slot" data-a="slot" data-i="${i}" aria-label="לשבץ מנהל ב${b.n}">${S.as[i]>=0?face(S.as[i]):'<span class="fc add">+</span>'}</button><div><h3>${b.n}</h3><p>${S.mg[i]?`${b.m}: ${b.mt}`:'אין מנהל קבוע'}</p>${S.as[i]>=0?`<p class="pwr">${TEAM[S.as[i]].n}: ${pwT(S.as[i],TEAM[S.as[i]].f===i?2:1)}${TEAM[S.as[i]].f===i?' (חנות אהובה)':''}</p>`:''}</div>${S.mg[i]?'<span class="okk">מאויש</span>':`<button class="buy" data-a="mgr" data-i="${i}" data-c="${mgC(i)}">לשכור קבוע\n${f(mgC(i))}</button>`}</div>`).join('')||'<p class="pad">קודם פותחים עסק ראשון.</p>')+
+ `<div class="pad" style="padding-bottom:8px"><h2 style="font-size:22px">האוסף: ${S.st.filter(Boolean).length} מתוך ${TEAM.length}</h2><p>האוסף נשאר איתך גם אחרי אקזיט. אותו אדם פעם נוספת עולה רמה.</p></div><div class="alb">${TEAM.map((t,x)=>`<button data-a="card" data-i="${x}" class="${S.st[x]?'':'lk'}">${face(x)}<b>${S.st[x]?t.n:'?'}</b><i>${S.st[x]?stars(S.st[x]):QN[t.q]}</i></button>`).join('')}</div>`},
+ alb(){return `<div class="pad"><h2>אלבום הכסף המיוחד</h2><p>מדי פעם נכנס לך ליד שטר או מטבע מיוחד. הראשון מכל סוג מוסיף 2% קבוע להכנסות. האיורים מקוריים, בהשראת כספים שבאמת היו במחזור.</p></div><div class="spc">${SPC.map((c,i)=>`<div class="${S.sp[i]?'':'lk'}"><img src="${IM(c.i)}" alt=""><b>${c.n}</b><span>${c.d}</span><p>${c.p}</p><em>${S.sp[i]?'נמצא: '+S.sp[i]:'עוד לא נמצא'}</em></div>`).join('')}</div>`+`<div class="pad"><h2 style="font-size:22px">אוסף הנוסטלגיה</h2><div class="nos">${NOS.map((n,i)=>`<div class="${S.nos[i]?'on':''}">${S.nos[i]?n:'עוד לא נמצא'}</div>`).join('')}</div></div>`},
+ car(){const n=CAR[S.car+1];return `<div class="pad"><div style="max-width:300px;margin:auto">${carPic(S.car)}</div><h2 style="margin-top:10px">${CAR[S.car].n}</h2><p>${CAR[S.car].t}. כל כלי רכב מוסיף 8% להכנסות העסקים, ונשאר איתך אחרי אקזיט.</p></div>`+(n?`<div class="row"><div class="pic c" style="height:auto">${carPic(S.car+1)}</div><div><h3>הבא: ${n.n}</h3><p>${n.t}</p></div><button class="buy" data-a="car" data-i="0" data-c="${n.c}">לקנות\n${f(n.c)}</button></div>`:'<div class="pad"><h3>הגעת לפדלים</h3><p>עכשיו רק למצוא חניה.</p></div>')+CAR.slice(S.car+2).map((c,k)=>`<div class="row two off"><div><h3>${c.n}</h3><p>${f(c.c)}</p></div><div class="pic c" style="height:auto;width:100%">${carPic(S.car+2+k)}</div></div>`).join('')},
+ day(){return `<div class="pad" style="padding-bottom:0"><h2 id="dp"></h2><div class="pb" style="height:14px"><u id="du"></u></div><div class="chs">${CHEST.map((c,j)=>`<button class="buy" data-a="chest" data-i="${j}"></button>`).join('')}</div><p>הנקודות מתאפסות בחצות. בקופסה של 100 מחכה פריט נוסטלגיה, וכל פריט שונה מוסיף 2% להכנסות.</p></div>`+tasks().map((t,i)=>`<div class="tk" id="t${i}"><div><span></span><div class="pb"><u></u></div></div><b></b></div>`).join('')},
+ hol(){const o=holNext(),h=hol(),l=HOL.map((x,i)=>i).sort((a,b)=>(o[a]<0?999:o[a])-(o[b]<0?999:o[b]));return `<div class="pad" style="padding-bottom:4px"><h2>${h>=0?'חג שמח: '+HOL[h][0]:'לוח החגים'}</h2><p>החגים מגיעים לבד לפי הלוח העברי, מערב החג. לא מתאים לחכות? אפשר לחגוג עכשיו 10 דקות ב-12 גוגואים.</p></div>`+l.map(i=>{const x=HOL[i],d=addD(new Date(),o[i]);return `<div class="row"><div class="pic" style="background:#cfe1e8">${htPic(i)}</div><div><h3>${x[0]}</h3><p>${x[5]}.${x[4].length?` פי 2 ל${x[4].map(b=>BIZ[b].n).join(', ')}`:''}</p><p><b>${o[i]<0?'':o[i]===0?'היום':`${d.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'})}, בעוד ${o[i]} ימים`}</b></p></div>${i===1?'<span style="font-size:14px;color:var(--sub);text-align:center">רק בתאריך האמיתי</span>':`<button class="buy" data-a="party" data-i="${i}">לחגוג\n12 גוגואים</button>`}</div>`}).join('')},
+ biz(){return vis().map(i=>`<div class="row" id="b${i}"><button class="pic" data-a="run" data-i="${i}" aria-label="להפעיל ${BIZ[i].n}">${PIC[i]}<em class="spd" style="display:none"></em><b></b></button><div><h3>${BIZ[i].n}</h3><div class="pb"><u></u><s></s></div><p></p></div><button class="buy" data-a="biz" data-i="${i}"></button></div>`).join('')},
+ upg(){const l=ups();return l.length?l.map(u=>`<div class="row"><div class="pic">${u.s}</div><div><h3>${u.h}</h3><p>${u.p}</p></div><button class="buy" data-a="${u.a}" data-i="${u.i}" data-c="${u.lk?1e99:u.c}">${u.lk?'נעול':f(u.c)}</button></div>`).join(''):'<div class="pad"><h2>קנית הכול</h2><p>אין יותר שדרוגים בסיבוב הזה. הולכים על אקזיט?</p></div>'},
+ home(){const h=HOME[S.home],n=HOME[S.home+1];return `<div id="rm"><div class="room ${tod()==='n'?'nt':''}"><img class="wn" src="${IM(S.home+tod())}" alt=""><img src="${IM('r'+S.home)}" alt="">${[10,9,1,11,7,8,2,4,6,3,0,5].filter(i=>S.gr[i]).map(i=>`<img src="${IM('g'+i+S.gr[i])}" alt="">`).join('')}</div>${sign({he:h.n})}</div><div class="pad" style="padding-bottom:4px"><p style="margin:0">${h.t}. הבית והציוד נשארים שלך גם אחרי אקזיט.</p></div>`+
+  (n?`<div class="card"><div class="tp"><img src="${IM((S.home+1)+tod())}" alt="" style="width:104px;height:120px;object-fit:cover;object-position:40% 45%;border-radius:4px"><div><h3>הבא: ${n.n}</h3><p>${n.t}</p><p class="up">כל ההכנסות: +12%, ועוד 3 גוגואים</p></div></div><div class="bt" style="grid-template-columns:1fr"><button class="buy" data-a="home" data-i="0" data-c="${n.c}">לעבור דירה\n${f(n.c)}</button></div></div>`:'<div class="card"><h3>הגעת לקיסריה</h3><p>מכאן רק רואים ים.</p></div>')+
+  `<div class="pad" style="padding-bottom:0"><h2 style="font-size:22px">ציוד לבית</h2></div>`+GEAR.map((g,i)=>{const l=S.gr[i],lk=g.h>S.home;return `<div class="row two"><div><h3>${g.n[Math.min(2,l)]}</h3><p>${lk?`נפתח ב: ${HOME[g.h].n}`:`${g.p} לכל רמה · רמה ${l} מתוך 3`}</p></div>${l>2?'<button class="buy" disabled>הכי טוב שיש</button>':`<button class="buy" data-a="gear" data-i="${i}" data-c="${lk?1e99:gearC(i)}">${lk?'נעול':f(gearC(i))}</button>`}</div>`}).join('')},
+ est(){return `<p class="pad" style="padding-bottom:4px">המחירים זזים כל 15 שניות. קונים בירידה, משפצים ומוכרים בעלייה. ערים חדשות נפתחות ככל שמרוויחים.</p>`+EST.map((e,k)=>!eVis(k)?'':`<div class="card" id="e${k}"><div class="tp">${EP[k]}<div><h3>${e.n}</h3><p>${e.t}</p><p>${e.b<0?'כל דירה: תוספת 5% לכל העסקים':`כל דירה: תוספת 10% ל${BIZ[e.b].n}`}</p><p class="mk"></p></div></div><p class="ow"></p><div class="bt"><button class="buy" data-a="ebuy" data-i="${k}"></button><button class="buy go" data-a="eren" data-i="${k}"></button><button class="buy go" data-a="esell" data-i="${k}"></button></div></div>`).join('')},
+ stk(){return `<p class="pad" style="padding-bottom:4px">חברות מומצאות. זזות לאט, עמלה של 1% בכל קנייה ומכירה.</p>`+mkRows('s')},
+ cry(){return `<p class="pad" style="padding-bottom:4px">מטבעות מומצאים. קופצים חזק, ולפעמים מתרסקים ב-65% בלי הודעה.</p>`+mkRows('c')},
+ fc(){return `<p class="pad" style="padding-bottom:4px" id="ftm"></p>`+FC.map((c,i)=>`<div class="row" id="f${i}"><div class="pic">${shirt(c)}<b></b></div><div><h3>${c.n}</h3><p class="t"></p></div><button class="buy" data-i="${i}"></button></div>`).join('')},
+ bin(){return `<div class="pad"><h2>שער החומוס, 10 שניות</h2><p>מנחשים אם הגרף יעלה או ירד. ניחוש נכון מחזיר פי 1.8, והסיכוי הוא 46%. כן, לאורך זמן מפסידים. זו כל הבדיחה.</p><div id="chart"></div><p id="btx" style="font-weight:700;min-height:22px"></p><div class="bt" style="grid-template-columns:1fr 1fr"><button class="buy grn" data-a="bet" data-i="1">יעלה\n10% מהקופה</button><button class="buy rd" data-a="bet" data-i="0">ירד\n10% מהקופה</button></div><p style="font-size:14px;color:var(--sub)">במציאות הכנסת אסרה בחוק את תעשיית האופציות הבינאריות באוקטובר 2017. גם כאן הרשות מגיעה לביקור.</p></div>`},
+ frn(){return `<div class="pad"><h2>טבלת החבר׳ה</h2><p>כל אחד שולח את הקוד שלו בקבוצה, ומדביקים כאן את הקודים של האחרים. הטבלה מתעדכנת כשמגיע קוד חדש.</p><div class="bt" style="grid-template-columns:1fr 1fr"><button class="buy" data-a="lbt" data-i="0">סך הכול</button><button class="buy" data-a="lbt" data-i="1">השבוע</button></div></div><div id="lb"></div><div class="pad"><label for="nm">השם שלך בטבלה</label><input class="fld" id="nm" maxlength="14" autocomplete="off" value="${esc(S.name)}"><button class="buy grn" data-a="code" data-i="0">להעתיק את הקוד שלי לקבוצה</button><label for="cd" style="display:block;margin-top:16px">קודים של חברים</label><textarea class="fld" id="cd" placeholder="אפשר להדביק הודעה שלמה, גם עם כמה קודים"></textarea><button class="buy" data-a="add" data-i="0">להוסיף לטבלה</button></div>`},
+ gog(){return `<div class="pad" style="padding-bottom:6px"><h2>המטבע של השכונה</h2><p>גוגואים מוצאים בהחלקות, בפיתות זהב, בהישגים ובכל הכפלה של עסק. מה שקונים כאן נשאר גם אחרי אקזיט.</p></div>`+SHOP.map((s,i)=>`<div class="row two" id="s${i}"><div><h3>${s.n}</h3><p>${s.p}</p><p class="lv"></p></div><button class="buy" data-a="shop" data-i="${i}"></button></div>`).join('')+`<div class="pad" style="padding-bottom:0"><h2 style="font-size:22px">לדלג קדימה בזמן</h2></div>`+SKIP.map((s,i)=>`<div class="row two" id="k${i}"><div><h3>${s[0]} דקות קדימה</h3><p></p></div><button class="buy" data-a="skip" data-i="${i}">${s[1]} גוגואים</button></div>`).join('')},
+ exit(){return `<div class="pad"><h2 style="font-size:28px">למכור הכול ולהתחיל מחדש</h2><p>העסקים, ההשקעות והכסף מתאפסים. נשארים איתך הבית, הציוד, הרכב, אוסף המנהלים, ההישגים, הגוגואים, ומכפיל רווח קבוע. מקבלים גם מניות מייסד, שקונים בהן שיפורים לתמיד.</p><div class="stat"><div>המכפיל עכשיו<span class="big" id="x1"></span></div><div>המכפיל אחרי האקזיט<span class="big" id="x2"></span></div><div>הרווחת בסיבוב הזה<span class="big" id="x3"></span></div><div>אקזיטים עד היום<span class="big">${S.ex}</span></div></div><div class="pb" style="height:28px"><u id="x4"></u><s id="x5" style="line-height:28px"></s></div><button class="buy" data-a="exit" data-i="0" id="x6" style="margin-top:12px;font-size:18px"></button><p id="x7"></p></div><div class="pad" style="padding-block:4px"><h2>מניות מייסד: ${S.cr}</h2><p>${S.ex?'השיפורים כאן נשארים לתמיד, בכל הסיבובים.':'המניות הראשונות מחכות לך באקזיט הראשון. בינתיים אפשר לתכנן.'}</p></div>${FS.map((s,i)=>`<div class="row two" id="q${i}"><div><h3>${s.n}</h3><p>${s.p}</p><p>${S.fs[i]>=s.x?'הגעת לשיא':`רמה ${S.fs[i]} מתוך ${s.x}`}</p></div><button class="buy" data-a="fs" data-i="${i}"></button></div>`).join('')}`},
+ bat(){const w=wch();return `<div class="pad"><h2>הקרב השבועי: ${w[1]}</h2><p>כל שבוע אתגר אחד לכולם, מיום ראשון עד מוצאי שבת. מי שמוביל בטבלת החבר׳ה כשהשבוע נגמר מקבל גביע ו-15 גוגואים.</p><div class="stat"><div>הניקוד שלך<span class="big" id="bs"></span></div><div>גביעים<span class="big">${S.tr}</span></div></div></div>${MED.map((m,j)=>`<div class="row two" id="md${j}"><div><h3>${m}: ${w[2][j]}</h3><div class="pb" style="height:10px"><u></u></div></div><button class="buy" data-a="med" data-i="${j}"></button></div>`).join('')}<div class="pad" style="padding-bottom:0"><h2 style="font-size:22px">הטבלה של השבוע</h2><p>הטבלה לפי הקודים שהדבקת. לשליחת קוד: עוד, טבלה.</p></div><div id="lb2"></div>`},
+ bak(){return `<div class="pad"><h2>גיבוי ההתקדמות</h2><p>ההתקדמות נשמרת רק בטלפון הזה. מעתיקים קוד גיבוי, שומרים אותו בהודעה לעצמך, ומשחזרים בכל מכשיר.</p><button class="buy grn" data-a="bko" data-i="0">להעתיק קוד גיבוי</button><p id="bkt" style="font-weight:700"></p><label for="bk">שחזור מקוד</label><textarea class="fld" id="bk" placeholder="להדביק כאן קוד שמתחיל ב-AGB"></textarea><button class="buy" data-a="bki" data-i="0">לשחזר</button></div>`}};
+const vkey=()=>{const v=view();return v+(v==='biz'?vis().join():v==='upg'?ups().map(u=>u.a+u.i+u.h+u.p).join():v==='exit'?S.ex+'|'+S.cr+S.fs.join(''):v==='bat'?S.w2.id+'|'+S.w2.c+'|'+S.tr:v==='home'?S.home+S.gr.join()+tod()+hol():v==='car'?S.car:v==='est'?EST.map((_,k)=>+!!eVis(k)).join(''):v==='mng'?S.bd.c.join()+'|'+S.st.join('')+S.as.join()+S.mg.join('')+S.u.map(x=>+!!x).join(''):v==='alb'?S.sp.join()+S.nos.join():v==='day'?S.d.k:v==='hol'?hol()+dayK():'')};
+const st=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t},dis=(e,v)=>{if(e.disabled!==v)e.disabled=v};
+function setCoin(){cm=S.coin+'|'+gold;const n=gold?gold===1:S.coin>5;$('stack').className=(n?'nt':'')+(gold?' gold':'');const V=[20,50,100,200][S.coin-6],a=gold?SPC[gold-1].i:CK(S.coin),b=S.coin>5?'W'+V:'';$('stack').children[1].innerHTML=`<img src="${IM(a)}" alt="" draggable="false">`;$('stack').children[0].innerHTML=(b?`<img src="${IM(b)}" alt="">`:'')+`<img src="${IM(CK(S.coin))}" alt="" style="position:absolute;inset:0;transform:translate(-1.2%,1.6%) rotate(-3deg);filter:brightness(.9)">`;if(S.taps>3)for(const c of SPC)warm(c.i);if(S.coin<9){warm(CK(S.coin+1));if(S.coin>4)warm('W'+[20,50,100,200][S.coin-5])}}
+/* טבלת חברים */
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,''),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+const chk=a=>{let h=7;for(const c of JSON.stringify(a))h=(h*31+c.charCodeAt(0))%99991;return h};
+const myRow=()=>({id:S.pid,n:S.name||'אני',a:S.all,w:S.wk.id===wkNow?S.wk.e:0,k:wkNow,x:S.ex,h:S.home,c:S.w2.id===wkNow?wSc():0,t:S.tr});
+function myCode(){const r=myRow(),lg=x=>Math.round(Math.log10(x+1)*1e5),a=[r.id,r.n,lg(r.a),lg(r.w),r.k,r.x,r.h,r.c,r.t];return 'AGR-'+enc([...a,chk(a)])}
+function addCodes(t){let n=0;for(const m of t.match(/AGR-[A-Za-z0-9+/]+/g)||[])try{const a=dec(m.slice(4)),c=a.pop();if(chk(a)!==c||![7,9].includes(a.length)||!a.slice(2).every(q=>Number.isFinite(q)))continue;const[id,nm,al,w,k,x,h,c2=null,t2=0]=a;if(id===S.pid)continue;S.fr=S.fr.filter(q=>q.id!==id);S.fr.push({id:String(id).slice(0,8),n:String(nm).slice(0,14),a:10**(Math.min(al,2e7)/1e5)-1,w:10**(Math.min(w,2e7)/1e5)-1,k,x:x|0,h:Math.min(8,Math.max(0,h|0)),c:c2==null?null:c2|0,t:t2|0});n++}catch(e){}S.fr=S.fr.slice(-30);return n}
+let lbk='';
+function board(){const v=r=>lbw?(r.k===wkNow?r.w:0):r.a,l=[myRow(),...S.fr].sort((a,b)=>v(b)-v(a)),h=l.map((r,i)=>`<div class="lb ${r.id===S.pid?'me':''}"><i>${i+1}</i><div><b>${esc(r.n)}${r.id===S.pid?' (אני)':''}</b><span>${HOME[r.h].n} · ${r.x} אקזיטים${r.t?` · ${r.t} גביעים`:''}</span></div><b>${f(v(r))}</b></div>`).join('')+(S.fr.length?'':'<p class="pad" style="padding-block:10px 0">כרגע אתה מקום ראשון מתוך אחד. מרשים, אבל כדאי להביא חברים.</p>');if(h!==lbk||!$('lb').firstChild){lbk=h;$('lb').innerHTML=h}}
+let lbk2='';function board2(){const l=[myRow(),...S.fr.filter(r=>r.k===wkNow&&r.c!=null)].sort((a,b)=>b.c-a.c),h=l.map((r,i)=>`<div class="lb ${r.id===S.pid?'me':''}"><i>${i+1}</i><div><b>${esc(r.n)}${r.id===S.pid?' (אני)':''}</b><span>${r.t||0} גביעים</span></div><b>${r.c}</b></div>`).join('')+(l.length<2?'<p class="pad">אין עדיין קודים מהשבוע. בלי יריב אין גביע.</p>':'');if(h!==lbk2||!$('lb2').firstChild){lbk2=h;$('lb2').innerHTML=h}}
+/* גיבוי */
+const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function bkOut(){const o=JSON.parse(JSON.stringify(S));o.last=Date.now();o.mk.forEach(m=>m.h=[m.p]);let b=new TextEncoder().encode(JSON.stringify(o)),t='0';if(window.CompressionStream)try{b=await pipe(b,new CompressionStream('gzip'));t='1'}catch(e){}let s='';for(const x of b)s+=String.fromCharCode(x);return 'AGB'+t+'-'+btoa(s)}
+async function bkIn(x){const m=x.replace(/\s+/g,'').match(/AGB([01])-([A-Za-z0-9+/=]+)/);if(!m)return null;try{let b=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));if(m[1]==='1')b=await pipe(b,new DecompressionStream('gzip'));const o=JSON.parse(new TextDecoder().decode(b));return o&&o.v&&Array.isArray(o.u)&&Number.isFinite(o.cash)?load(o):null}catch(e){return null}}
+let bkS=null;
+/* אופציה בינארית */
+let bp=[50];
+function drawBet(){const c=$('chart');if(!c)return;const p=bp.slice(-60),s=bt?bt.s:null;c.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${[25,50,75].map(y=>`<path d="M0 ${y}h100" stroke="#ffffff22" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('')}${s!=null?`<path d="M0 ${100-s}h100" stroke="#ffdf3d" stroke-dasharray="5 4" stroke-width="1.500" vector-effect="non-scaling-stroke"/>`:''}<path d="M${p.map((v,i)=>(i*100/59).toFixed(1)+' '+(100-v).toFixed(1)).join('L')}" fill="none" stroke="#5fd08c" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg>`}
+setInterval(()=>{let v=bp[bp.length-1];if(bt&&gT>0){const up=bt.w===!!bt.up,g=bt.s+(up?9:-9),k=1-gT/10;v+=(Math.random()-.5)*9*(1-k*.8)+(g-v)*k*.22;if(gT<.6)v=up?Math.max(v,bt.s+3):Math.min(v,bt.s-3)}else v+=(Math.random()-.5)*7+(50-v)*.05;bp.push(Math.max(6,Math.min(94,v)));if(bp.length>60)bp.shift();if(view()==='bin')drawBet()},200);
+function endBet(){const b=bt;bt=null;if(!b)return;S.cash+=S.pend;S.pend=0;if(b.w){win();toast(`ניחשת נכון: ${f(b.a*1.8)} חזרו לקופה`)}else{snd(180,.3);toast(`הפסדת ${f(b.a)}. ״אבל היית קרוב״, אמר הברוקר`)}if(S.bl>590)setTimeout(()=>dlg('<h2>הרשות לניירות ערך בדלת</h2><p>הברוקר יצא מהחלון. הזירה סגורה ל-10 דקות.</p><button class="buy" data-d="x">לא הכרתי אותו</button>'),600);save()}
+/* מדריך לשחקן חדש: תמיד רק הצעד הבא */
+function coach(){if(S.ex||S.taps<6)return null;
+ if(!S.u[0])return S.cash>=cost(0,1)?['יש לך מספיק לדוכן הפלאפל הראשון','biz','biz']:S.coin<1?['להמשיך להחליק. כשיהיה מספיק, יופיע כפתור צהוב למטבע גדול יותר']:null;
+ if(!mgd(0)&&S.pr[0]<0&&S.u[0]<3)return ['ללחוץ על חנות הפלאפל כדי להתחיל למכור','biz','biz'];
+ if(!S.mg.some(Boolean)&&!S.as.some(x=>x>=0)&&S.cash>=mgC(0))return ['אפשר לשכור מנהל, והפלאפל יעבוד לבד','biz','mng'];
+ if(S.car<1&&S.mg.some(Boolean)&&S.cash>=CAR[1].c*2)return ['הגיע הזמן לאופניים עם פדלים','home','car'];
+ if(S.home<1&&S.car&&S.cash>=HOME[1].c*1.5)return ['אפשר לצאת מהאוהל לפחון','home','home'];
+ return null}
+let cq='';
+function drawCoach(){const c=coach(),k=c?c.join():'';if(k!==cq){cq=k;const b=$('coach');b.style.display=c?'block':'none';if(c)b.textContent=c[0]}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('pt',!!(c&&c[1]===b.dataset.tab&&tab!==c[1])));if(c&&c[1]&&tab===c[1]&&cur[c[1]]===c[2]&&c[2]!=='biz')$('coach').style.display='none';else if(c)$('coach').style.display='block'}
+let sc=0;
+function draw(){const v=view(),cashV=v==='cash';drawCoach();
+ $('money').style.display=cashV?'':'none';$('panel').hidden=cashV;$('qty').style.display=v==='biz'?'flex':'none';
+ const sb=SUB[tab],ks=sb?tab:'';if(sk!==ks){sk=ks;$('sub').style.display=sb?'flex':'none';$('sub').innerHTML=sb?sb.map(x=>`<button data-v="${x[0]}">${x[1]}<i></i></button>`).join(''):''}
+ if(!cashV){const k=vkey();if(k!==key){const same=key.slice(0,3)===k.slice(0,3),y=$('panel').scrollTop;key=k;$('panel').innerHTML=T[v]();$('panel').scrollTop=same?y:0}}
+ const cu=ups().some(u=>!u.lk&&u.c<=S.cash),nh=HOME[S.home+1],D={biz:vis().some(i=>!S.u[i]&&cost(i,1)<=S.cash),upg:cu,mng:BIZ.some((_,i)=>S.u[i]&&!S.mg[i]&&mgC(i)<=S.cash)||S.bd.c.some(x=>stC(x)<=S.cash),day:CHEST.some((_,j)=>chestOk(j)),car:CAR[S.car+1]&&CAR[S.car+1].c<=S.cash,home:nh&&nh.c<=S.cash||GEAR.some((g,i)=>S.gr[i]<3&&g.h<=S.home&&gearC(i)<=S.cash),est:S.e.some((e,i)=>!e.u&&estP(i,0)<=S.cash),fc:FC.some((c,i)=>!S.fc[i].o&&c.c<=S.cash),gog:SHOP.some((s,i)=>S.sh[i]<s.x&&shC(i)<=S.g),exit:exitPts()>0||FS.some((s,i)=>S.fs[i]<s.x&&fsC(i)<=S.cr),bat:[0,1,2].some(medOk)};
+ document.querySelectorAll('nav button').forEach(b=>{const t=b.dataset.tab;b.setAttribute('aria-selected',t===tab);const i=b.querySelector('i');if(i)i.style.display=t!==tab&&(SUB[t]?SUB[t].some(x=>D[x[0]]):D[t])?'block':'none'});
+ document.querySelectorAll('#sub button').forEach(b=>{const x=b.dataset.v;b.setAttribute('aria-pressed',x===v);b.lastChild.style.display=x!==v&&D[x]?'block':'none'});
+ document.querySelectorAll('#qty button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===S.q));
+ sc=Math.abs(S.cash-sc)<Math.max(1,Math.abs(S.cash)*.002)||document.hidden?S.cash:sc+(S.cash-sc)*.5;st($('cash'),f(sc));$('cash').className=(S.cash<0?'neg':'')+($('cash').textContent.length>14?' lg':'');st($('rate'),S.cash<0?'במינוס. ההכנסות יורדות ב-20%':`${f(Math.max(0,net()))} בשנייה · ${RANK.filter(r=>S.all>=r[0]).pop()[1]}`);
+ const gt=$('gg');if(!gt.firstChild)gt.innerHTML=gogS+'<span></span>';st(gt.lastChild,''+S.g);
+ if(cm!==S.coin+'|'+gold)setCoin();
+ if(cashV){const k=S.home+tod()+'|'+S.car+'|'+hol();if(k!==pk){pk=k;const h=hol(),t=tod();$('money').classList.toggle('nite',t==='n');$('money').classList.toggle('dusk',t==='g');
+   const g=$('bgi'),n=IM(S.home+t);if(g.getAttribute('src')!==n){g.style.opacity=.2;g.onload=()=>g.style.opacity=1;g.src=n}
+   const im=(e,n)=>n?e.src=IM(n):e.removeAttribute('src');im($('vei'),S.car&&'s'+S.car);im($('hoi'),h>=0&&'h'+h);$('sgn').innerHTML=S.home<3?sign(HOME[S.home]):'';$('hb').style.display=h>=0?'flex':'none';if(h>=0)$('hb').innerHTML=htPic(h)+HOL[h][0];lifeReset()}
+  {const c=COINS[S.coin+1],b=$('cu'),on=coinOk()&&S.cash>=c[1];b.style.display=on?'block':'none';if(on)st(b,`לעבור ל${S.coin<5?'מטבע':'שטר'}: ${c[2].replace('שטר של ','')}\n${f(c[1])}`)}
+  $('hint').style.display=S.taps<6?'':'none';
+  {const p=dPts(),a=CHEST.some((_,j)=>chestOk(j));st($('day'),a?'יש קופסה לפתוח!':`משימות היום ${p}/100`);$('day').className=a?'rdy':''}
+  const n=BIZ.findIndex((_,i)=>!S.u[i]),gl=$('goal'),bl=$('bill');if(!gl.firstChild)gl.innerHTML='<span></span><b></b><div class="pb"><u></u></div>';if(!bl.firstChild)bl.innerHTML='<span></span><b></b><div class="pb"><u></u></div>';
+  const c=n<0?goal():cost(n,1),h=n<0?S.run:S.cash;st(gl.children[0],n<0?'היעד: אקזיט':`הבא בתור: ${BIZ[n].n}`);st(gl.children[1],f(c));gl.querySelector('u').style.transform=`scaleX(${Math.min(1,Math.max(0,h/c))})`;
+  const b=bills().t;bl.style.visibility=b?'':'hidden';st(bl.children[0],`חשבונות בעוד ${tm(S.bill)}`);st(bl.children[1],f(b));bl.querySelector('u').style.transform=`scaleX(${1-S.bill/MONTH})`;
+  const bo=$('boost');bo.style.visibility=S.bo.length?'visible':'hidden';if(S.bo.length)st(bo,`${S.bo[0].b==null?'הכול ':Array.isArray(S.bo[0].b)?'אוכל ':BIZ[S.bo[0].b].n+' '}פי ${S.bo[0].m} · ${Math.ceil(S.bo[0].t)} שנ׳`)}
+ if(v==='biz')for(const i of vis()){const r=$('b'+i),n=S.q||maxN(i),c=cost(i,n),nx=MS.find(m=>m>S.u[i]),sx=SPD.find(m=>m>S.u[i]),sp=2**fast(S.u[i]),tg=r.querySelector('.spd');st(tg,sp>1?`מהיר פי ${sp}`:'');tg.style.display=sp>1?'':'none';r.classList.toggle('off',!S.u[i]);
+  st(r.querySelector('.pic b'),''+S.u[i]);{const c=cyc(i);st(r.querySelector('s'),S.u[i]?`${f(rev(i))} · ${c<10?+c.toFixed(1):Math.round(c)} שנ׳`:'להשכרה')}
+  st(r.querySelector('p'),!S.u[i]?'עוד לא פתחת':!mgd(i)&&S.pr[i]<0?'ללחוץ על החנות כדי להפעיל':sx&&(!nx||sx<nx)?`ב-${sx}: עובד פי 2 מהר`:nx?`ב-${nx}: הכנסה כפולה וגוגו`:'הגעת לשיא');const b=r.querySelector('.buy');st(b,`לקנות ${n}\n${f(c)}`);dis(b,S.cash<c)}
+ if(v==='day'){const p=dPts();st($('dp'),`היום צברת ${p} מתוך 100`);$('du').style.transform=`scaleX(${p/100})`;document.querySelectorAll('[data-a=chest]').forEach((b,j)=>{st(b,S.d.c>>j&1?'נפתח':`${CHEST[j]}\n${p>=CHEST[j]?'לפתוח':j===3?'קופסה':'בונוס'}`);dis(b,!chestOk(j))});
+  tasks().forEach((t,i)=>{const r=$('t'+i);if(!r)return;const d=tDone(t),ok=d>=t[1];r.className='tk'+(ok?' ok':'');st(r.querySelector('span'),`${t[3]} · ${d}/${t[1]}`);r.querySelector('u').style.transform=`scaleX(${d/t[1]})`;st(r.lastChild,ok?`✓ ${t[2]}`:`${t[2]} נק׳`)})}
+ if(v==='hol')document.querySelectorAll('[data-a=party]').forEach(b=>dis(b,S.g<12));
+ if(v==='mng'){st($('bdt'),S.u[0]?`מועמדים חדשים בעוד ${tm(Math.max(0,S.bd.t))}`:'המועמדים יגיעו אחרי שתפתח עסק ראשון');dis($('rdl'),S.g<3||!S.u[0])}
+ if(v==='upg'||v==='home'||v==='car'||v==='mng')document.querySelectorAll('#panel [data-c]').forEach(b=>dis(b,S.cash<+b.dataset.c));
+ if(v==='est')EST.forEach((_,k)=>{const r=$('e'+k),e=S.e[k];if(!r)return;const [b,n,s]=r.querySelectorAll('.buy'),p=estP(k,e.u),m=r.querySelector('.mk'),pc=Math.round((e.m-1)*100);
+  m.className='mk '+(pc>0?'dn':'up');st(m,pc?`השוק ${Math.abs(pc)}% ${pc>0?'מעל הרגיל':'מתחת לרגיל'}`:'מחיר רגיל');
+  const sp=e.u?estP(k,e.u-1)*.95:0,pf=sp-(e.u?e.paid/e.u:0);
+  st(r.querySelector('.ow'),e.u?`${e.u} מתוך 10 דירות · שכירות ${f(rent(k))} בשנייה · ${pf>=0?'רווח':'הפסד'} במכירה ${f(Math.abs(pf))}`:'אין לך פה דירות');
+  st(b,e.u>=10?'מלא':`לקנות\n${f(p)}`);dis(b,e.u>=10||S.cash<p);
+  st(n,e.rt?`משפצים\n${tm(e.rt)}`:e.ren>2?'שופץ עד הסוף':e.u?`לשפץ\n${f(renC(k))}`:'לשפץ');dis(n,!e.u||!!e.rt||e.ren>2||S.cash<renC(k));
+  st(s,e.u?`למכור\n${f(sp)}`:'למכור');dis(s,!e.u||!!e.rt)});
+ if(v==='stk'||v==='cry')MK.forEach((d,i)=>{const r=$('m'+i);if(!r)return;const m=S.mk[i],up=m.p>=m.h[0],s=r.querySelector('.sp'),z=m.h.length+'|'+m.p;if(s.dataset.z!==z){s.dataset.z=z;s.innerHTML=spark(m.h,up)}
+  const p=r.querySelector('.pr'),pc=(m.p/m.h[0]-1)*100;p.className='pr '+(up?'up':'dn');st(p,`${m.p.toFixed(2)} · ${up?'עלייה':'ירידה'} ${Math.abs(pc).toFixed(1)}%`);
+  const val=m.q*m.p*.99,g=val-m.paid;st(r.querySelector('.ow'),m.q?`יש לך ${f(val)} · ${g>=0?'רווח':'הפסד'} ${f(Math.abs(g))}`:'לא קנית עדיין');
+  const[a,b,c]=r.querySelectorAll('.buy');st(a,`לקנות ב-\n${f(Math.max(0,S.cash*.1))}`);st(b,`לקנות ב-\n${f(Math.max(0,S.cash*.5))}`);dis(a,S.cash<=1);dis(b,S.cash<=1);dis(c,!m.q)});
+ if(v==='fc'){st($('ftm'),`המחזור הבא בעוד ${Math.ceil(S.fT)} שנ׳. ניצחון מכניס 5% ממחיר הקבוצה, תיקו 2%.`);FC.forEach((c,i)=>{const x=S.fc[i],r=$('f'+i),b=r.querySelector('.buy');st(r.querySelector('.pic b'),x.o?'שלך':'למכירה');st(r.querySelector('.t'),x.o?`${x.r||'מתחממים'}. סיכוי לניצחון: ${Math.round(fcW(i)*100)}%`:c.t);b.dataset.a=x.o?'fup':'fbuy';st(b,!x.o?`לקנות\n${f(c.c)}`:x.l>4?'סגל מלא':`לקנות רכש\n${f(fcU(i))}`);dis(b,x.o&&x.l>4||S.cash<(x.o?fcU(i):c.c))})}
+ if(v==='bin'){st($('btx'),S.bl&&!bt?`הזירה סגורה. חוזרת בעוד ${tm(S.bl)}`:bt?`שמת ${f(bt.a)} על ${bt.up?'עלייה':'ירידה'}. עוד ${Math.ceil(gT)} שנ׳`:'');document.querySelectorAll('[data-a=bet]').forEach(b=>dis(b,!!bt||S.bl>0||S.cash<1))}
+ if(v==='frn'){board();document.querySelectorAll('[data-a=lbt]').forEach((b,i)=>b.classList.toggle('go',i!==lbw))}
+ if(v==='gog'){SHOP.forEach((s,i)=>{const r=$('s'+i),b=r.querySelector('.buy'),mx=S.sh[i]>=s.x;st(r.querySelector('.lv'),`רמה ${S.sh[i]} מתוך ${s.x}`);st(b,mx?'הגעת לשיא':`${shC(i)} גוגואים`);dis(b,mx||S.g<shC(i))});
+  SKIP.forEach((s,i)=>{const r=$('k'+i),w=net()*s[0]*60;st(r.querySelector('p'),w>0?`תקבל ${f(w)} אחרי הוצאות`:'צריך קודם מנהל אחד לפחות');dis(r.querySelector('.buy'),w<=0||S.g<s[1])})}
+ if(v==='bat'){const n=wSc(),w=wch();st($('bs'),''+n);MED.forEach((m,j)=>{const e=$('md'+j),b=e.querySelector('.buy');e.querySelector('u').style.transform=`scaleX(${Math.min(1,n/w[2][j])})`;st(b,S.w2.c>>j&1?'קיבלת':`${MEG[j]} גוגואים`);dis(b,!medOk(j))});board2()}
+ if(v==='exit'){FS.forEach((s,i)=>{const b=$('q'+i).querySelector('.buy'),mx=S.fs[i]>=s.x;st(b,mx?'הגעת לשיא':`${fsC(i)} מניות`);dis(b,mx||S.cr<fsC(i))});const p=exitPts(),x=q=>'פי '+(1+.05*q).toFixed(2);st($('x1'),x(S.pts));st($('x2'),p?x(S.pts+p):'—');st($('x3'),f(S.run));const g=Math.min(1,S.run/goal());$('x4').style.transform=`scaleX(${g})`;st($('x5'),g<1?`${Math.floor(g*100)}% מהיעד: ${f(goal())}`:'הגעת ליעד');
+  st($('x6'),p?`לעשות אקזיט · ${exCr()} מניות`:'עוד לא');dis($('x6'),!p);st($('x7'),!S.u[LAST]?'צריך גם סטארט-אפ אחד לפחות. בלי מצגת אין אקזיט.':p?'אפשר למכור עכשיו, או לחכות ולקבל מכפיל גדול יותר.':'ממשיכים להרוויח עד היעד.')}
+}
+@@p_sw@@
+const goTab=(t,s)=>{tab=t;if(s)cur[t]=s;snd(400);draw()};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.tab)};
+$('gg').onclick=()=>goTab('more','gog');$('goal').onclick=()=>S.u.every(Boolean)?goTab('more','exit'):goTab('biz','biz');
+$('bill').onclick=()=>{const b=bills();dlg(`<h2>החשבונות של החודש</h2><p>חודש במשחק הוא ${MONTH} שניות, וכל עסק עם מנהל משלם. לא נשאר מספיק בקופה? נכנסים למינוס, וההכנסות יורדות ב-20% עד שיוצאים.</p><ul>${[['ארנונה',b.ar],['שכירות לעסקים',b.sh],['משכורות מנהלים',b.ms],['ועד בית ותיקונים בדירות',b.vb],['סך הכול',b.t]].map(x=>`<li class="ln"><span>${x[0]}</span><b>${f(x[1])}</b></li>`).join('')}</ul><button class="buy" data-d="x">הבנתי, כואב</button>`)};
+$('cu').onclick=()=>{if(A.coin()){snd(900,.12);win();setCoin();$('stack').animate([{transform:'translateX(-50%) scale(.86)'},{transform:'translateX(-50%) scale(1.05)'},{transform:'translateX(-50%)'}],320);draw();save()}};
+$('coach').onclick=()=>{const c=coach();if(c&&c[1])goTab(c[1],c[2])};
+$('day').onclick=()=>goTab('more','day');
+$('sub').onclick=e=>{const b=e.target.closest('button');if(b){cur[tab]=b.dataset.v;snd(400);draw()}};
+$('qty').onclick=e=>{const b=e.target.closest('button');if(b){S.q=+b.dataset.q;draw()}};
+$('panel').addEventListener('input',e=>{if(e.target.id==='nm'){S.name=e.target.value.trim();save()}});
+$('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,i=+b.dataset.i;
+ if(a==='lbt'){lbw=i;return draw()}
+ if(a==='bko'){bkOut().then(async c=>{try{await navigator.clipboard.writeText(c);st($('bkt'),'הקוד הועתק. לשמור במקום בטוח.')}catch(e){$('bk').value=c;st($('bkt'),'לא הצלחתי להעתיק לבד. הקוד מחכה בתיבה למטה.')}});return}
+ if(a==='bki'){bkIn($('bk').value).then(o=>{if(!o)return toast('הקוד לא תקין או לא שלם');bkS=o;dlg(`<h2>לשחזר את הגיבוי?</h2><p>בגיבוי: ${f(o.all)} בסך הכול, ${o.ex|0} אקזיטים, גר ב: ${HOME[Math.min(8,o.home|0)].n}. ההתקדמות שיש עכשיו במכשיר הזה תימחק.</p><button class="buy rd" data-d="rest">לשחזר</button><button class="buy go" data-d="x">ביטול</button>`)});return}
+ if(a==='code'){if(!S.name){toast('קודם לכתוב שם');return $('nm').focus()}return share()}
+ if(a==='add'){const n=addCodes($('cd').value);if(n){$('cd').value='';win()}toast(n===1?'חבר אחד עודכן בטבלה':n?`${n} חברים עודכנו בטבלה`:'לא מצאתי קוד תקין. הקוד מתחיל ב-AGR');save();return draw()}
+ if(a==='bet'){const r=bet(i,.1);if(!r)return;bt={...r,s:bp[bp.length-1]};gT=10;snd(700);draw();return save()}
+ if(a==='mb1'||a==='mb5'){if(A.mbuy(i,a==='mb1'?.1:.5)){snd(620,.09);draw();save()}return}
+ if(a==='exit'){const p=exitPts();return dlg(`<h2>יש קונה!</h2><p>״${pick(['ענקית אמריקאית שלא הבינה מה אתם עושים','קרן מלוקסמבורג עם הרבה חליפות','בן דוד של המשקיע הראשון'])}״ רוצה לקנות הכול. המכפיל החדש: ${(1+.05*(S.pts+p)).toFixed(2)}. הסיבוב יתחיל מ-10 אגורות.</p><button class="buy" data-d="exit">חותמים</button><button class="buy go" data-d="x">עוד לא, אפשר להוציא מהם יותר</button>`)}
+ if(a==='slot'){const l=TEAM.map((_,x)=>x).filter(x=>S.st[x]).sort((p,q)=>(TEAM[q].f===i)-(TEAM[p].f===i)||TEAM[q].q-TEAM[p].q);return dlg(`<h2>מי מנהל את: ${BIZ[i].n}?</h2><ul class="pk">${l.map(x=>`<li><button data-d="put" data-i="${i}" data-x="${x}">${face(x)}<span><b>${TEAM[x].n}, ${TEAM[x].r}</b>${pwT(x,TEAM[x].f===i?2:1)}${TEAM[x].f===i?' · חנות אהובה':''}${S.as.includes(x)?S.as[i]===x?' · כבר כאן':` · עכשיו ב: ${BIZ[S.as.indexOf(x)].n}`:''}</span></button></li>`).join('')||'<li>האוסף ריק. שוכרים מישהו בלוח הדרושים למעלה.</li>'}</ul>${S.as[i]>=0?`<button class="buy go" data-d="put" data-i="${i}" data-x="-1">להוציא מהמשמרת</button>`:''}<button class="buy" data-d="x">סגור</button>`)}
+ if(a==='card'){const t=TEAM[i],h=S.st[i];return dlg(`<div class="big1 ${h?'':'lk'}">${face(i)}</div><h2>${h?t.n:'עוד לא הכרתם'}</h2><p><b>${t.r}</b> · ${QN[t.q]}${h?' · '+stars(h):''}</p>${h?`<p>״${t.t}״</p>`:''}<p>${pwT(i)}. חנות אהובה: ${BIZ[t.f].n}, ושם הכוח כפול.</p>${h?'':'<p>מופיע מדי פעם בלוח הדרושים, או בבונוס של 80 נקודות.</p>'}<button class="buy" data-d="x">סגור</button>`)}
+ const r=A[a](i);if(!r)return;a==='run'?snd(460,.09):till();b.animate([{transform:'scale(.93)'},{transform:'scale(1)'}],140);
+ if(a==='biz'&&r>1){toast(`${BIZ[i].n}: ${[,,'ההכנסה הוכפלה, וקיבלת גוגו','עובד עכשיו פי 2 מהר','פי 2 מהר, הכנסה כפולה, וגוגו'][r]}`);win();const e=$('b'+i);if(r>2&&e)e.animate([{background:'#ffdf3d'},{background:'#fff'}],700)}
+ if(a==='coin'){toast(`עברת ל: ${COINS[S.coin][2]}`);win()}if(a==='mgr'){toast(`${BIZ[i].m} ${BIZ[i].f?'התחילה':'התחיל'} לעבוד`);win()}
+ if(a==='shop'){toast(`${SHOP[i].n}: רמה ${S.sh[i]}`);win()}if(a==='skip'){toast(`עברו ${SKIP[i][0]} דקות. נכנסו ${f(r)}`);win()}
+ if(a==='car'){toast(`חדש בחניה: ${CAR[S.car].n}`);win();$('panel').scrollTop=0}if(a==='party'){win();toast(`${HOL[i][0]} שמח! 10 דקות של חגיגה`);goTab('cash')}
+ if(a==='chest'){win();dlg(`<h2>${i===3?'קופסת ה-100 נפתחה':'בונוס '+CHEST[i]+' נקודות'}</h2>${r[2]!=null?`<p>מצאת בבוידעם: <b>${NOS[r[2]]}</b>${r[3]?'. כבר היה לך, אז קיבלת עוד 8 גוגואים.':'. תוספת קבועה של 2% להכנסות.'}</p>`:''}${r[4]!=null&&r[4]>=0?`<div class="big1">${face(r[4])}</div><p><b>${TEAM[r[4]].n}, ${TEAM[r[4]].r}</b>: ${S.st[r[4]]>1?'עכשיו ברמה '+S.st[r[4]]:'חדש באוסף'}.</p>`:''}<p>קיבלת ${r[0]}${r[1]?` ועוד ${f(r[1])}`:''}.</p><button class="buy" data-d="x">תודה רבה</button>`)}
+ if(a==='hire'){win();const t=TEAM[i];dlg(`<div class="big1">${face(i)}</div><h2>${S.st[i]>1?`${t.n}: רמה ${S.st[i]}`:`חדש בצוות: ${t.n}`}</h2><p><b>${t.r}</b> · ${QN[t.q]}</p><p>״${t.t}״</p><p>${pwT(i)}. חנות אהובה: ${BIZ[t.f].n}.</p><button class="buy" data-d="x">יאללה, לעבודה</button>`)}
+ if(a==='fs'){toast(`${FS[i].n}: רמה ${S.fs[i]}`);win()}if(a==='med'){toast(`${MED[i]}! קיבלת ${MEG[i]} גוגואים`);win()}
+ if(a==='gear'){toast(`חדש בבית: ${GEAR[i].n[S.gr[i]-1]}`);win()}
+ if(a==='home'){win();$('panel').scrollTop=0;dlg(`<h2>מזל טוב על הדירה!</h2><p>עברת ל: ${HOME[S.home].n}. ${HOME[S.home].t}.</p><button class="buy" data-d="x">לתלות מזוזה</button>`)}
+ if(a==='fbuy'){toast(`${FC[i].n} שלך. האוהדים כבר מבקשים רכש`);win()}if(a==='fup')toast('הוחתם חלוץ. הוא אומר שחלם על זה מילדות');
+ if(a==='msell')toast(r>0?`מכרת ברווח של ${f(r)}`:'מכרת בהפסד. ״זה רק על הנייר״ נגמר');
+ if(a==='esell')toast(r>0?'נמכר ברווח!':'נמכר בהפסד. גם זה ניסיון');draw();save()};
+@@p_share@@
+/* ===== אירועים: [עסק נדרש או null, כותרת, טקסט, אפשרויות] =====
+ אפשרות: [כיתוב, עלות בשניות הכנסה, [[סיכוי, שניות הכנסה, מכפיל, משך, עסק, תוצאה],...]] */
+@@ev@@
+@@p_evs@@
+$('msg').onclick=openEv;
+$('dlg').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;const d=b.dataset.d;
+ if(d==='x')return shut();if(d==='fsgo'){shut();goTab('more','exit');$('panel').scrollTop=430;return}if(d==='amb'){S.amb=S.amb?0:1;st(b,S.amb?'לכבות רעשי רחוב':'להדליק רעשי רחוב');amb();return save()}if(d==='put'){const x=+b.dataset.x,i=+b.dataset.i;if(A.put(i,x)){till();toast(x<0?'המקום התפנה':`${TEAM[x].n} במשמרת: ${BIZ[i].n}`)}shut();draw();return save()}if(d.startsWith('ev'))return choose(+d[2],+b.dataset.c);if(d==='prot')return prot();
+ if(d==='undo'){if(S.g>=3&&lost){S.g-=3;S.cash+=lost;lost=0;toast('כאילו לא קרה כלום')}shut();draw();return save()}
+ if(d==='snd'){S.snd=S.snd?0:1;st(b,S.snd?'לכבות צלילים':'להדליק צלילים');snd(700);return}
+ if(d==='exit'){const run=S.run,cg=exCr(),p=A.exit();if(!p)return shut();tab='cash';key=pk='';ev=null;bt=null;gT=0;$('msg').style.display='none';win();dlg(`<h2>אקזיט!</h2><p>מכרת אחרי שהרווחת ${f(run)}. מעכשיו כל הכנסה מוכפלת ב-${(1+.05*S.pts).toFixed(2)}, לתמיד. הקונה הבא ירצה חברה שהכניסה ${f(goal())}.</p><p>קיבלת <b>${cg} מניות מייסד</b>. בעמוד האקזיט קונים בהן שיפורים לתמיד.</p><button class="buy" data-d="fsgo">לקנות שיפורים</button><button class="buy go" data-d="x">מתחילים מחדש</button>`);draw();return save()}
+ if(d==='wipe')return dlg('<h2>למחוק את כל ההתקדמות?</h2><p>גם הבית, הרכב, האקזיטים, הגוגואים, ההישגים וטבלת החברים יימחקו, ואי אפשר לשחזר.</p><button class="buy rd" data-d="wipe2">למחוק הכול</button><button class="buy go" data-d="x">לא, חזרה למשחק</button>');
+ if(d==='rest'&&bkS){S=bkS;bkS=null;S.last=Date.now();tab='cash';key=pk='';ev=null;bt=null;gT=0;gold=0;$('msg').style.display='none';shut();toast('הגיבוי שוחזר');draw();return save()}
+ if(d==='wipe2'){S=fresh();tab='cash';key=pk='';ev=null;bt=null;gT=0;gold=0;$('msg').style.display='none';shut();draw();save()}};
+$('info').onclick=()=>dlg(`<h2>איך משחקים</h2><p>ב-10, 30, 60 ו-90 יחידות העסק עובד פי 2 מהר בכל פעם.</p><p>מחליקים כסף למעלה, ורצף מהיר שווה יותר. עסק בלי מנהל מפעילים בלחיצה על החנות. חשבונות מגיעים כל ${MONTH} שניות, אז לא לרוקן את הקופה. כשהמשחק סגור מצטבר הרווח נטו, עד 8 שעות.</p><h3>הישגים: ${S.ach.length} מתוך ${ACH.length}</h3><ul>${ACH.map((a,i)=>`<li class="${S.ach.includes(i)?'':'no'}">${S.ach.includes(i)?'✓ ':''}<b>${a[0]}</b> · ${a[1]}</li>`).join('')}</ul><button class="buy" data-d="x">חזרה למשחק</button><button class="lk" data-d="snd">${S.snd?'לכבות צלילים':'להדליק צלילים'}</button><button class="lk" data-d="amb">${S.amb?'לכבות רעשי רחוב':'להדליק רעשי רחוב'}</button><button class="lk" data-d="wipe">להתחיל הכול מאפס</button><p style="font-size:13px;margin:6px 0 0">המטבעות והשטרות הם איורי משחק. החברות והמטבעות הדיגיטליים מומצאים. אין קשר רשמי לקבוצות הכדורגל.</p>`);
+@@p_pita@@
+@@p_loop@@
+}
+</script>
+</body>
+</html>

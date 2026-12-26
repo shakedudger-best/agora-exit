@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מאגורה לאקזיט</title>
+<meta name="claude:search" content="משחק טייקון ישראלי בעברית לטלפון. מחליקים מטבעות ושטרות, פותחים 17 עסקים, משקיעים בנדל״ן, במניות, בקריפטו ובקבוצות כדורגל, עוברים מאוהל במעברה עד אחוזה בקיסריה ומאופניים עד מכונית ספורט, עם משימות יומיות וחגים. Hebrew idle tycoon game: swipe shekels, illustrated Israeli streets, home upgrades, friends table.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17212b;--sub:#4f5b66;--sign:#0f4c9c;--tag:#ffdf3d;--red:#c9202b;--line:#d8dcdf;--grn:#0b6b42}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#33383d;color:var(--ink);font:500 16px/1.35 Heebo,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#app{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden}
+h2,h3,p{margin:0}h2,h3,.big{font-weight:900}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid #17212b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div id="app">
+<style>
+#hud{flex:none;position:relative;background:var(--sign);color:#fff;padding:11px 66px 9px;text-align:center;z-index:2;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px #fff}
+#cash{font-weight:900;font-size:clamp(26px,8vw,40px);line-height:1.1;white-space:nowrap;letter-spacing:-.5px}#cash.neg{color:#ffd0c9}#cash.lg{font-size:clamp(21px,6vw,34px);line-height:1.45}
+#rate{overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:700;min-height:19px;white-space:nowrap;margin-inline:-10px}
+#info,#gg{position:absolute;top:50%;margin-top:-22px;height:44px;border-radius:7px;background:#fff;color:var(--ink);font-weight:900}
+#info{right:13px;width:44px;font-size:21px}#gg{left:13px;padding:0 8px;display:flex;align-items:center;gap:4px;font-size:17px}#gg svg{width:17px;height:21px}
+#money{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#8cc4df;cursor:grab}
+#cam{position:absolute;inset:-2.5%;animation:sway 9s ease-in-out infinite alternate;will-change:transform}#cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:92% 30%;pointer-events:none}#cam img:not([src]){display:none}#bgi{transition:opacity .5s}
+@keyframes sway{0%{transform:translate(-.7%,-.35%) scale(1)}50%{transform:translate(.4%,.3%) scale(1.012)}100%{transform:translate(.8%,-.2%) scale(1.004)}}
+#mvl{position:absolute;inset:0;pointer-events:none}.mv{position:absolute;inset:0;will-change:transform,opacity;opacity:0}#cam .mv img{opacity:0}#cam .mv img.on{opacity:1}.nite .mv{filter:brightness(.56) saturate(1.05)}.dusk .mv{filter:sepia(.3) saturate(1.25) brightness(.8)}
+#shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#0000,#0007);pointer-events:none}
+#chips{position:absolute;top:8px;inset-inline:10px;display:flex;gap:8px;z-index:3}
+#chips button{flex:1;background:#fff;border-radius:6px;padding:6px 10px;text-align:start;font-size:13px;font-weight:700;line-height:1.25;min-height:50px;box-shadow:0 1px 3px #0005}
+#chips #bill{background:#fdf6d8}
+#chips b{display:block;font-size:15px;font-weight:900;white-space:nowrap}
+.pb{height:22px;border-radius:4px;background:#e1e5e8;position:relative;overflow:hidden;margin:4px 0;font-size:13px}
+.pb u{position:absolute;inset:0;background:#7cc49a;transform-origin:100% 0;transform:scaleX(0)}
+.pb s{position:absolute;inset:0;text-decoration:none;text-align:center;line-height:22px;font-weight:700;white-space:nowrap}
+#chips .pb{height:6px;margin:4px 0 0}#chips .pb u{background:var(--grn)}#chips #bill u{background:var(--red)}
+.sg{position:absolute;z-index:2;left:12px;top:72px;background:var(--sign);color:#fff;border-radius:6px;padding:5px 11px;text-align:center;font-size:13px;line-height:1.2;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--sign),inset 0 0 0 3px #fff,0 1px 3px #0006;pointer-events:none}
+.sg b{display:block;font-size:17px;font-weight:900}.sg span{display:block}
+#day{position:absolute;z-index:3;top:72px;right:10px;min-height:44px;background:var(--ink);color:#fff;border-radius:6px;padding:5px 11px;font-weight:700;font-size:14px}#day.rdy{background:var(--red)}
+#hb{position:absolute;z-index:2;top:124px;right:10px;display:none;align-items:center;gap:6px;background:#fff;border-radius:6px;padding:4px 9px;font-weight:900;font-size:14px;box-shadow:0 1px 3px #0005;pointer-events:none}#hb svg{width:26px;height:26px}
+#stack,#hand{position:absolute;left:50%;bottom:-2%;width:min(104vw,58vh,520px);aspect-ratio:860/740;transform:translateX(-50%)}
+#hand{pointer-events:none;z-index:5;animation:hold 3.4s ease-in-out infinite alternate}@keyframes hold{to{transform:translate(-50%,3px)}}
+.nite #stack,.nite #hand{filter:brightness(.8) saturate(.9)}.dusk #vei,.dusk #hoi{filter:sepia(.3) saturate(1.25) brightness(.8)}.nite #vei{filter:brightness(.56) saturate(1.05)}.nite #hoi{filter:brightness(.75) saturate(1.1)}
+#cu{position:absolute;z-index:6;left:10px;bottom:12px;display:none;background:var(--tag);border:2px solid var(--ink);border-radius:6px;min-height:50px;padding:5px 12px;font-weight:900;font-size:14px;line-height:1.2;text-align:start;white-space:pre-line;animation:nud .7s ease-in-out infinite alternate}
+
+#stack>div{position:absolute;inset:0}#stack img,.fl img{width:100%;height:100%;display:block;-webkit-user-drag:none}
+.un{pointer-events:none}#stack .un{transform-origin:50% 60%}.fl{position:absolute;pointer-events:none;z-index:4}.fl svg{width:100%;height:100%}
+#stack.gold .top{filter:drop-shadow(0 0 10px #fff)}
+#hint{position:absolute;bottom:47%;inset-inline:0;text-align:center;pointer-events:none;z-index:5}
+#hint span{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:18px;padding:8px 16px;border-radius:8px;animation:nud .8s ease-in-out infinite alternate}
+@keyframes nud{to{transform:translateY(-12px)}}
+#combo,#boost{position:absolute;bottom:12px;z-index:3;padding:4px 10px;border-radius:6px;visibility:hidden;pointer-events:none;font-weight:900}
+#combo{right:10px;bottom:auto!important;top:178px;font-size:18px;color:#fff;background:var(--red)}#boost{left:10px;bottom:74px!important;font-size:14px;background:var(--tag)}
+.txt{position:absolute;pointer-events:none;z-index:5;font-weight:900;font-size:23px;color:#0b3d25;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff;animation:up .8s ease-out forwards;white-space:nowrap}
+@keyframes up{to{transform:translateY(-90px);opacity:0}}
+#pita{position:absolute;width:70px;height:70px;display:none;z-index:6;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-9px) rotate(8deg)}}
+</style>
+<header id="hud"><div id="cash">0 ₪</div><div id="rate"></div>
+<button id="info" aria-label="הסבר, הישגים והגדרות">?</button><button id="gg" aria-label="גוגואים"></button></header>
+<section id="money" aria-label="מסך השקלים">
+<div id="cam"><img id="bgi" alt=""><img id="hoi" alt=""><div id="mvl"></div><img id="vei" alt=""></div><div id="shade"></div>
+<div id="sgn"></div>
+<div id="chips"><button id="goal"></button><button id="bill"></button></div>
+<button id="day"></button><div id="hb"></div>
+<button id="cu"></button>
+<div id="stack"><div class="un"></div><div class="top"></div></div><img id="hand" src="img/H.webp" alt="">
+<div id="hint"><span>להחליק את הכסף למעלה</span></div>
+<div id="boost"></div><div id="combo"></div>
+<button id="pita" aria-label="פיתת זהב"><svg viewBox="0 0 60 60"><path d="M6 24a24 24 0 0 0 48 0z" fill="#ffc928"/><path d="M6 24a24 24 0 0 0 24 24V24z" fill="#ffdf70"/><path d="M4 25q6-9 12-3 6-9 13-2 7-8 13-1 8-6 14 6z" fill="#53a63a"/><circle cx="20" cy="17" r="8" fill="#8a5420"/><circle cx="35" cy="14" r="9" fill="#a0652a"/><circle cx="46" cy="20" r="5" fill="#e0402f"/></svg></button>
+</section>
+<style>
+#panel{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:20px;background:#fff}
+#sub,#qty{display:none;gap:6px;padding:8px 12px;flex:none;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+#sub button,#qty button{flex:none;min-width:48px;height:44px;border-radius:6px;font-weight:700;background:#e9edf0;padding:0 12px;position:relative}
+#sub button[aria-pressed=true]{background:var(--sign);color:#fff}#qty button[aria-pressed=true]{background:var(--ink);color:#fff}
+#qty{align-items:center;padding-block:5px}#qty span{margin-inline-end:auto;font-size:14px;color:var(--sub)}#qty button{height:44px}
+.row{display:grid;grid-template-columns:90px minmax(0,1fr) 110px;gap:9px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.row.two{grid-template-columns:minmax(0,1fr) 116px}
+.row h3,.card h3{font-size:18px;line-height:1.15}.row p,.card p{font-size:14px;color:var(--sub);line-height:1.3}
+.pic{position:relative;width:90px;height:82px}.pic svg{width:100%;height:100%;display:block}.pic.c svg{border-radius:0}
+.pic b{position:absolute;bottom:-3px;right:-3px;background:var(--ink);color:#fff;border-radius:5px;padding:0 7px;font-size:14px}
+.spd{position:absolute;top:-3px;left:-3px;font-style:normal;font-weight:900;font-size:13px;line-height:1.35;background:var(--tag);color:var(--ink);border:1.5px solid var(--ink);border-radius:5px;padding:0 5px}
+.off .pic svg{filter:grayscale(1) opacity(.55)}
+.buy{min-height:54px;width:100%;border-radius:4px;background:var(--tag);border:2px solid #17212b;color:#17212b;font-weight:900;font-size:14px;letter-spacing:-.2px;line-height:1.2;padding:4px 2px;white-space:pre-line}
+.buy:active{transform:scale(.97)}
+.buy:disabled{background:#eceff1;border-color:#c5ccd1;color:#5a6670;cursor:default}
+.go{background:#fff}.grn{background:var(--grn);color:#fff;border-color:#06472b}.rd{background:var(--red);color:#fff;border-color:#8d121b}
+.card{padding:13px 12px;border-bottom:1px solid var(--line)}
+.card .tp{display:grid;grid-template-columns:104px 1fr;gap:12px}.card .tp>img{display:block}.pic img{width:100%;height:100%;object-fit:contain;display:block}.off .pic img{filter:grayscale(1) opacity(.55)}.card .tp>svg{width:104px;height:84px}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.card .up{color:var(--grn);font-weight:700}.card .dn{color:#b01a24;font-weight:700}
+.pad{padding:15px 12px}.pad p{margin:7px 0}.pad h2{font-size:25px;line-height:1.1}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.stat div{border-top:3px solid var(--sign);padding-top:5px;font-size:15px}.stat .big{display:block;font-size:21px;white-space:nowrap}
+.room{position:relative;aspect-ratio:800/548;overflow:hidden;background:#cfe1e8}.room img{position:absolute;inset:0;width:100%;height:100%;display:block}.room .wn{inset:2% 20% auto;width:60%;height:62%;object-fit:cover;object-position:60% 42%}.room.nt img:not(.wn){filter:brightness(.74) sepia(.12)}
+#rm{position:relative;border-bottom:4px solid var(--ink)}#rm>svg{display:block;width:100%}#rm .sg{left:auto;right:10px;top:10px}
+#chart{height:150px;background:#101820;direction:ltr;border-radius:6px;margin:10px 0}#chart svg{width:100%;height:100%;display:block}
+.chs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.chs .buy{min-height:64px}.tk{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.tk b{font-weight:900;text-align:center}.tk.ok{background:#eaf5ee}.tk .pb{height:8px;margin-bottom:0}
+.nos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.nos div{border:2px solid var(--line);border-radius:4px;padding:8px 5px;text-align:center;font-size:14px;line-height:1.2;min-height:56px;display:grid;place-items:center;color:#5f6b74}.nos .on{border-color:var(--ink);background:var(--tag);color:var(--ink);font-weight:700}
+.crd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 12px}.wide{grid-column:1/-1;color:var(--sub)}.cd{border:2px solid var(--ink);border-radius:6px;padding:7px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13px;line-height:1.2}.cd>b{font-size:16px;margin-top:5px}.cd>span:not(.fc){min-height:32px;color:var(--sub)}.cd em{font-style:normal;font-weight:900;margin:3px 0 6px}.cd .buy{margin-top:auto;min-height:44px}
+.fc{display:block;width:100%;aspect-ratio:1;border-radius:5px;overflow:hidden;background:#cfe1e8}.fc img{width:100%;height:100%;display:block;object-fit:cover}.q1{background:#8fbdf0}.q2{background:#ffd84a}.t0{color:var(--sub)}.t1{color:#0f4c9c}.t2{color:#8a5a00}
+.sh{display:grid;grid-template-columns:66px minmax(0,1fr) 100px;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.sh h3{font-size:18px;line-height:1.15}.sh p{font-size:14px;color:var(--sub);line-height:1.25}.sh .pwr{color:var(--grn);font-weight:700}.slot{width:66px}.add{display:grid;place-items:center;font-size:30px;font-weight:900;background:#fff;border:2px dashed #7b8790;color:var(--sub)}.okk{text-align:center;color:var(--grn);font-weight:900}
+.alb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px 16px}.alb button{font-size:14px;line-height:1.2;text-align:center}.alb b{display:block;margin-top:3px}.alb i{font-style:normal;font-size:13px;color:var(--sub);white-space:nowrap}.lk .fc img,.spc .lk img{filter:brightness(0) opacity(.45)}
+.spc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}.spc>div{border:2px solid var(--line);border-radius:6px;padding:8px;text-align:center;font-size:14px;line-height:1.25}.spc img{width:100%;aspect-ratio:86/70;object-fit:contain;display:block}.spc b{display:block;font-size:16px;font-weight:900}.spc p{margin:5px 0}.spc em{font-style:normal;font-weight:700;color:var(--grn)}.spc .lk em{color:var(--sub)}.spc span{color:var(--sub)}
+.big1{width:150px;margin:0 auto 10px}.pk button{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;width:100%;text-align:start;font-size:14px}.pk span:not(.fc) b{display:block;font-size:16px}
+.fld{display:block;width:100%;min-height:48px;border:2px solid var(--ink);border-radius:4px;padding:8px 10px;font-size:16px;margin:6px 0 10px;background:#fff}
+textarea.fld{min-height:74px;resize:none}
+.lb{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:11px 12px;border-bottom:1px solid var(--line);align-items:center}
+.lb b{font-weight:900}.lb i{font-style:normal;font-weight:900;font-size:20px;color:var(--sign)}.lb span{display:block;font-size:13px;color:var(--sub)}.lb.me{background:#fff7c9}
+#coach{display:none;flex:none;width:100%;min-height:46px;background:var(--grn);color:#fff;font-weight:700;font-size:15px;padding:7px 12px;text-align:center}
+nav button.pt{animation:pt .7s ease-in-out infinite alternate}@keyframes pt{to{background:var(--grn)}}
+#panel>*{animation:inn .22s ease-out}@keyframes inn{from{opacity:.3;transform:translateY(8px)}}
+#msg{display:none;flex:none;align-items:center;gap:10px;width:100%;min-height:50px;background:var(--tag);padding:7px 12px;text-align:start;font-weight:700;border-top:2px solid var(--ink)}
+#msg b{margin-inline-start:auto;background:var(--ink);color:#fff;padding:6px 12px;border-radius:5px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:#2b3035;color:#fff;flex:none}
+nav button{height:62px;font-size:14px;font-weight:700;position:relative;display:grid;place-items:center;align-content:center;gap:2px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+nav button[aria-selected=true]{background:var(--sign)}
+nav button:focus-visible{outline-color:#fff;outline-offset:-5px}
+nav i,#sub i{position:absolute;top:6px;left:12px;width:10px;height:10px;border-radius:50%;background:var(--tag);display:none}#sub i{left:3px;top:3px;background:var(--red)}
+</style>
+<div id="sub"></div>
+<div id="qty"><span>כמה לקנות בכל פעם</span><button data-q="1">1</button><button data-q="10">10</button><button data-q="0">מקס׳</button></div>
+<main id="panel" hidden></main>
+<button id="coach"></button>
+<button id="msg"><span id="msgt"></span><b>לפתוח</b></button>
+<nav role="tablist">
+<button role="tab" data-tab="cash"><svg viewBox="0 0 24 24"><path d="M2 7h20v11H2z"/><circle cx="12" cy="12.500" r="2.500"/></svg>שקלים</button>
+<button role="tab" data-tab="biz"><svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>עסקים<i></i></button>
+<button role="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>הבית<i></i></button>
+<button role="tab" data-tab="inv"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 15l5-5 4 3 7-8M15 5h5v5"/></svg>השקעות<i></i></button>
+<button role="tab" data-tab="more"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM2 5h20v4H2zM12 5v15M12 5q-6-5-7 0M12 5q6-5 7 0"/></svg>עוד<i></i></button>
+</nav>
+<style>
+#toast{position:absolute;bottom:84px;inset-inline:16px;background:var(--ink);color:#fff;border-radius:7px;padding:12px 16px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:8;font-weight:700}
+#ov{position:absolute;inset:0;background:#0b131ab8;display:none;place-items:center;padding:18px;z-index:9;overflow:auto}
+#dlg{background:#fff;border-radius:8px;padding:22px 18px 18px;width:100%;max-width:420px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px var(--sign)}
+#dlg h2{font-size:25px;line-height:1.15}#dlg p{margin:10px 0 14px;font-size:17px}#dlg .buy{font-size:16px;margin-top:9px;display:block}
+#dlg ul{margin:0;padding:0;list-style:none;max-height:32vh;overflow:auto}#dlg li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}#dlg li.no{color:#5f6b74}
+#dlg .ln{display:flex;justify-content:space-between;gap:10px}#dlg .lk{width:100%;min-height:44px;text-decoration:underline}
+</style>
+<div id="toast" role="status"></div>
+<div id="ov"><div id="dlg" role="dialog" aria-modal="true"></div></div>
+</div>
+<script id="core">
+/* ===== נתונים וכלכלת המשחק ===== */
+// n שם, c מחיר, g קצב התייקרות, t שניות לסבב, r הכנסה לסבב, m מנהל, mt תיאור, f=1 מנהלת
+const B=(n,c,t,m,mt,f)=>({n,c,t,m,mt,f});
+const BIZ=[
+ B('פלאפל',1200,2,'ציון מהצ׳יפס','לא סופר כדורים, סופר לקוחות'),
+ B('קיוסק ופיס',4500,3,'אברם מהקיוסק','יודע מי קנה, מי גירד ומי חייב'),
+ B('לק ג׳ל',8000,4,'שירז ציפורניים','מניקור, בנייה, וכל הרכילות של השכונה',1),
+ B('בורקס ומיץ',15000,6,'מזל מהשוק','משולש זה גבינה, מרובע זה תפוח אדמה, ואין ויכוחים',1),
+ B('חומוסייה',28000,8,'אבו-גרגיר','נגמר החומוס? סוגרים. עכשיו הוא מבשל כפול'),
+ B('ברברשופ',50000,10,'איציק פייד','״רק לסדר״. יצאת עם פס בגבה'),
+ B('ג׳חנון של שבת',90000,12,'סבתא שמעה','מתחילה ביום שישי. לא מגלה כמה מרגרינה',1),
+ B('מאפייה',160000,15,'נתן הקמח','חלות בשישי, סופגניות מאוגוסט, אוזני המן מחנוכה'),
+ B('שווארמה',290000,18,'קובי הסכין','״לאפה או פיתה?״ 400 פעם ביום'),
+ B('מוניות שירות',520000,21,'נסים קו 5','יוצאים כשמתמלא. חסר רק אחד. תמיד חסר אחד'),
+ B('מוסך',950000,25,'שמעון הידיים','שומע רעש ויודע מחיר'),
+ B('מסעדת חוף',1700000,29,'רפי המציל','״הילד עם הכובע, לצאת מהמים!״'),
+ B('סוכנות רכב',4500000,34,'רונן יד-ראשונה','כל רכב היה של רופאה מרמת גן'),
+ B('צימר בצפון',9000000,40,'גליה מהגליל','ג׳קוזי, יין, וקליטה רק ליד השער',1),
+ B('אולם אירועים',19000000,46,'מוטי הפקות','600 מוזמנים, 900 באו, כולם על המעטפות'),
+ B('סוכנות ביטוח',40000000,53,'ורד מהחידושים','מתקשרת בדיוק כשהתיישבת לאכול',1),
+ B('סטארט-אפ',75000000,60,'עידו CTO','עוד ספרינט אחד וזה באוויר')];
+/* כל עסק מחזיר את ההשקעה קצת יותר לאט מהקודם */
+BIZ.forEach((b,i)=>{b.g=1.14;b.r=b.c*b.t/(190*1.12**i)});
+const NB=BIZ.length,LAST=NB-1;
+const MS=[25,50,100,150,200,300,400];
+/* מקצרי זמן: בכל כמות כזאת הסבב של העסק מתקצר בחצי */
+const SPD=[10,30,60,90];
+const UPS=[
+ ['עמבה בלי הגבלה','צ׳יפס בתוך הפיתה','״אחי, כדור לדרך״'],
+ ['ארטיק במחיר של פעם','״גרדת? תגרד עוד אחד״','כיסא פלסטיק לקבועים'],
+ ['ציפורן שבורה? עליי','נצנצים, הרבה נצנצים','״בואי, אני סוגרת אותך ב-120״'],
+ ['ביצה חומה בצד','מיץ גזר סחוט מול העיניים','״טעימה, נשמה, טעימה״'],
+ ['ניגוב חופשי','מסבחה חמה','תור של שעה בשישי'],
+ ['קפה שחור לממתינים','כיסא שמסתובב עד הסוף','זקן, שעווה ומגבת חמה'],
+ ['רסק עגבניות של סבתא','סחוג שבודק אותך','משלוח לפני הקידוש'],
+ ['ריח חלה עד הכביש','סופגנייה עם מזרק','חלה במשקל תינוק'],
+ ['שומן כבש','לאפה באש','פתוח עד ארבע בבוקר'],
+ ['״תעביר קדימה, אחי״','מזגן שעובד גם מאחור','עוצרים איפה שרוצים'],
+ ['״זה הגיר״','חלקים מקוריים, בערך','טסט באותו יום'],
+ ['אבטיח ובולגרית','מטקות על הבוקר','צ׳יפס ב-58 שקל'],
+ ['ריח של רכב חדש','״בעלים ראשון, נשבע״','מימון עד 100 תשלומים'],
+ ['ארוחת בוקר עם 14 צלוחיות','ג׳קוזי עם נוף לג׳קוזי','סוס. סתם שיהיה סוס'],
+ ['בר בשרים בכניסה','די-ג׳יי שלא מקשיב','עמדת כפכפים'],
+ ['אותיות קטנות יותר','״רק לסגור לך פינה״','תיק ביטוח משפחתי'],
+ ['קפה הפוך בחינם','המילה AI במצגת','סבב גיוס מהדוד']];
+const UPF=[4,20,90];
+/* ערך, מחיר, שם, כמה סוגי עסקים צריך כדי לפתוח */
+const COINS=[[.1,0,'10 אגורות',0],[.5,3,'חצי שקל',0],[1,15,'שקל',0],[2,60,'2 שקלים',0],[5,240,'5 שקלים',0],[10,3e3,'10 שקלים',1],[20,2e4,'שטר של 20',3],[50,2e5,'שטר של 50',5],[100,2.5e6,'שטר של 100',9],[200,2.5e7,'שטר של 200',13]];
+const EST=[
+ {n:'קריית שמונה',p:1170000,b:1,t:'הר ירוק, רכבל, ושכנים שיודעים הכול'},
+ {n:'מצפה רמון',p:1250000,b:13,t:'יעל על הגינה, מכתש מהחלון'},
+ {n:'באר שבע',p:1280000,b:0,t:'סטודנטים אוכלים פלאפל גם בשתיים בלילה'},
+ {n:'טבריה',p:1360000,b:11,t:'כנרת מהמרפסת. מפלס המים הוא שיחת חולין'},
+ {n:'אילת',p:1440000,b:11,t:'בלי מע״מ, עם 43 מעלות'},
+ {n:'קריות',p:1500000,b:10,t:'״לא חיפה, הקריות״'},
+ {n:'אשקלון',p:1720000,b:3,t:'ים, רוח, וקניון עם חניה'},
+ {n:'חיפה',p:1810000,b:8,t:'נוף לים, 214 מדרגות'},
+ {n:'אשדוד',p:2130000,b:7,t:'נמל, גלים, ותור במאפייה'},
+ {n:'נתניה',p:2850000,b:5,t:'מעלית לחוף וצרפתית בבתי הקפה'},
+ {n:'ירושלים',p:3030000,b:4,t:'אבן אמיתית, חניה דמיונית'},
+ {n:'רמת גן',p:3050000,b:15,t:'מגדלים, בורסה, ופקק בכניסה'},
+ {n:'זיכרון יעקב',p:3150000,b:13,t:'מדרחוב, יקב, וגלידה ב-24 שקל'},
+ {n:'תל אביב',p:4610000,b:-1,t:'32 מ״ר, ״מתאים למשפחה״'},
+ {n:'קיסריה',p:9500000,b:14,t:'אקוודוקט פרטי. כמעט'},
+ {n:'סביון',p:14500000,b:12,t:'השער נפתח לאט בכוונה'}];
+/* ===== מנהלים לאיסוף: נשארים אחרי אקזיט. בחנות האהובה הכוח שלהם כפול =====
+ n שם, r תפקיד, q נדירות, k כוח, v עוצמה, f חנות אהובה, t משפט */
+const TEAM=[
+ {n:'יניר',r:'אחמ״ש משמרת',q:0,k:'inc',v:0.15,f:8,t:'תגיעו רבע שעה לפני. גם הלקוחות'},
+ {n:'שירן',r:'סטודנטית שנה ג׳',q:0,k:'inc',v:0.15,f:2,t:'עובדת, לומדת, וישנה ברמזורים'},
+ {n:'דודו',r:'חזר ממילואים',q:0,k:'bill',v:0.4,f:9,t:'חוזר ביום ראשון. לא אמר איזה'},
+ {n:'אורטל',r:'ראשת צוות',q:0,k:'inc',v:0.15,f:1,t:'כבר פתחה קבוצה. כבר השתיקו אותה'},
+ {n:'מישל',r:'ותיק מ-1987',q:0,k:'cost',v:0.06,f:10,t:'פעם היה פה רק שדה, ואני'},
+ {n:'עומר',r:'שליח על אופניים',q:0,k:'inc',v:0.15,f:0,t:'אני למטה. לא, במטה השני'},
+ {n:'סבטלנה',r:'חשבת שכר',q:0,k:'bill',v:0.4,f:15,t:'חסרים 11 שקלים. מ-2019'},
+ {n:'תומר',r:'חזר מהודו',q:0,k:'gog',v:0.3,f:11,t:'הכול זורם, אחי. חוץ מהקופה'},
+ {n:'אלון',r:'יוצא יחידה מובחרת',q:1,k:'inc',v:0.35,f:13,t:'אסור לי לספר. אז מה שקרה זה ככה'},
+ {n:'ביטון',r:'רס״ר משמעת',q:1,k:'inc',v:0.35,f:10,t:'מי שנשען על הקיר, צובע אותו'},
+ {n:'יפית',r:'מנהלת קבוצת השכונה',q:1,k:'all',v:0.05,f:5,t:'מישהו יודע מה היה הבום?'},
+ {n:'אבי',r:'קבלן שיפוצים',q:1,k:'cost',v:0.12,f:14,t:'שבועיים, ואני אצלך'},
+ {n:'ד״ר רונית',r:'יועצת ארגונית',q:1,k:'inc',v:0.35,f:16,t:'אין בעיות. יש אתגרים בחשבונית'},
+ {n:'זקי',r:'מלך השוק',q:1,k:'cost',v:0.12,f:3,t:'בשבילך? אותו מחיר, אבל בחיוך'},
+ {n:'נועה',r:'אנליסטית נתונים',q:1,k:'inc',v:0.35,f:15,t:'הגרף עולה. אל תשאלו מה הוא מודד'},
+ {n:'גבי',r:'מנהל לילה',q:1,k:'bill',v:0.7,f:14,t:'אני רק סוגר את האור והולך'},
+ {n:'סבתא רחל',r:'המנהלת האמיתית',q:2,k:'inc',v:0.8,f:6,t:'אכלתם? לא נראה לי שאכלתם'},
+ {n:'גיגי',r:'מאכער',q:2,k:'prot',v:0.5,f:12,t:'יש לי מישהו. תמיד יש לי מישהו'},
+ {n:'פנינה',r:'מהלשכה',q:2,k:'bad',v:0.6,f:4,t:'הטופס אצלי. גם המפתח לארון'},
+ {n:'נחום',r:'סוגר עסקאות',q:2,k:'all',v:0.15,f:12,t:'תחתום פה, פה ופה. על זה אל תסתכל'}];
+const QN=['רגיל','נדיר','אגדי'],QC=[9000,120000,1.8e6];
+/* ===== כסף מיוחד: שטר החגיגות ומטבעות עם דמויות. האיורים מקוריים ===== */
+const SPC=[{n:'שישים שנה למדינת ישראל',i:'N60',d:'שטר של 20 שקל, 2008',p:'החלקה פי 60 וגוגו'},
+ {n:'הברון רוטשילד',i:'P0',d:'מטבע של חצי שקל',p:'הנדיב: דקה שלמה של הכנסות'},
+ {n:'הרמב״ם',i:'P1',d:'מטבע של שקל',p:'רופא: מוחק את החשבון הבא'},
+ {n:'לוי אשכול',i:'P2',d:'מטבע של 5 שקלים',p:'המוביל הארצי: כל העסקים פי 2 ל-40 שניות'},
+ {n:'חיים ויצמן',i:'P3',d:'מטבע של 5 שקלים',p:'המדען: 3 גוגואים'},
+ {n:'גולדה מאיר',i:'P4',d:'מטבע של 10 שקלים',p:'המטבח של גולדה: עסקי האוכל פי 3 ל-45 שניות'}];
+const FOOD=[0,3,4,6,7,8,11];
+/* ===== מניות מייסד: מקבלים רק באקזיט, והשיפורים נשארים לתמיד ===== */
+const FS=[
+ {n:'הון ראשוני',p:'מתחילים כל סיבוב עם יותר כסף בקופה',c:4,s:3,x:5},
+ {n:'שם שהולך לפניך',p:'כל ההכנסות עולות ב-12%',c:5,s:2,x:10},
+ {n:'הסכם ספקים',p:'העסקים זולים ב-5%',c:5,s:3,x:5},
+ {n:'יד מיומנת',p:'כל החלקה שווה עוד 40%',c:4,s:2,x:5},
+ {n:'מכירים אותך בבנק',p:'מתחילים כל סיבוב עם כסף גדול יותר ביד',c:5,s:4,x:4},
+ {n:'עורך דין צמוד',p:'החשבונות יורדים ב-8%',c:4,s:3,x:5},
+ {n:'תיק נדל״ן',p:'השכירות עולה ב-25%',c:5,s:3,x:5},
+ {n:'משמרת לילה',p:'עוד 4 שעות של הכנסה כשהמשחק סגור',c:6,s:4,x:4},
+ {n:'חוש לעסקים',p:'רווחים מאירועים גדולים ב-30%',c:6,s:4,x:3},
+ {n:'לוח דרושים VIP',p:'מועמד רביעי בלוח הדרושים',c:12,s:0,x:1}];
+const CAP0=[0,3e3,15e3,8e4,4e5,2e6];
+/* ===== הקרב השבועי: [מונה, מה מודדים, יעדי ארד/כסף/זהב] ===== */
+const WCH=[['sw','החלקות',[400,1200,3000]],['ev','החלטות באירועים',[8,20,45]],['ms','הכפלות של עסקים',[10,30,70]],['n60','שטרות ומטבעות מיוחדים',[5,14,30]],['xw','אקזיטים',[1,3,6]],['ga','גוגואים',[40,120,260]],['es','דירות שנקנו',[10,40,100]]];
+const MED=['ארד','כסף','זהב'],MEG=[5,10,20];
+/* חנות הגוגואים: נשאר אחרי אקזיט */
+const SHOP=[
+ {n:'יד קלה',p:'כל החלקה שווה עוד 25%',c:4,s:3,x:8},
+ {n:'רואה חשבון שמבין',p:'ההוצאות יורדות ב-7%',c:6,s:5,x:6},
+ {n:'חבר בשוק הסיטונאי',p:'העסקים זולים ב-4%',c:6,s:5,x:5},
+ {n:'שם טוב בשכונה',p:'כל ההכנסות עולות ב-10%',c:8,s:6,x:10},
+ {n:'צוות שחוזר איתך',p:'שלושה מנהלים מחכים לך בתחילת כל סיבוב',c:20,s:20,x:4},
+ {n:'פנקס טלפונים עבה',p:'הפרוטקציה חוזרת 40 שניות מוקדם יותר',c:5,s:4,x:4}];
+const SKIP=[[10,6],[30,15]];
+const ACH=[
+ ['אגורה לאגורה','100 החלקות',s=>s.taps>=100],['אגודל של ברזל','2,000 החלקות',s=>s.taps>=2000],
+ ['פתחנו','העסק הראשון',s=>s.u[0]>0],['ניגבנו','25 חומוסיות',s=>s.u[4]>=25],['הכול בלאפה','50 דוכני שווארמה',s=>s.u[8]>=50],
+ ['הבוס לא נמצא','3 מנהלים',s=>s.mg.filter(Boolean).length>=3],['בעל בית','הדירה הראשונה',s=>s.e.some(x=>x.u)],
+ ['מקריית שמונה ועד אילת','דירה ב-8 ערים',s=>s.e.filter(x=>x.u).length>=8],['קבלן שיפוצים','5 שיפוצים',s=>s.rn>=5],['קנה בזול, מכר ביוקר','דירה שנמכרה ברווח',s=>s.fl>=1],
+ ['מיליונר','מיליון שקל בסיבוב אחד',s=>s.run>=1e6],['מיליארדר','מיליארד שקל בסיבוב אחד',s=>s.run>=1e9],
+ ['פיתת זהב','10 פיתות זהב',s=>s.pt>=10],['יוניקורן מקומי','האקזיט הראשון',s=>s.ex>=1],['יזם סדרתי','5 אקזיטים',s=>s.ex>=5],
+ ['שבת שלום','10 ג׳חנון ו-10 מאפיות',s=>s.u[6]>=10&&s.u[7]>=10],['ישראלי אמיתי','להיכנס למינוס',s=>s.mi>=1],['״יש לי מישהו שם״','5 פרוטקציות',s=>s.pk>=5],
+ ['מלך השכונה','100 גוגואים בסך הכול',s=>s.ga>=100],['כל הרחוב שלי','עסק אחד מכל סוג',s=>s.u.every(Boolean)],
+ ['שישים שנה','שטר החגיגות הראשון שלך',s=>s.sp[0]>=1],['אספן מטבעות','כל 6 הכספים המיוחדים',s=>s.sp.every(Boolean)],['צוות מנצח','8 מנהלים באוסף',s=>s.st.filter(Boolean).length>=8],['אגדה מהלך','מנהל אגדי ראשון',s=>TEAM.some((t,i)=>t.q===2&&s.st[i])],['יש לי דירה','לצאת מהמעברה לשיכון',s=>s.home>=3],['שכנים של שגרירים','להגיע לסביון',s=>s.home>=7],['יושב ראש','קבוצת כדורגל ראשונה',s=>s.fc.some(x=>x.o)],['שבת בצהריים','מנגל, נרגילה ושש-בש בבית',s=>s.gr[3]&&s.gr[5]&&s.gr[6]],
+ ['על שני גלגלים','כלי הרכב הראשון',s=>s.car>=1],['מפדלים לספורט','להגיע למכונית הספורט',s=>s.car>=11],['מייסד','לקנות 5 שיפורים במניות מייסד',s=>s.fs.reduce((a,b)=>a+b,0)>=5],['גביע ראשון','לנצח בקרב שבועי',s=>s.tr>=1],['יום מושלם','100 נקודות ביום אחד',s=>s.d.c>7],['אספן נוסטלגיה','6 פריטי נוסטלגיה שונים',s=>s.nos.filter(Boolean).length>=6],['חג שמח','לשחק בזמן חג',s=>s.hs>=1]];
+const RANK=[[0,'עצמאי מתחיל'],[2500,'עוסק פטור'],[1.2e5,'עוסק מורשה'],[2e6,'חברה בע״מ'],[2e7,'איש עסקים'],[2e8,'מאכער'],[1e9,'טייקון'],[1e10,'״מקורבים אומרים״']];
+const EXIT_MIN=1e9,MONTH=100,BILL=70,PROT=240;
+/* ===== הבית: נשאר גם אחרי אקזיט ===== */
+const HOME=[
+ {n:'אוהל במעברה',c:0,he:'מעברה',t:'גשם? שמים סיר. עוד גשם? שמים עוד סיר'},
+ {n:'פחון',c:1500,he:'מעברה',t:'בקיץ תנור, בחורף מקרר. אבל יש דלת'},
+ {n:'צריף עם חצר',c:25000,he:'המושבה',t:'עץ לימון אחד, תרנגולת אחת, שכנים שמציצים'},
+ {n:'שיכון בבאר שבע',c:650000,he:'באר שבע',ar:'بئر السبع',en:"Be'er Sheva",t:'48 מ״ר על עמודים. המרפסת כבר סגורה'},
+ {n:'דירה בבת ים',c:2100000,he:'בת ים',ar:'بات يام',en:'Bat Yam',t:'קומה 7, רואים ים אם נשענים'},
+ {n:'דירה בתל אביב',c:4600000,he:'תל אביב-יפו',ar:'تل أبيب - يافا',en:'Tel Aviv-Yafo',t:'בלי מעלית, בלי חניה, עם אופי'},
+ {n:'מגדל בתל אביב',c:14000000,he:'תל אביב-יפו',ar:'تل أبيب - يافا',en:'Tel Aviv-Yafo',t:'קומה 38, לובי עם ריח, ועד בית של 2,400'},
+ {n:'וילה בסביון',c:35000000,he:'סביון',ar:'سافيون',en:'Savyon',t:'דשא שלא דורכים עליו ושער שנפתח לאט'},
+ {n:'אחוזה בקיסריה',c:80000000,he:'קיסריה',ar:'قيساريا',en:'Qesarya',t:'ים, גולף, אקוודוקט. מפה רואים את המעברה'}];
+/* e: inc הכנסות, tap החלקה, bill חשבונות, biz מחיר עסקים, gog סיכוי לגוגו */
+const GEAR=[
+ {n:['פינג׳אן על גזייה','סט קפה של שישי','פינת קפה עם עוגיות'],h:0,c:60,e:'tap',v:.1,p:'החלקה +10%'},
+ {n:['טרנזיסטור','רדיו עם קלטות','מערכת עם בס'],h:0,c:150,e:'inc',v:.03,p:'הכנסות +3%'},
+ {n:['מאוורר שמקרקש','מאוורר עמוד','מאוורר תקרה עם שלט'],h:1,c:220,e:'bill',v:.02,p:'חשבונות −2%'},
+ {n:['שש-בש עם אבן חסרה','שש-בש שלם','שש-בש צדף מדמשק'],h:1,c:180,e:'gog',v:.25,p:'סיכוי לגוגו +25%'},
+ {n:['כיסאות כתר','סט גן ״כמו חדש״','פינת ישיבה לכל החמולה'],h:2,c:350,e:'inc',v:.03,p:'הכנסות +3%'},
+ {n:['מנגל חד-פעמי','מנגל ונפנף מקרטון','טאבון בחצר'],h:2,c:400,e:'tap',v:.15,p:'החלקה +15%'},
+ {n:['נרגילה מהשוק','נרגילה עם שני צינורות','פינת נרגילה עם כריות'],h:3,c:350,e:'gog',v:.35,p:'סיכוי לגוגו +35%'},
+ {n:['פטיפון של סבא','פטיפון ותקליטים','קיר תקליטים'],h:3,c:900,e:'inc',v:.04,p:'הכנסות +4%'},
+ {n:['ספה עם ניילון','ספה פינתית','סלון עור שלא יושבים עליו'],h:4,c:3500,e:'biz',v:.02,p:'עסקים זולים ב-2%'},
+ {n:['טלוויזיה עם אנטנה','טלוויזיה וממיר','קולנוע ביתי למשחקים'],h:4,c:2800,e:'inc',v:.05,p:'הכנסות +5%'},
+ {n:['מזגן חלון','מזגן עילי, 16 מעלות','מיני-מרכזי בכל חדר'],h:5,c:5200,e:'bill',v:.03,p:'חשבונות −3%'},
+ {n:['מכונת קפסולות','מכונת אספרסו','בריסטה צמוד'],h:6,c:3500,e:'tap',v:.25,p:'החלקה +25%'}];
+/* ===== כלי רכב: נשארים אחרי אקזיט. כל שלב: עסקים +8% ===== */
+const CAR=[{n:'ברגל',c:0,t:'בריא, חינם, ומזיע'},
+ {n:'אופניים עם פדלים',c:350,t:'גלגלי עזר, סרטים בכידון, ואבא שרץ מאחור וצועק ״אני מחזיק!״'},
+ {n:'סקייטבורד',c:450,t:'שתי מדרכות שבורות עד המכולת'},
+ {n:'קורקינט חשמלי',c:2200,t:'סוללה של 40 ק״מ. לפי הקופסה'},
+ {n:'אופניים חשמליים',c:7000,t:'קסדה על הכידון, משלוח על הגב'},
+ {n:'קטנוע',c:16000,t:'עובר בין המכוניות וגם קצת ביניהן'},
+ {n:'רכב יד שמינית',c:18000,t:'טסט עד מחר. החלון נפתח רק עם מברג'},
+ {n:'משפחתית לבנה',c:150000,t:'יש בארץ עוד 400,000 בדיוק כאלה בחניון'},
+ {n:'רכב ליסינג',c:220000,t:'לא שלך, ולכן נוסעים בו על כל באמפר'},
+ {n:'ג׳יפ',c:390000,t:'נבנה למדבר. עלה פעם אחת על מדרכה'},
+ {n:'חשמלית',c:480000,t:'שקטה. הבעלים פחות'},
+ {n:'מכונית ספורט',c:2400000,t:'500 כוחות סוס, 12 קמ״ש באיילון'}];
+/* ===== נוסטלגיה: מהקופסה של 100 הנקודות ===== */
+const NOS=['אסימון','גולות זכוכית','קלטת מוקלטת מהרדיו','כרטיסיית אוטובוס מנוקבת','חמש אבנים','יו-יו','פנקס חסכון','טלפון חוגה','סיפולוקס','כובע טמבל','מפת קיר מתקפלת','מכונת כתיבה'];
+/* ===== משימות יומיות: [מונה, יעד, נקודות, טקסט] ===== */
+const TASK=[['sw',150,10,'להחליק 150 פעמים'],['buy',60,10,'לקנות 60 יחידות של עסקים'],['up',5,15,'לקנות 5 שדרוגים'],['mg',2,15,'לשכור או לשדרג 2 מנהלים'],['pt',2,10,'לתפוס 2 פינוקים שעפים במסך'],['ev',3,15,'להחליט ב-3 אירועים'],['ms',2,15,'להכפיל הכנסה של עסק פעמיים'],['es',3,10,'לקנות 3 דירות'],['bl',4,10,'לשלם 4 חשבונות בלי להיכנס למינוס'],['cb',3,10,'להגיע 3 פעמים לרצף פי 3'],['ga',6,10,'לאסוף 6 גוגואים'],['hm',2,15,'לשדרג בית, ציוד או רכב פעמיים'],['mk',2,10,'לקנות מניה או מטבע פעמיים'],['pk',1,10,'להפעיל פרוטקציה'],['n60',1,15,'להחליק שטר או מטבע מיוחד']];
+const CHEST=[20,50,80,100];
+/* ===== חגים לפי הלוח העברי: [שם, חודש, יום, אורך, עסקים שמקבלים פי 2, טקסט] ===== */
+const HOL=[
+ ['ראש השנה','Tishri',1,2,[7,12],'תפוח, דבש, ומתנה שקיבלת בשנה שעברה מאותו דוד'],
+ ['יום כיפור','Tishri',10,1,[],'הכבישים שקטים והילדים על אופניים. החשבונות עוצרים'],
+ ['סוכות','Tishri',15,8,[13,3],'כל המרפסות נהיו סוכות. הצימרים מלאים'],
+ ['חנוכה','Kislev',25,8,[7,3],'שבועיים של סופגניות, שמונה ימים של נרות'],
+ ['ט״ו בשבט','Shevat',15,1,[1,13],'שקדייה פורחת ופירות יבשים שאף אחד לא ביקש'],
+ ['פורים','Adar',14,2,[5,2,7],'תחפושות, אוזני המן, ופס זקן שצויר בטוש'],
+ ['פסח','Nisan',15,7,[14,11],'מצה עם הכול, ואז מצה בלי כלום'],
+ ['יום העצמאות','Iyar',5,1,[8,1],'מנגל על כל פיסת דשא, גם בכיכר'],
+ ['ל״ג בעומר','Iyar',18,1,[0,1],'מדורה, תפוח אדמה שרוף, וריח שנשאר עד שבועות'],
+ ['שבועות','Sivan',6,1,[3,4],'עוגות גבינה ולבן מכף רגל ועד ראש'],
+ ['ט״ו באב','Av',15,1,[14,2],'פרחים במחיר כפול וזוגות במסעדת החוף']];
+const HF=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long'}),hC={};
+const hd=d=>{const k=d.toDateString();if(!hC[k]){const p=HF.formatToParts(d);hC[k]=[p.find(x=>x.type==='month').value,+p.find(x=>x.type==='day').value]}return hC[k]};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+function holOn(d,i){const[,m,dy,len]=HOL[i];const is=x=>{const[a,b]=hd(x);return b===dy&&(a===m||m==='Adar'&&a==='Adar II')};
+ if(i===7){for(let k=-2;k<4;k++){const x=addD(d,k);if(is(x)){const w=x.getDay(),s=w===5?-1:w===6?-2:w===1?1:0;return addD(x,s).toDateString()===d.toDateString()}}return false}
+ for(let k=0;k<len;k++)if(is(addD(d,-k)))return true;return false}
+/* החג נכנס בערב: אחרי חמש כבר סופרים את היום הבא */
+function holToday(){try{const n=new Date(),d=addD(n,n.getHours()>=17?1:0);return HOL.findIndex((_,i)=>holOn(d,i))}catch(e){return -1}}
+function holNext(){const n=new Date(),o=HOL.map(()=>-1);try{for(let k=0;k<400;k++){const d=addD(n,k);HOL.forEach((_,i)=>{if(o[i]<0&&holOn(d,i))o[i]=k})}}catch(e){}return o}
+let hT=holToday();
+const dayK=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+/* ===== השקעות: כל החברות והמטבעות מומצאים ===== */
+const MK=[
+ {n:'בנק השכונה',k:'s',v:.012,d:.0003,t:'עמלה על זה שקראת את זה'},
+ {n:'אבטיח פארמה',k:'s',v:.025,d:.0004,t:'תרופה מבטיחה. מבטיחה כבר 12 שנה'},
+ {n:'סלולר ועוד סלולר',k:'s',v:.016,d:.0002,t:'חבילה ב-29.90, לשנה, ואז תתקשר'},
+ {n:'גז לים',k:'s',v:.03,d:.0004,t:'יש גז. אין צינור. יש מצגת'},
+ {n:'חומוסקוין',k:'c',v:.055,d:.0009,t:'מגובה בגרגירים'},
+ {n:'לחיים טוקן',k:'c',v:.08,d:.0009,t:'״עולה לירח״, אמר גיס של מישהו'},
+ {n:'שכונה-צ׳יין',k:'c',v:.065,d:.0009,t:'מבוזר. גם המייסדים התפזרו'}];
+const FC=[
+ {n:'מ.ס. שכונה',c:400000,a:'#ff8a1f',b:'#fff',t:'מגרש סינתטי, 14 אוהדים, 9 מהם הורים'},
+ {n:'הפועל באר שבע',c:35000000,a:'#c9202b',b:'#fff',t:'הדרום כולו ביציע'},
+ {n:'בית״ר ירושלים',c:45000000,a:'#ffd21f',b:'#111',t:'טדי מלא, השכנים ערים'},
+ {n:'הפועל תל אביב',c:40000000,a:'#c9202b',b:'#c9202b',t:'שרים גם כשמפסידים'},
+ {n:'מכבי חיפה',c:80000000,a:'#0b8a4a',b:'#fff',t:'ירוק עולה, הכרמל רועד'},
+ {n:'מכבי תל אביב',c:120000000,a:'#ffd21f',b:'#1450a3',t:'מצפים לאליפות. כל שנה. בינואר'}];
+const RIV=['בני הפקק','מ.ס. אזור התעשייה','עירוני יום שלישי','הפועל המכולת','אחי העמק התחתון','מכבי צומת'];
+const wkId=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay());return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+const fresh=()=>({v:7,cash:0,run:0,all:0,taps:0,coin:0,u:BIZ.map(()=>0),mg:BIZ.map(()=>0),up:BIZ.map(()=>0),pr:BIZ.map(()=>-1),
+ e:EST.map(()=>({u:0,paid:0,ren:0,rt:0,m:1,d:0})),bo:[],ach:[],pts:0,ex:0,rn:0,fl:0,pt:0,q:1,snd:1,last:Date.now(),
+ g:3,ga:3,sh:SHOP.map(()=>0),bill:MONTH,pc:0,pk:0,mi:0,
+ home:0,gr:GEAR.map(()=>0),mk:MK.map(()=>({p:100,h:[100],q:0,paid:0})),fc:FC.map(()=>({o:0,l:0,r:''})),fT:45,bt:0,bl:0,pend:0,n60:0,
+ name:'',pid:Math.random().toString(36).slice(2,8),fr:[],wk:{id:wkId(),e:0},
+ st:TEAM.map(()=>0),as:BIZ.map(()=>-1),bd:{t:0,c:[]},sp:SPC.map(()=>0),wv:0,cr:0,fs:FS.map(()=>0),w2:{id:wkId(),b:{},c:0},tr:0,wm:'',amb:1,car:0,ct:{},d:{k:dayK(),b:{},c:0},nos:NOS.map(()=>0),hol:{i:-1,t:0},hs:0});
+const cnt=(k,n=1)=>{S.ct[k]=(S.ct[k]||0)+n};
+const hol=()=>S.hol.t>0?S.hol.i:hT;
+function tasks(k=S.d.k){let q=k%2147483647;const rn=()=>(q=q*16807%2147483647)/2147483647;const a=TASK.map(t=>[rn(),t]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]),o=[];let p=0;for(const t of a){if(p>=120)break;o.push(t);p+=t[2]}return o}
+const tDone=t=>Math.min(t[1],(S.ct[t[0]]||0)-(S.d.b[t[0]]||0));
+const dPts=()=>Math.min(100,tasks().reduce((a,t)=>a+(tDone(t)>=t[1]?t[2]:0),0));
+const chestOk=j=>!(S.d.c>>j&1)&&dPts()>=CHEST[j];
+/* שמירות ישנות: כל עסק עובר למקום החדש שלו */
+const remap=(o,M)=>{const n={u:[],mg:[],up:[],pr:[]};for(let i=0;i<Math.max(...M)+1;i++){n.u[i]=n.mg[i]=n.up[i]=0;n.pr[i]=-1}M.forEach((j,i)=>{for(const k in n)n[k][j]=o[k][i]});return Object.assign({},o,n)};
+function load(o){if(!o||!o.v)return null;if(o.v===1){o=remap(o,[0,3,6,7,9,12,13]);o.g=o.ga=3+3*o.ach.length;o.v=2}
+ if(o.v===2){o=remap(o,[0,1,3,4,6,7,8,10,11,12,13,14,15,16]);o.v=3;o.bo=[]}
+ if(o.v===3){const M=[-1,3,8,12,-1,15],E=fresh().e;let back=0;o.e.forEach((x,k)=>{if(M[k]>=0)E[M[k]]=x;else back+=x.paid||0});o=Object.assign({},o,{e:E,cash:o.cash+back,v:4})}
+ /* גרסה 5: סכומים של החיים האמיתיים. מתחילים מאפס, ושומרים שם, נוסטלגיה ומתנה */
+ if(o.v===4){const n=fresh();n.name=o.name;n.pid=o.pid;n.nos=o.nos||n.nos;n.snd=o.snd;n.g=n.ga=15;n.reset=1;return n}
+ if(o.v===5){o=Object.assign({},o,{v:6});o.sp=SPC.map((_,i)=>i?0:o.n60||0)}
+ if(o.v===6){o=Object.assign({},o,{v:7});o.cr=10*(o.ex||0);o.w2={id:wkId(),b:{...o.ct},c:0}}
+ return Object.assign(fresh(),o)}
+let S=fresh();
+const mgd=i=>S.mg[i]||S.as[i]>=0;
+const pw=x=>TEAM[x].v*(1+.5*(Math.max(1,S.st[x])-1));
+/* sv: כוח של המנהל בחנות שלו. tg: כוח כללי של כל מי שמשובץ */
+const sv=(i,k)=>{const x=S.as[i];return x>=0&&TEAM[x].k===k?pw(x)*(TEAM[x].f===i?2:1):0};
+const tg=k=>S.as.reduce((a,x,i)=>a+(x>=0&&TEAM[x].k===k?pw(x)*(TEAM[x].f===i?2:1):0),0);
+const boost=i=>S.bo.reduce((a,b)=>a*(b.b==null||b.b===i||Array.isArray(b.b)&&b.b.includes(i)?b.m:1),1)*(hol()>=0&&HOL[hol()][4].includes(i)?2:1);
+const gear=e=>GEAR.reduce((a,g,i)=>a+(g.e===e?g.v*S.gr[i]:0),0);
+const perm=()=>(1+.05*S.pts)*(1+.03*S.ach.length)*(1+.1*S.sh[3])*(1+.12*S.home)*(1+gear('inc'))*(1+tg('all'))*(1+.12*S.fs[1])*(1+.02*S.sp.filter(Boolean).length)*(1+.02*S.nos.filter(Boolean).length)*(S.cash<0?.8:1);
+const fast=u=>SPD.filter(x=>u>=x).length;
+const cyc=i=>BIZ[i].t/2**fast(S.u[i]);
+const miles=u=>MS.filter(x=>u>=x).length;
+const estB=i=>1+.1*EST.reduce((a,e,k)=>a+(e.b===i?S.e[k].u:e.b<0?S.e[k].u*.5:0),0);
+const raw=i=>BIZ[i].r*S.u[i]*2**miles(S.u[i])*2**S.up[i]*estB(i)*perm()*(1+.08*S.car)*(1+sv(i,'inc'));
+const rev=i=>raw(i)*boost(i);
+const rent=k=>EST[k].p*.0012*S.e[k].u*(1+.5*S.e[k].ren)*perm()*(1+.25*S.fs[6]);
+const rents=()=>EST.reduce((a,_,k)=>a+rent(k),0);
+const auto=()=>rents()+BIZ.reduce((a,b,i)=>a+(mgd(i)?rev(i)/cyc(i):0),0);
+const pot=()=>rents()+BIZ.reduce((a,b,i)=>a+rev(i)/cyc(i),0);
+/* הוצאות לחודש (60 שניות): ארנונה, שכירות, משכורות, ועד בית */
+function bills(){let ar=0,sh=0,ms=0;BIZ.forEach((b,i)=>{if(!S.u[i]||!mgd(i))return;const x=raw(i)/cyc(i)*BILL*(1-Math.min(1,sv(i,'bill')));ar+=x*.09;sh+=x*.12;ms+=x*.16});
+ const k=hol()===1||S.wv?0:(1-.07*S.sh[1])*(1-gear('bill'))*(1-.08*S.fs[5]),vb=rents()*BILL*.2;return {ar:ar*k,sh:sh*k,ms:ms*k,vb:vb*k,t:(ar+sh+ms+vb)*k}}
+const net=()=>auto()-bills().t/MONTH;
+const tapV=c=>(COINS[S.coin][0]*perm()+auto()*(.02+.012*S.coin))*(1+.25*S.sh[0])*(1+gear('tap'))*(1+.4*S.fs[3])*c;
+const cst=i=>BIZ[i].c*(1-.04*S.sh[2])*(1-gear('biz'))*(1-.05*S.fs[2])*(1-Math.min(.6,sv(i,'cost')))*BIZ[i].g**S.u[i];
+const cost=(i,n)=>cst(i)*(BIZ[i].g**n-1)/(BIZ[i].g-1);
+const maxN=i=>Math.max(1,Math.floor(Math.log(Math.max(0,S.cash)*(BIZ[i].g-1)/cst(i)+1)/Math.log(BIZ[i].g)+1e-9));
+const mgC=i=>BIZ[i].c*5;
+const upC=i=>BIZ[i].c*UPF[S.up[i]];
+const estP=(k,n)=>EST[k].p*1.15**n*S.e[k].m*(1+.3*S.e[k].ren);
+const renC=k=>{let t=0;for(let n=0;n<S.e[k].u;n++)t+=estP(k,n);return t*.2};
+const shC=i=>SHOP[i].c+SHOP[i].s*S.sh[i];
+const goal=()=>EXIT_MIN*Math.min(2,1+.5*S.ex);
+const exitPts=()=>S.run<goal()||!S.u[LAST]?0:Math.min(12,Math.floor(6*(S.run/goal())**.6));
+const protMax=()=>(PROT-40*S.sh[5])*(1-Math.min(.8,tg('prot')));
+const stC=x=>QC[TEAM[x].q]*S.st[x]**1.7+(S.st[x]?0:QC[TEAM[x].q]);
+const pickStar=()=>{const z=Math.random(),q=z<.62?0:z<.92?1:2,l=TEAM.map((_,i)=>i).filter(i=>TEAM[i].q===q&&S.st[i]<5);return l.length?l[Math.random()*l.length|0]:TEAM.findIndex((_,i)=>S.st[i]<5)};
+function deal(){const c=[];if(!S.st.some(Boolean))c.push(0);for(let k=0;k<30&&c.length<3+S.fs[9];k++){const x=pickStar();if(x>=0&&!c.includes(x))c.push(x)}S.bd={t:240,c}}
+function gain(x){S.st[x]=Math.min(5,S.st[x]+1);return x}
+function earn(x){S.cash+=x;S.run+=x;S.all+=x;const w=wkNow;if(S.wk.id!==w)S.wk={id:w,e:0};S.wk.e+=x}
+let wkNow=wkId();
+function gogo(n){cnt('ga',n);S.g+=n;S.ga+=n}
+function pay(c){if(S.cash<c)return false;S.cash-=c;return true}
+const gearC=i=>GEAR[i].c*[1,8,45][S.gr[i]];
+const fcU=i=>FC[i].c*.12*1.5**S.fc[i].l;
+const fcW=i=>.34+.08*S.fc[i].l;
+function bet(up,fr){const a=Math.max(0,S.cash)*fr;if(S.bl>0||a<=0)return null;S.cash-=a;S.bt++;const w=Math.random()<.46;S.pend=w?a*1.8:0;if(S.bt>=8){S.bt=0;S.bl=600}return {w,a,up}}
+const kinds=()=>S.u.filter(Boolean).length;
+const coinOk=()=>{const c=COINS[S.coin+1];return !!c&&kinds()>=c[3]};
+const fsC=i=>FS[i].c+FS[i].s*S.fs[i];
+const exCr=()=>S.run<goal()||!S.u[LAST]?0:8+2*Math.min(5,S.ex)+Math.min(12,Math.floor(8*(S.run/goal()-1)));
+const wch=(id=S.w2.id)=>{const d=new Date(Math.floor(id/1e4),Math.floor(id/100)%100-1,id%100,12);return WCH[Math.round(d.getTime()/6048e5)%WCH.length]};
+const wSc=()=>(S.ct[wch()[0]]||0)-(S.w2.b[wch()[0]]||0);
+const medOk=j=>!(S.w2.c>>j&1)&&wSc()>=wch()[2][j];
+/* שבוע חדש: הגביע הולך למי שהוביל בטבלה */
+function newWeek(){const id=S.w2.id,me=wSc(),o=S.fr.filter(r=>r.k===id&&r.c!=null);let m='';if(o.length&&me>0&&o.every(r=>me>=r.c)){S.tr++;gogo(15);m=`ניצחת בקרב השבועי על ${wch(id)[1]}! גביע אחד ו-15 גוגואים.`}else if(o.length){const b=o.sort((x,y)=>y.c-x.c)[0];m=`${b.n} ניצח השבוע עם ${b.c}. השבוע הזה שלך.`}S.w2={id:wkNow,b:{...S.ct},c:0};S.wm=m}
+const A={
+ fs(i){const c=fsC(i);if(S.fs[i]>=FS[i].x||S.cr<c)return 0;S.cr-=c;S.fs[i]++;return 1},
+ med(j){if(!medOk(j))return 0;S.w2.c|=1<<j;gogo(MEG[j]);return 1},
+ hire(x){if(!S.bd.c.includes(x)||S.st[x]>4||!pay(stC(x)))return 0;gain(x);cnt('mg');S.bd.c=S.bd.c.filter(y=>y!==x);return 1},
+ redeal(){if(S.g<3)return 0;S.g-=3;deal();return 1},
+ put(i,x){if(x>=0&&!S.st[x])return 0;if(x>=0)S.as=S.as.map(y=>y===x?-1:y);S.as[i]=x;if(x>=0&&S.u[i]&&S.pr[i]<0)S.pr[i]=0;return 1},
+ home(){const h=HOME[S.home+1];if(!h||!pay(h.c))return 0;S.home++;cnt('hm');gogo(3);return 1},
+ car(){const h=CAR[S.car+1];if(!h||!pay(h.c))return 0;S.car++;cnt('hm');gogo(1);return 1},
+ party(i){if(S.g<12||i===1)return 0;S.g-=12;S.hol={i,t:600};S.hs++;return 1},
+ chest(j){if(!chestOk(j))return 0;S.d.c|=1<<j;const P=pot()+.1;
+  if(j===0){gogo(3);earn(P*120);return ['3 גוגואים',P*120]}if(j===1){gogo(6);S.bo.unshift({m:2,t:180,b:null});return ['6 גוגואים, וכל העסקים פי 2 ל-3 דקות',0]}if(j===2){gogo(5);const x=pickStar();if(x>=0)gain(x);earn(P*300);return ['5 גוגואים',P*300,null,0,x]}
+  const n=Math.random()*NOS.length|0,z=S.nos[n]++;gogo(z?28:20);earn(P*420);return [`${z?28:20} גוגואים`,P*420,n,z]},
+ gear(i){if(S.gr[i]>2||GEAR[i].h>S.home||!pay(gearC(i)))return 0;S.gr[i]++;cnt('hm');return 1},
+ mbuy(i,fr){const m=S.mk[i],a=S.cash*fr;if(!(a>0))return 0;S.cash-=a;m.q+=a*.99/m.p;m.paid+=a;cnt('mk');return a},
+ msell(i){const m=S.mk[i];if(!m.q)return 0;const v=m.q*m.p*.99,g=v-m.paid;S.cash+=v;m.q=m.paid=0;return g||1},
+ fbuy(i){const x=S.fc[i];if(x.o||!pay(FC[i].c))return 0;x.o=1;return 1},
+ fup(i){const x=S.fc[i];if(!x.o||x.l>4||!pay(fcU(i)))return 0;x.l++;return 1},
+ biz(i){const n=S.q||maxN(i);if(!pay(cost(i,n)))return 0;const a=miles(S.u[i]),z=fast(S.u[i]);S.u[i]+=n;const d=miles(S.u[i])-a,q=fast(S.u[i])-z;cnt('buy',n);if(mgd(i)&&S.pr[i]<0)S.pr[i]=0;if(d>0){cnt('ms',d);gogo(d);return q>0?4:2}return q>0?3:1},
+ mgr(i){if(S.mg[i]||!S.u[i]||!pay(mgC(i)))return 0;S.mg[i]=1;cnt('mg');if(S.pr[i]<0)S.pr[i]=0;return 1},
+ upg(i){if(S.up[i]>2||!pay(upC(i)))return 0;S.up[i]++;cnt('up');return 1},
+ coin(){if(!coinOk()||!pay(COINS[S.coin+1][1]))return 0;S.coin++;cnt('up');return 1},
+ run(i){if(S.u[i]&&S.pr[i]<0){S.pr[i]=0;return 1}return 0},
+ ebuy(k){const e=S.e[k],p=estP(k,e.u);if(e.u>=10||!pay(p))return 0;e.u++;e.paid+=p;cnt('es');return 1},
+ esell(k){const e=S.e[k];if(!e.u||e.rt)return 0;const p=estP(k,e.u-1)*.95,av=e.paid/e.u;S.cash+=p;e.paid-=av;e.u--;if(p>av)S.fl++;if(!e.u){e.ren=0;e.paid=0}return p-av||1},
+ eren(k){const e=S.e[k];if(!e.u||e.rt||e.ren>2||!pay(renC(k)))return 0;e.rt=60;return 1},
+ shop(i){const c=shC(i);if(S.sh[i]>=SHOP[i].x||S.g<c)return 0;S.g-=c;S.sh[i]++;return 1},
+ skip(i){const[m,c]=SKIP[i];if(S.g<c||net()<=0)return 0;S.g-=c;const v=net()*m*60;earn(v);return v},
+ exit(){const p=exitPts(),cr=exCr();if(!p)return 0;const o=S;S=fresh();for(const k of['all','taps','ach','rn','fl','pt','q','snd','g','ga','sh','pk','mi','pc','home','gr','n60','name','pid','fr','wk','car','ct','d','nos','hol','hs','st','as','bd','sp','cr','fs','w2','tr','wm','amb'])S[k]=o[k];
+  S.pts=o.pts+p;S.ex=o.ex+1;S.cr+=cr;cnt('xw');S.cash=CAP0[S.fs[0]];S.coin=2*S.fs[4];gogo(15);for(let i=0;i<Math.min(NB,3*S.sh[4]);i++){S.mg[i]=1;S.pr[i]=0}S.as.forEach((x,i)=>{if(x>=0)S.pr[i]=-1});return p}};
+let mkt=0,mk2=0;
+function ticks(){for(const [i,d] of MK.entries()){const m=S.mk[i];m.p*=Math.exp((Math.random()+Math.random()+Math.random()-1.5)*2*d.v+d.d-d.v*d.v*.5);
+  if(d.k==='c'&&Math.random()<.0012){m.p*=.35;if(typeof onCrash==='function')onCrash(d,m)}
+  if(m.p>4000)m.p*=.4;if(m.p<2)m.p=2;m.h.push(+m.p.toFixed(2));if(m.h.length>40)m.h.shift()}}
+function match(){FC.forEach((c,i)=>{const x=S.fc[i];if(!x.o)return;const z=Math.random(),w=fcW(i),v=RIV[Math.random()*RIV.length|0],a=1+Math.random()*3|0,b=Math.random()*a|0;
+  if(z<w){earn(c.c*.05*perm());x.r=`ניצחון ${a}:${b} על ${v}`}else if(z<w+.27){earn(c.c*.02*perm());x.r=`תיקו ${b}:${b} עם ${v}`}else x.r=`הפסד ${b}:${a} ל${v}. השופט`})}
+function step(dt){
+ for(let i=0;i<NB;i++){if(S.pr[i]<0||!S.u[i])continue;S.pr[i]+=dt/cyc(i);
+  if(S.pr[i]>=1){if(mgd(i)){const n=Math.floor(S.pr[i]);earn(rev(i)*n);S.pr[i]-=n}else{earn(rev(i));S.pr[i]=-1}}}
+ earn(rents()*dt);
+ S.bo=S.bo.filter(b=>(b.t-=dt)>0);if(S.pc>0)S.pc=Math.max(0,S.pc-dt);
+ if(S.u[0]&&(S.bill-=dt)<=0){S.bill=MONTH;const b=bills().t,p=S.cash>=0;S.wv=0;S.cash-=b;if(p&&S.cash<0){S.mi++;if(typeof onMinus==='function')onMinus(b)}else if(b&&p&&(cnt('bl'),0)){}else if(b&&typeof onBill==='function')onBill(b)}
+ for(const e of S.e)if(e.rt&&(e.rt-=dt)<=0){e.rt=0;e.ren++;S.rn++}
+ if((mk2+=dt)>3){mk2=0;ticks();wkNow=wkId();if(S.w2.id!==wkNow)newWeek();const h=holToday();if(h!==hT){hT=h}if(hT>=0&&!S.hs)S.hs=1;if(S.d.k!==dayK())S.d={k:dayK(),b:{...S.ct},c:0}}
+ if(S.u[0]&&(S.bd.t-=dt)<=0)deal();
+ if(S.hol.t>0)S.hol.t=Math.max(0,S.hol.t-dt);
+ if(S.bl>0)S.bl=Math.max(0,S.bl-dt);
+ if((S.fT-=dt)<=0){S.fT=45;match()}
+ if((mkt+=dt)>15){mkt=0;for(const e of S.e){const o=e.m;e.m=Math.min(1.5,Math.max(.65,e.m+(Math.random()-.5)*.16+(1-e.m)*.09));e.d=e.m-o}}
+ ACH.forEach((a,i)=>{if(!S.ach.includes(i)&&a[2](S)){S.ach.push(i);gogo(3);if(typeof onAch==='function')onAch(a)}});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),pick=a=>a[Math.random()*a.length|0];
+const UN=['','','מיליון','מיליארד','טריליון','קוודריליון','קווינטיליון','סקסטיליון','ספטיליון'];
+function f(x){if(x<0)return 'מינוס '+f(-x);if(x<1000)return (x<100&&x%1>.001?x.toFixed(2):Math.floor(x+.001))+'\u00a0₪';
+ if(x<1e6)return Math.floor(x).toLocaleString('en-US')+'\u00a0₪';
+ const k=Math.min(8,Math.floor(Math.log10(x)/3)),v=x/1000**k;return (v>=1e4?v.toExponential(2):v.toFixed(v<10?2:v<100?1:0))+'\u00a0'+UN[k]+'\u00a0₪'}
+const tm=s=>s>=60?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+' דק׳':Math.ceil(s)+' שנ׳';
+/* ===== ציור: כל הציורים מקוריים, בהשראת הרחוב הישראלי ===== */
+const R=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`,Q=(d,c,o='')=>`<path d="${d}" fill="${c}" ${o}/>`,L=(d,c,w=2,o='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" ${o}/>`,C=(x,y,r,c,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${o}/>`;
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const dud=(x,y)=>Q(`M${x} ${y}l9-13h15l-7 13z`,'#26425c')+L(`M${x+5} ${y-6}h15`,'#5f7f9b',.8)+R(x+15,y-20,20,9,'#f4f4f0','rx="4"')+R(x+15,y-14,20,3,'#0002','rx="1.500"')+L(`M${x+19} ${y-11}v11M${x+31} ${y-11}v11`,'#777',1.2);
+const cypress=(x,y,h)=>Q(`M${x} ${y-h}q${h*.16} ${h*.5} ${h*.09} ${h}h-${h*.18}q-${h*.07}-${h*.5} ${h*.09}-${h}z`,'#2f5a3a')+Q(`M${x} ${y-h}q${h*.16} ${h*.5} ${h*.09} ${h}h-${h*.07}z`,'#1f4229');
+const palm=(x,y,h)=>L(`M${x} ${y}q6-${h*.5} 0-${h}`,'#7d6244',7)+L(`M${x} ${y}q6-${h*.5} 0-${h}`,'#5b452e',7,'stroke-dasharray="2 5"')+[[-34,4],[-28,-14],[-12,-24],[12,-24],[28,-14],[34,4],[-20,16],[20,16]].map(([a,b])=>Q(`M${x} ${y-h}q${a*.5} ${b-14} ${a} ${b+8}q${-a*.4}-8 ${-a} ${-b-8}z`,b>0?'#3c6b35':'#558a42')).join('')+C(x-4,y-h+5,4,'#a5611d')+C(x+5,y-h+6,4,'#8a4f16');
+const ficus=(x,y,r)=>R(x-4,y-r*1.2,8,r*1.2,'#6b5a45')+C(x,y-r*1.8,r,'#2f6338')+C(x-r*.8,y-r*1.4,r*.7,'#275430')+C(x+r*.8,y-r*1.5,r*.75,'#3d7a45')+C(x-r*.2,y-r*2.2,r*.6,'#4c8d50');
+const tod=()=>{const h=new Date().getHours();return h>=6&&h<16?'d':h>=16&&h<18||h===5?'g':'n'};
+/* שלט רחוב */
+const sign=(h)=>`<div class="sg"><b>${h.he}</b>${h.ar?`<span>${h.ar}</span><span dir="ltr">${h.en}</span>`:''}</div>`;
+const coinSvg=k=>`<img src="img/${k<6?'C'+k:'N'+[20,50,100,200][k-6]}.webp" alt="">`;
+const PIC=BIZ.map((_,i)=>`<img src="img/b${i}.webp" alt="" loading="lazy">`);
+const at=(x,y,s,h)=>`<g transform="translate(${x} ${y}) scale(${s})">${h}</g>`;
+const EB=(x,y,w,c='#ece2cd')=>R(x,y,w,74-y,c)+R(x+w-3,y,3,74-y,'#0002')+Array.from({length:Math.max(1,Math.floor((70-y)/7))},(_,i)=>R(x+2,y+3+i*7,w-7,3,'#486673')).join('');
+const ES=(a,b,g,inner)=>`<svg viewBox="0 0 104 84" aria-hidden="true">${R(0,0,104,84,a)}${R(0,40,104,44,b,'opacity=".25"')}${C(84,16,8,'#fff6d2')}${inner}${R(0,74,104,10,g)}</svg>`;
+const sea=(y=56)=>R(0,y,104,84-y,'#2e86ad')+L(`M8 ${y+5}h16M40 ${y+9}h20M74 ${y+5}h14`,'#9fd3e2',1.200);
+const EP0=[
+ ES('#a9d5e8','#fff','#6c9a4c',Q('M0 60L26 22 48 44 76 10 104 46V84H0z','#4f8450')+Q('M76 10l-8 10 8-2 7 5 4-3z','#fff')+L('M4 62L74 20','#333',1)+R(34,42,8,6,'#c9202b')+EB(8,56,16)+EB(56,54,20)+EB(82,58,14)),
+ ES('#bfe2ec','#fff','#b7a27a',Q('M0 44q30-14 60-6t44-8v40H0z','#a58a6b')+R(0,48,104,18,'#2f7fa3')+L('M10 54h16M50 58h20','#a4d5e3',1.200)+Q('M60 58h20l-4 5H64z','#fff')+L('M70 58V46','#fff',1.500)+EB(4,56,18,'#4b4a4a')+EB(26,60,16,'#5a5856')+at(94,74,0.45,palm(0,0,60))),
+ ES('#f7dcb0','#e7a96b','#c7965a',Q('M0 50h30l8 22h28l10-22h28v34H0z','#b9743f')+Q('M0 58h34l3 7h-37zM104 58H74l-3 7h33z','#94562c')+EB(6,38,16)+R(24,43,8,7,'#fff')+`<g transform="translate(80 49)">${Q('M0 0v-7h9V0h-2v-4H2v4z','#8a6a48')}${Q('M9-7l3-4 3 1-3 4z','#8a6a48')}${L('M12-11q-6-7-9 0','#4a3520',1.500)}</g>`),
+ ES('#ffe3b0','#e7c58a','#cfb07c',EB(6,42,24,'#e0cda3')+EB(34,28,20,'#efe0bd')+EB(58,46,26,'#dcc99e')+EB(88,36,14)+at(56,74,0.41,palm(0,0,60))),
+ ES('#aadcf0','#fff','#ecd6a2',sea(50)+R(0,66,104,10,'#ecd6a2')+EB(4,34,18)+EB(24,42,16)+L('M66 60V40M82 60V44','#fff',2)+Q('M56 60h20l-4 5H60zM74 60h18l-4 5H78z','#fff')),
+ ES('#cfdde2','#e9d2b0','#8f9a86',R(66,14,7,60,'#c9202b')+R(66,24,7,8,'#fff')+R(66,42,7,8,'#fff')+R(80,20,7,54,'#c9202b')+R(80,32,7,8,'#fff')+R(80,50,7,8,'#fff')+EB(4,44,22)+EB(28,38,18)+EB(48,48,16)),
+ ES('#a9d6ea','#fff','#7b8388',sea(48)+L('M66 74V22M82 74V22M54 26h46M54 26l12-10h18l16 10','#d9641f',3)+R(56,40,10,6,'#1f62b4')+Q('M40 60h40l-6 9H48z','#8d1f25')+R(48,52,8,8,'#2f8a4a')+R(57,52,8,8,'#f0a21c')+EB(4,34,20)+EB(24,46,14)),
+ ES('#8fd3ee','#ffd9ae','#e6cf9a',Q('M0 44l18-16 16 10 20-20 24 16 26-10v40H0z','#b5613a')+Q('M0 50l22-12 20 8 26-12 36 10v24H0z','#954a2b')+R(0,58,104,16,'#168fb5')+EB(6,40,22,'#fff')+Q('M60 64h22l-4 5H64z','#fff')+L('M71 64V48l12 14','#fff',1.500)+at(48,74,0.48,palm(0,0,60))),
+ ES('#a7dbf0','#fff','#2c86b8',Q('M0 74V20q30 4 56 26t48 28z','#4c8a50')+[0,1,2,3].map(i=>L(`M${8+i*10} ${32+i*9}h26`,'#cfe6b8',2)).join('')+Q('M22 32a7 7 0 0 1 14 0z','#e2b43c')+R(23,32,12,6,'#fff')+EB(2,50,14)+EB(40,58,13)+EB(58,62,12)+R(70,66,34,18,'#2e86ad')),
+ ES('#a4daf1','#fff','#ecd6a2',sea(52)+Q('M0 40h54l6 34H0z','#d3a868')+EB(4,20,16,'#fff')+EB(24,26,18)+R(46,32,8,42,'#b9ced6')+L('M50 34v38','#5d7f8c',1)+Q('M70 72l10-7 10 7z','#c9202b')+L('M80 65v9','#777',1.500)),
+ ES('#c0e0ea','#fff','#7ea04a',Q('M0 48q50-20 104 0v36H0z','#87a94f')+[0,1,2,3].map(i=>L(`M${2+i*4} ${56+i*6}q50-13 100 0`,'#4f7a34',2.500,'stroke-dasharray="4 3"')).join('')+R(14,38,24,18,'#e6d3ad')+Q('M10 38l16-10 16 10z','#b4492c')+R(62,34,20,20,'#f1e6cf')+Q('M58 34l14-10 14 10z','#a34026')+cypress(92,58,30)),
+ ES('#a9cfe2','#ffe2c0','#7d858a',EB(4,14,16,'#bcd6df')+EB(24,4,14,'#8fb6c6')+EB(42,24,18,'#e3e9ea')+EB(64,8,16,'#a9c9d5')+EB(84,28,16,'#e9ddc6')),
+ ES('#ffe0b6','#fff','#a89268',R(0,40,104,34,'#d9c08c')+Array.from({length:13},(_,i)=>R(i*8,35,5,6,'#d9c08c')).join('')+Array.from({length:4},(_,i)=>L(`M0 ${48+i*8}h104`,'#b59c69',.8)).join('')+Q('M40 74V56q12-14 24 0v18z','#6b5433')+R(74,14,14,30,'#e3cd9c')+Q('M72 14h18v-4h-4v2h-3v-2h-4v2h-3v-2h-4z','#e3cd9c')+cypress(18,46,30)+cypress(28,46,22)),
+ ES('#97d8f0','#fff','#ecd6a2',sea(46)+[0,1,2].map(i=>Q(`M${i*30-4} 70V38h30v32h-6V52q-9-10-18 0v18z`,'#cfae72')).join('')+R(-4,34,92,5,'#b9965a')+at(94,74,0.59,palm(0,0,60))),
+ ES('#b5deee','#fff','#5f9a4c',cypress(8,74,44)+cypress(96,74,48)+Q('M18 44l30-20 30 20z','#b4492c')+R(22,44,52,30,'#fbf6e9')+[28,44,60].map(x=>Q(`M${x} 62v-9q4-5 8 0v9z`,'#4c6b78')).join('')+Q('M54 74q18-8 36 0z','#39b0d0')),
+ ES('#a5d5ea','#ffe0c0','#d3cbbb',EB(4,18,14,'#bcd6df')+EB(20,6,14,'#8fb6c6')+EB(84,12,16,'#a9c9d5')+R(38,36,42,38,'#fbf7ea')+[0,1,2].map(i=>Q(`M36 ${42+i*11}h38q6 0 8 4v3H36z`,'#fff')+R(40,38+i*11,32,4,'#38505c')).join('')+dud(46,36)+ficus(82,74,7))];
+const EP=[0,2,3,1,7,5,4,8,6,9,12,11,10,15,13,14].map(i=>EP0[i]);
+
+const shirt=c=>`<svg viewBox="0 0 84 76" aria-hidden="true">${R(0,0,84,76,'#3f8f4a')}${[0,2,4].map(i=>R(i*14,0,14,76,'#ffffff12')).join('')}${Q('M24 12l10-4q8 7 16 0l10 4 14 13-9 10-7-5v38H26V30l-7 5-9-10z',c.a)}${c.b!==c.a?R(37,14,10,54,c.b)+Q('M10 25l9 10 3-3-9-10zM74 25l-9 10-3-3 9-10z',c.b):''}${Q('M34 8q8 7 16 0l-2 4q-6 5-12 0z','#0004')}</svg>`;
+const spark=(h,up)=>{const a=Math.min(...h),b=Math.max(...h),z=b-a||1,p=h.map((v,i)=>`${(i*100/Math.max(1,h.length-1)).toFixed(1)} ${(30-(v-a)/z*26).toFixed(1)}`);return `<svg viewBox="0 0 100 34" preserveAspectRatio="none" style="width:100%;height:44px;direction:ltr;display:block"><path d="M0 34L${p.join('L')}L100 34z" fill="${up?'#0b8a4a22':'#c9202b22'}"/><path d="M${p.join('L')}" fill="none" stroke="${up?'#0b7a42':'#c9202b'}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
+
+/* ===== כלי רכב: הגלגלים על y=0 ===== */
+const whl=(x,r,c='#c9ced1')=>C(x,-r,r,'#17191b')+C(x,-r,r*.55,c)+C(x,-r,r*.18,'#555');
+const bik=(x,r)=>C(x,-r,r,'none','stroke="#1b1d20" stroke-width="2.400"')+[0,45,90,135].map(a=>L(`M${x} ${-2*r+1}V-1`,'#9aa1a5',.7,`transform="rotate(${a} ${x} ${-r})"`)).join('')+C(x,-r,2,'#555');
+const auto1=(c,d,w=1)=>Q(`M2-8q0-13 13-14l13-14q3-3 8-3h30q6 0 10 5l9 12q12 1 13 8v7H2z`,c)+Q('M2-14h96v7H2z',d)+Q('M21-22l10-11h15v11zM50-33h15q4 0 6 3l6 8H50z','#2b4654')+R(47,-34,3,13,c)+R(92,-19,6,4,'#fff3b0')+R(2,-19,4,5,'#c9202b')+R(58,-18,8,1.600,'#0005')+whl(22,8)+whl(78,8);
+const CARS=['',
+ bik(16,14)+bik(66,14)+L('M16-14L30-34h24L42-14H16M30-34L42-14M54-34L66-14M54-34l-2-8h9','#1f62b4',3,'stroke-linejoin="round"')+L('M30-34l-2-5M22-40h13','#222',3.500),
+ Q('M4-14q-3-3 0-5l8 5h50l8-5q3 2 0 5l-9 5H13z','#c9202b')+R(12,-14,50,2,'#222')+C(20,-4.500,4.500,'#ffdf3d')+C(54,-4.500,4.500,'#ffdf3d')+C(20,-4.500,1.500,'#333')+C(54,-4.500,1.500,'#333'),
+ whl(12,7)+whl(60,7)+R(12,-12,46,5,'#2b9a57','rx="2"')+L('M58-9L50-56M43-56h15','#22282c',4,'stroke-linecap="round"')+C(49,-50,2.500,'#ffdf3d'),
+ bik(16,14)+bik(70,14)+L('M16-14L28-32h28L44-14H16M56-32l14 18M56-32l-3-11h10','#2b2f33',4,'stroke-linejoin="round"')+R(30,-29,20,7,'#555','rx="2"')+L('M28-32l-2-6M18-39h15','#111',4)+R(2,-50,24,20,'#ff7a1f','rx="2"')+R(2,-44,24,2,'#fff'),
+ whl(16,9)+whl(66,9)+Q('M4-14q0-14 16-14h14q4 0 5 6l2 8h12l5-28h7l4 20q6 4 6 8H4z','#c9202b')+R(12,-32,24,5,'#1b1d20','rx="2"')+L('M58-44h-8M62-44l5-8','#333',3)+C(66,-36,3.500,'#fff3b0')+R(0,-46,16,14,'#f1f1ec','rx="2"'),
+ `<g>${auto1('#8c9a5b','#7b8850')}${R(66,-19,18,11,'#b0683a')}${Q('M30-30l6-3 5 6-8 3z','#fff3')}${L('M8-7h88','#4a3520',1.500)}${L('M44-39h22M44-43h22M46-39v-4M64-39v-4','#555',1.500)}${R(40,-52,28,9,'#a9793f')}</g>`,
+ auto1('#f4f5f3','#dfe3e3'),auto1('#a7b0b6','#8f999f')+Q('M4-12l14 0-4-7z','#0002'),
+ Q('M2-12v-16h12l6-18h52l8 18h16v16z','#4a5a3a')+Q('M23-28l5-14h16v14zM48-42h20l6 14H48z','#2b4654')+R(-4,-32,7,17,'#222','rx="2"')+L('M26-48h48','#222',3)+R(90,-24,6,5,'#fff3b0')+R(2,-16,94,4,'#36432a')+whl(22,11)+whl(78,11),
+ Q('M2-9q0-13 16-15 14-14 30-14 18 0 30 13 20 1 21 10v6H2z','#e9eef0')+Q('M24-24q12-10 24-10 16 0 26 10z','#22303a')+R(3,-13,95,1.500,'#12a5c9')+R(90,-20,8,2.500,'#bff1ff')+whl(22,8,'#e4e9eb')+whl(78,8,'#e4e9eb')+L('M58-19h9','#0005',1.500),
+ Q('M0-8q0-9 14-11l20-4q10-9 24-9 10 0 18 8 24 1 27 9v7H0z','#d01f26')+Q('M36-23q9-6 21-6 7 0 13 6z','#18222a')+Q('M0-20h16l2-4H-2z','#7d1016')+Q('M30-8l10-7h20l-4 7z','#8f1219')+R(94,-17,9,2.500,'#fff3b0')+R(0,-7,103,2.500,'#17191b')+whl(20,8.500,'#ffdf3d')+whl(80,8.500,'#ffdf3d')];
+const carPic=k=>k?`<img src="img/c${k}.webp" alt="" style="width:100%;aspect-ratio:12/7;object-fit:cover;display:block;background:#cfe1e8;border-radius:4px">`:`<svg viewBox="-8 -60 122 68" aria-hidden="true">${R(-8,-60,122,68,'#cfe1e8')}${L('M50-4v-22M50-26v-16M50-20l-9 16M50-38l-10 12M50-38l10 10','#17212b',5,'stroke-linecap="round"')+C(50,-49,6,'#c98a55')}</svg>`;
+/* ===== חגים: פינוק לכל חג, וקישוט לרחוב ===== */
+const HT=[
+ C(30,34,18,'#c9202b')+Q('M30 18q2-9 9-10-1 8-9 10z','#3d8d4c')+L('M30 20v-8','#5b3719',2.500)+Q('M10 40q20 14 40 0v8q-20 14-40 0z','#f0a21c')+C(23,28,4,'#fff6'),
+ `<g transform="translate(8 48) scale(.55)">${CARS[1]}</g>`,
+ L('M30 54V10','#4c8a3a',4)+L('M30 40L22 12M30 40L38 12M30 34L15 20M30 34L45 20','#5f9a44',3)+`<ellipse cx="46" cy="44" rx="8" ry="10" fill="#f2cf2e"/>`+R(24,40,12,4,'#b9965a'),
+ `<ellipse cx="30" cy="38" rx="23" ry="15" fill="#c98138"/>`+Q('M8 34q22-20 44 0-8 6-13 2-5 6-10 0-6 6-10 0-6 4-11-2z','#fff')+C(30,24,5,'#c9202b'),
+ L('M30 56V28M30 40L18 26M30 36l13-13','#6b4a30',4)+[[18,22],[26,14],[36,16],[44,20],[12,30],[48,30],[30,26],[38,30],[22,32]].map(([x,y])=>C(x,y,5.500,'#fff')+C(x,y,2.200,'#f08db0')).join(''),
+ Q('M30 8L54 48H6z','#e0a552')+Q('M30 20l14 23H16z','#3b2314')+Q('M30 8l-7 12 7 3 7-3zM6 48l11-1 1-7-6-4zM54 48l-11-1-1-7 6-4z','#c98a38'),
+ R(8,12,44,40,'#e8cd96','rx="3"')+[0,1,2,3,4].map(i=>[0,1,2,3,4].map(j=>C(14+j*8,18+i*7,1.500,'#8a6231')).join('')).join('')+[[20,24,6],[40,40,5],[38,20,4]].map(([x,y,r])=>C(x,y,r,'#a9743f88')).join(''),
+ R(6,14,48,33,'#fff')+R(6,18,48,5,'#1450a3')+R(6,38,48,5,'#1450a3')+L('M30 24l6 10H24zM30 37l6-10H24z','#1450a3',1.600)+R(4,10,3,46,'#8a8a8a'),
+ Q('M30 6q18 18 14 32-3 12-14 12T16 38q-3-9 4-16 2 6 5 6 2-12 5-22z','#ff8a1f')+Q('M30 24q9 9 6 17-2 7-6 7t-7-7q-1-8 7-17z','#ffdf3d')+L('M12 54l36-6M12 48l36 6','#5b3719',5),
+ Q('M8 44l36-20 8 16v10H8z','#fff3cf')+Q('M8 44l36-20 8 16z','#fffbef')+R(8,46,44,5,'#b9772f')+C(38,28,5,'#c9202b'),
+ Q('M30 52Q2 32 12 18q9-9 18 3 9-12 18-3 10 14-18 34z','#d4265a')+Q('M18 20q-5 5 0 12','#fff8')];
+const htPic=i=>`<svg viewBox="0 0 60 60" aria-hidden="true">${HT[i]}</svg>`;
+const gogS='<svg viewBox="0 0 38 46" aria-hidden="true"><path d="M19 1q17 12 16 26-2 18-16 18T3 27Q2 13 19 1z" fill="#8a4f1d"/><path d="M19 1Q6 14 7 28q1 12 9 16Q3 42 3 27 2 13 19 1z" fill="#6b3a0f"/><path d="M19 3q5 20 0 41" stroke="#5a2f0b" stroke-width="2.500" fill="none"/><path d="M25 12q5 7 4 14" stroke="#d59a55" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+const IM=n=>`img/${n}.webp`;
+const CK=k=>k<6?'C'+k:'N'+[20,50,100,200][k-6];
+const wm=new Set();const warm=n=>{if(!wm.has(n)){wm.add(n);new Image().src=IM(n)}};
+/* ===== צליל ===== */
+let ac;function snd(h,d=.06,v=.05){if(!S.snd)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=h;o.type='triangle';g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}catch(e){}}
+/* רעש נייר, צלצול מטבע, קופה */
+let nb;function paper(v=.09){if(!S.snd)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**1.6*(.55+.45*Math.sin(i*.021))}const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.playbackRate.value=.85+Math.random()*.4;q.type='bandpass';q.frequency.value=2600+Math.random()*1200;q.Q.value=.6;g.gain.value=v;s.connect(q).connect(g).connect(ac.destination);s.start()}catch(e){}}
+const tink=c=>{const b=2100+Math.random()*260+c*14;snd(b,.22,.035);snd(b*1.51,.14,.02);setTimeout(()=>snd(b*1.18,.12,.015),55)};
+const till=()=>{paper(.05);snd(1568,.12,.04);setTimeout(()=>snd(2093,.3,.04),70)};
+const win=()=>[660,880,1175].forEach((h,i)=>setTimeout(()=>snd(h,.18,.06),i*90));
+let tt;function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>$('toast').style.opacity=0,2800)}
+window.onAch=a=>{toast(`הישג: ${a[0]}. 3 גוגואים, וכל ההכנסות עלו ב-3%`);win()};
+window.onMinus=b=>{toast(`החשבונות הגיעו: ${f(b)}. נכנסת למינוס, וההכנסות יורדות ב-20% עד שתצא`);snd(170,.4,.08)};
+window.onCrash=(d,m)=>{if(m.q)toast(`${d.n} התרסק ב-65%. המייסד בחופשה`)};
+window.onBill=b=>{if(tab==='cash'){toast(`שילמת חשבונות: ${f(b)}`);snd(260,.12)}};
+function dlg(h){$('dlg').innerHTML=h;$('ov').style.display='grid';$('dlg').querySelector('button')?.focus({preventScroll:true})}
+const shut=()=>$('ov').style.display='none';
+/* ===== תצוגה ===== */
+let tab='cash',key='',pk='',sk='',cm='',gold=0,gT=0,bt=null,bh=[],lbw=0;
+const SUB={biz:[['biz','העסקים'],['mng','מנהלים'],['upg','שדרוגים']],home:[['home','הבית'],['car','כלי רכב']],inv:[['est','נדל״ן'],['stk','מניות'],['cry','קריפטו'],['fc','כדורגל'],['bin','בינארי']],more:[['day','משימות'],['exit','אקזיט'],['bat','קרב שבועי'],['gog','גוגואים'],['alb','אלבום'],['frn','טבלה'],['hol','חגים'],['bak','גיבוי']]},cur={biz:'biz',home:'home',inv:'est',more:'day'};
+const vis=()=>BIZ.map((_,i)=>i).filter(i=>i===0||S.u[i]||S.u[i-1]);
+const ups=()=>{const a=[];if(COINS[S.coin+1])a.push({c:COINS[S.coin+1][1],lk:!coinOk(),a:'coin',i:0,h:COINS[S.coin+1][2],p:coinOk()?'כל החלקה במסך השקלים שווה יותר':`נפתח כשיש לך ${COINS[S.coin+1][3]} סוגי עסקים. כרגע: ${kinds()}`,s:coinSvg(S.coin+1,'q')});
+ BIZ.forEach((b,i)=>{if(!S.u[i])return;if(S.up[i]<3)a.push({c:upC(i),a:'upg',i,h:UPS[i][S.up[i]],p:`${b.n}: הכנסה כפולה`,s:PIC[i]})});return a.sort((x,y)=>x.c-y.c)};
+const view=()=>SUB[tab]?cur[tab]:tab;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const mkRows=k=>MK.map((m,i)=>m.k!==k?'':`<div class="card" id="m${i}"><div class="hd"><h3>${m.n}</h3><b class="pr"></b></div><p>${m.t}</p><div class="sp"></div><p class="ow"></p><div class="bt"><button class="buy" data-a="mb1" data-i="${i}"></button><button class="buy" data-a="mb5" data-i="${i}"></button><button class="buy go" data-a="msell" data-i="${i}">למכור הכול</button></div></div>`).join('');
+const eVis=k=>k<2||S.e[k].u||S.run>=EST[k].p*.4;
+const KN={inc:'הכנסות החנות עולות',all:'כל ההכנסות עולות',bill:'חשבונות החנות יורדים',cost:'מחיר יחידה בחנות יורד',gog:'הסיכוי לגוגו עולה',prot:'ההמתנה לפרוטקציה מתקצרת',bad:'ההפסדים מאירועים יורדים'};
+const pwT=(x,d=1)=>{const k=TEAM[x].k,m={bill:1,cost:.6,prot:.8,bad:.9}[k]||99;return `${KN[k]} ב-${Math.round(Math.min(m,pw(x)*d)*100)}%`};
+const face=x=>`<span class="fc q${TEAM[x].q}"><img src="${IM('m'+x)}" alt=""></span>`;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const T={
+ mng(){return `<div class="pad" style="padding-bottom:6px"><h2>לוח דרושים</h2><p id="bdt"></p></div><div class="crd">${S.bd.c.map(x=>`<div class="cd">${face(x)}<b>${TEAM[x].n}</b><span>${TEAM[x].r}</span><em class="t${TEAM[x].q}">${S.st[x]?'לרמה '+(S.st[x]+1):QN[TEAM[x].q]}</em><button class="buy" data-a="hire" data-i="${x}" data-c="${stC(x)}">${f(stC(x))}</button></div>`).join('')||'<p class="wide">אין כרגע מועמדים בלוח.</p>'}</div><div class="pad" style="padding-block:10px 0"><button class="buy go" data-a="redeal" data-i="0" id="rdl">מועמדים חדשים עכשיו · 3 גוגואים</button></div>
+ <div class="pad" style="padding-bottom:4px"><h2 style="font-size:22px">החנויות שלי</h2><p>מנהל קבוע מפעיל את החנות. לצידו אפשר לשבץ מישהו מהאוסף, שמביא איתו כוח. בחנות האהובה עליו הכוח כפול.</p></div>`+(BIZ.map((b,i)=>!S.u[i]?'':`<div class="sh"><button class="slot" data-a="slot" data-i="${i}" aria-label="לשבץ מנהל ב${b.n}">${S.as[i]>=0?face(S.as[i]):'<span class="fc add">+</span>'}</button><div><h3>${b.n}</h3><p>${S.mg[i]?`${b.m}: ${b.mt}`:'אין מנהל קבוע'}</p>${S.as[i]>=0?`<p class="pwr">${TEAM[S.as[i]].n}: ${pwT(S.as[i],TEAM[S.as[i]].f===i?2:1)}${TEAM[S.as[i]].f===i?' (חנות אהובה)':''}</p>`:''}</div>${S.mg[i]?'<span class="okk">מאויש</span>':`<button class="buy" data-a="mgr" data-i="${i}" data-c="${mgC(i)}">לשכור קבוע\n${f(mgC(i))}</button>`}</div>`).join('')||'<p class="pad">קודם פותחים עסק ראשון.</p>')+
+ `<div class="pad" style="padding-bottom:8px"><h2 style="font-size:22px">האוסף: ${S.st.filter(Boolean).length} מתוך ${TEAM.length}</h2><p>האוסף נשאר איתך גם אחרי אקזיט. אותו אדם פעם נוספת עולה רמה.</p></div><div class="alb">${TEAM.map((t,x)=>`<button data-a="card" data-i="${x}" class="${S.st[x]?'':'lk'}">${face(x)}<b>${S.st[x]?t.n:'?'}</b><i>${S.st[x]?stars(S.st[x]):QN[t.q]}</i></button>`).join('')}</div>`},
+ alb(){return `<div class="pad"><h2>אלבום הכסף המיוחד</h2><p>מדי פעם נכנס לך ליד שטר או מטבע מיוחד. הראשון מכל סוג מוסיף 2% קבוע להכנסות. האיורים מקוריים, בהשראת כספים שבאמת היו במחזור.</p></div><div class="spc">${SPC.map((c,i)=>`<div class="${S.sp[i]?'':'lk'}"><img src="${IM(c.i)}" alt=""><b>${c.n}</b><span>${c.d}</span><p>${c.p}</p><em>${S.sp[i]?'נמצא: '+S.sp[i]:'עוד לא נמצא'}</em></div>`).join('')}</div>`+`<div class="pad"><h2 style="font-size:22px">אוסף הנוסטלגיה</h2><div class="nos">${NOS.map((n,i)=>`<div class="${S.nos[i]?'on':''}">${S.nos[i]?n:'עוד לא נמצא'}</div>`).join('')}</div></div>`},
+ car(){const n=CAR[S.car+1];return `<div class="pad"><div style="max-width:300px;margin:auto">${carPic(S.car)}</div><h2 style="margin-top:10px">${CAR[S.car].n}</h2><p>${CAR[S.car].t}. כל כלי רכב מוסיף 8% להכנסות העסקים, ונשאר איתך אחרי אקזיט.</p></div>`+(n?`<div class="row"><div class="pic c" style="height:auto">${carPic(S.car+1)}</div><div><h3>הבא: ${n.n}</h3><p>${n.t}</p></div><button class="buy" data-a="car" data-i="0" data-c="${n.c}">לקנות\n${f(n.c)}</button></div>`:'<div class="pad"><h3>הגעת לפדלים</h3><p>עכשיו רק למצוא חניה.</p></div>')+CAR.slice(S.car+2).map((c,k)=>`<div class="row two off"><div><h3>${c.n}</h3><p>${f(c.c)}</p></div><div class="pic c" style="height:auto;width:100%">${carPic(S.car+2+k)}</div></div>`).join('')},
+ day(){return `<div class="pad" style="padding-bottom:0"><h2 id="dp"></h2><div class="pb" style="height:14px"><u id="du"></u></div><div class="chs">${CHEST.map((c,j)=>`<button class="buy" data-a="chest" data-i="${j}"></button>`).join('')}</div><p>הנקודות מתאפסות בחצות. בקופסה של 100 מחכה פריט נוסטלגיה, וכל פריט שונה מוסיף 2% להכנסות.</p></div>`+tasks().map((t,i)=>`<div class="tk" id="t${i}"><div><span></span><div class="pb"><u></u></div></div><b></b></div>`).join('')},
+ hol(){const o=holNext(),h=hol(),l=HOL.map((x,i)=>i).sort((a,b)=>(o[a]<0?999:o[a])-(o[b]<0?999:o[b]));return `<div class="pad" style="padding-bottom:4px"><h2>${h>=0?'חג שמח: '+HOL[h][0]:'לוח החגים'}</h2><p>החגים מגיעים לבד לפי הלוח העברי, מערב החג. לא מתאים לחכות? אפשר לחגוג עכשיו 10 דקות ב-12 גוגואים.</p></div>`+l.map(i=>{const x=HOL[i],d=addD(new Date(),o[i]);return `<div class="row"><div class="pic" style="background:#cfe1e8">${htPic(i)}</div><div><h3>${x[0]}</h3><p>${x[5]}.${x[4].length?` פי 2 ל${x[4].map(b=>BIZ[b].n).join(', ')}`:''}</p><p><b>${o[i]<0?'':o[i]===0?'היום':`${d.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'})}, בעוד ${o[i]} ימים`}</b></p></div>${i===1?'<span style="font-size:14px;color:var(--sub);text-align:center">רק בתאריך האמיתי</span>':`<button class="buy" data-a="party" data-i="${i}">לחגוג\n12 גוגואים</button>`}</div>`}).join('')},
+ biz(){return vis().map(i=>`<div class="row" id="b${i}"><button class="pic" data-a="run" data-i="${i}" aria-label="להפעיל ${BIZ[i].n}">${PIC[i]}<em class="spd" style="display:none"></em><b></b></button><div><h3>${BIZ[i].n}</h3><div class="pb"><u></u><s></s></div><p></p></div><button class="buy" data-a="biz" data-i="${i}"></button></div>`).join('')},
+ upg(){const l=ups();return l.length?l.map(u=>`<div class="row"><div class="pic">${u.s}</div><div><h3>${u.h}</h3><p>${u.p}</p></div><button class="buy" data-a="${u.a}" data-i="${u.i}" data-c="${u.lk?1e99:u.c}">${u.lk?'נעול':f(u.c)}</button></div>`).join(''):'<div class="pad"><h2>קנית הכול</h2><p>אין יותר שדרוגים בסיבוב הזה. הולכים על אקזיט?</p></div>'},
+ home(){const h=HOME[S.home],n=HOME[S.home+1];return `<div id="rm"><div class="room ${tod()==='n'?'nt':''}"><img class="wn" src="${IM(S.home+tod())}" alt=""><img src="${IM('r'+S.home)}" alt="">${[10,9,1,11,7,8,2,4,6,3,0,5].filter(i=>S.gr[i]).map(i=>`<img src="${IM('g'+i+S.gr[i])}" alt="">`).join('')}</div>${sign({he:h.n})}</div><div class="pad" style="padding-bottom:4px"><p style="margin:0">${h.t}. הבית והציוד נשארים שלך גם אחרי אקזיט.</p></div>`+
+  (n?`<div class="card"><div class="tp"><img src="${IM((S.home+1)+tod())}" alt="" style="width:104px;height:120px;object-fit:cover;object-position:40% 45%;border-radius:4px"><div><h3>הבא: ${n.n}</h3><p>${n.t}</p><p class="up">כל ההכנסות: +12%, ועוד 3 גוגואים</p></div></div><div class="bt" style="grid-template-columns:1fr"><button class="buy" data-a="home" data-i="0" data-c="${n.c}">לעבור דירה\n${f(n.c)}</button></div></div>`:'<div class="card"><h3>הגעת לקיסריה</h3><p>מכאן רק רואים ים.</p></div>')+
+  `<div class="pad" style="padding-bottom:0"><h2 style="font-size:22px">ציוד לבית</h2></div>`+GEAR.map((g,i)=>{const l=S.gr[i],lk=g.h>S.home;return `<div class="row two"><div><h3>${g.n[Math.min(2,l)]}</h3><p>${lk?`נפתח ב: ${HOME[g.h].n}`:`${g.p} לכל רמה · רמה ${l} מתוך 3`}</p></div>${l>2?'<button class="buy" disabled>הכי טוב שיש</button>':`<button class="buy" data-a="gear" data-i="${i}" data-c="${lk?1e99:gearC(i)}">${lk?'נעול':f(gearC(i))}</button>`}</div>`}).join('')},
+ est(){return `<p class="pad" style="padding-bottom:4px">המחירים זזים כל 15 שניות. קונים בירידה, משפצים ומוכרים בעלייה. ערים חדשות נפתחות ככל שמרוויחים.</p>`+EST.map((e,k)=>!eVis(k)?'':`<div class="card" id="e${k}"><div class="tp">${EP[k]}<div><h3>${e.n}</h3><p>${e.t}</p><p>${e.b<0?'כל דירה: תוספת 5% לכל העסקים':`כל דירה: תוספת 10% ל${BIZ[e.b].n}`}</p><p class="mk"></p></div></div><p class="ow"></p><div class="bt"><button class="buy" data-a="ebuy" data-i="${k}"></button><button class="buy go" data-a="eren" data-i="${k}"></button><button class="buy go" data-a="esell" data-i="${k}"></button></div></div>`).join('')},
+ stk(){return `<p class="pad" style="padding-bottom:4px">חברות מומצאות. זזות לאט, עמלה של 1% בכל קנייה ומכירה.</p>`+mkRows('s')},
+ cry(){return `<p class="pad" style="padding-bottom:4px">מטבעות מומצאים. קופצים חזק, ולפעמים מתרסקים ב-65% בלי הודעה.</p>`+mkRows('c')},
+ fc(){return `<p class="pad" style="padding-bottom:4px" id="ftm"></p>`+FC.map((c,i)=>`<div class="row" id="f${i}"><div class="pic">${shirt(c)}<b></b></div><div><h3>${c.n}</h3><p class="t"></p></div><button class="buy" data-i="${i}"></button></div>`).join('')},
+ bin(){return `<div class="pad"><h2>שער החומוס, 10 שניות</h2><p>מנחשים אם הגרף יעלה או ירד. ניחוש נכון מחזיר פי 1.8, והסיכוי הוא 46%. כן, לאורך זמן מפסידים. זו כל הבדיחה.</p><div id="chart"></div><p id="btx" style="font-weight:700;min-height:22px"></p><div class="bt" style="grid-template-columns:1fr 1fr"><button class="buy grn" data-a="bet" data-i="1">יעלה\n10% מהקופה</button><button class="buy rd" data-a="bet" data-i="0">ירד\n10% מהקופה</button></div><p style="font-size:14px;color:var(--sub)">במציאות הכנסת אסרה בחוק את תעשיית האופציות הבינאריות באוקטובר 2017. גם כאן הרשות מגיעה לביקור.</p></div>`},
+ frn(){return `<div class="pad"><h2>טבלת החבר׳ה</h2><p>כל אחד שולח את הקוד שלו בקבוצה, ומדביקים כאן את הקודים של האחרים. הטבלה מתעדכנת כשמגיע קוד חדש.</p><div class="bt" style="grid-template-columns:1fr 1fr"><button class="buy" data-a="lbt" data-i="0">סך הכול</button><button class="buy" data-a="lbt" data-i="1">השבוע</button></div></div><div id="lb"></div><div class="pad"><label for="nm">השם שלך בטבלה</label><input class="fld" id="nm" maxlength="14" autocomplete="off" value="${esc(S.name)}"><button class="buy grn" data-a="code" data-i="0">להעתיק את הקוד שלי לקבוצה</button><label for="cd" style="display:block;margin-top:16px">קודים של חברים</label><textarea class="fld" id="cd" placeholder="אפשר להדביק הודעה שלמה, גם עם כמה קודים"></textarea><button class="buy" data-a="add" data-i="0">להוסיף לטבלה</button></div>`},
+ gog(){return `<div class="pad" style="padding-bottom:6px"><h2>המטבע של השכונה</h2><p>גוגואים מוצאים בהחלקות, בפיתות זהב, בהישגים ובכל הכפלה של עסק. מה שקונים כאן נשאר גם אחרי אקזיט.</p></div>`+SHOP.map((s,i)=>`<div class="row two" id="s${i}"><div><h3>${s.n}</h3><p>${s.p}</p><p class="lv"></p></div><button class="buy" data-a="shop" data-i="${i}"></button></div>`).join('')+`<div class="pad" style="padding-bottom:0"><h2 style="font-size:22px">לדלג קדימה בזמן</h2></div>`+SKIP.map((s,i)=>`<div class="row two" id="k${i}"><div><h3>${s[0]} דקות קדימה</h3><p></p></div><button class="buy" data-a="skip" data-i="${i}">${s[1]} גוגואים</button></div>`).join('')},
+ exit(){return `<div class="pad"><h2 style="font-size:28px">למכור הכול ולהתחיל מחדש</h2><p>העסקים, ההשקעות והכסף מתאפסים. נשארים איתך הבית, הציוד, הרכב, אוסף המנהלים, ההישגים, הגוגואים, ומכפיל רווח קבוע. מקבלים גם מניות מייסד, שקונים בהן שיפורים לתמיד.</p><div class="stat"><div>המכפיל עכשיו<span class="big" id="x1"></span></div><div>המכפיל אחרי האקזיט<span class="big" id="x2"></span></div><div>הרווחת בסיבוב הזה<span class="big" id="x3"></span></div><div>אקזיטים עד היום<span class="big">${S.ex}</span></div></div><div class="pb" style="height:28px"><u id="x4"></u><s id="x5" style="line-height:28px"></s></div><button class="buy" data-a="exit" data-i="0" id="x6" style="margin-top:12px;font-size:18px"></button><p id="x7"></p></div><div class="pad" style="padding-block:4px"><h2>מניות מייסד: ${S.cr}</h2><p>${S.ex?'השיפורים כאן נשארים לתמיד, בכל הסיבובים.':'המניות הראשונות מחכות לך באקזיט הראשון. בינתיים אפשר לתכנן.'}</p></div>${FS.map((s,i)=>`<div class="row two" id="q${i}"><div><h3>${s.n}</h3><p>${s.p}</p><p>${S.fs[i]>=s.x?'הגעת לשיא':`רמה ${S.fs[i]} מתוך ${s.x}`}</p></div><button class="buy" data-a="fs" data-i="${i}"></button></div>`).join('')}`},
+ bat(){const w=wch();return `<div class="pad"><h2>הקרב השבועי: ${w[1]}</h2><p>כל שבוע אתגר אחד לכולם, מיום ראשון עד מוצאי שבת. מי שמוביל בטבלת החבר׳ה כשהשבוע נגמר מקבל גביע ו-15 גוגואים.</p><div class="stat"><div>הניקוד שלך<span class="big" id="bs"></span></div><div>גביעים<span class="big">${S.tr}</span></div></div></div>${MED.map((m,j)=>`<div class="row two" id="md${j}"><div><h3>${m}: ${w[2][j]}</h3><div class="pb" style="height:10px"><u></u></div></div><button class="buy" data-a="med" data-i="${j}"></button></div>`).join('')}<div class="pad" style="padding-bottom:0"><h2 style="font-size:22px">הטבלה של השבוע</h2><p>הטבלה לפי הקודים שהדבקת. לשליחת קוד: עוד, טבלה.</p></div><div id="lb2"></div>`},
+ bak(){return `<div class="pad"><h2>גיבוי ההתקדמות</h2><p>ההתקדמות נשמרת רק בטלפון הזה. מעתיקים קוד גיבוי, שומרים אותו בהודעה לעצמך, ומשחזרים בכל מכשיר.</p><button class="buy grn" data-a="bko" data-i="0">להעתיק קוד גיבוי</button><p id="bkt" style="font-weight:700"></p><label for="bk">שחזור מקוד</label><textarea class="fld" id="bk" placeholder="להדביק כאן קוד שמתחיל ב-AGB"></textarea><button class="buy" data-a="bki" data-i="0">לשחזר</button></div>`}};
+const vkey=()=>{const v=view();return v+(v==='biz'?vis().join():v==='upg'?ups().map(u=>u.a+u.i+u.h+u.p).join():v==='exit'?S.ex+'|'+S.cr+S.fs.join(''):v==='bat'?S.w2.id+'|'+S.w2.c+'|'+S.tr:v==='home'?S.home+S.gr.join()+tod()+hol():v==='car'?S.car:v==='est'?EST.map((_,k)=>+!!eVis(k)).join(''):v==='mng'?S.bd.c.join()+'|'+S.st.join('')+S.as.join()+S.mg.join('')+S.u.map(x=>+!!x).join(''):v==='alb'?S.sp.join()+S.nos.join():v==='day'?S.d.k:v==='hol'?hol()+dayK():'')};
+const st=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t},dis=(e,v)=>{if(e.disabled!==v)e.disabled=v};
+function setCoin(){cm=S.coin+'|'+gold;const n=gold?gold===1:S.coin>5;$('stack').className=(n?'nt':'')+(gold?' gold':'');const V=[20,50,100,200][S.coin-6],a=gold?SPC[gold-1].i:CK(S.coin),b=S.coin>5?'W'+V:'';$('stack').children[1].innerHTML=`<img src="${IM(a)}" alt="" draggable="false">`;$('stack').children[0].innerHTML=(b?`<img src="${IM(b)}" alt="">`:'')+`<img src="${IM(CK(S.coin))}" alt="" style="position:absolute;inset:0;transform:translate(-1.2%,1.6%) rotate(-3deg);filter:brightness(.9)">`;if(S.taps>3)for(const c of SPC)warm(c.i);if(S.coin<9){warm(CK(S.coin+1));if(S.coin>4)warm('W'+[20,50,100,200][S.coin-5])}}
+/* טבלת חברים */
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,''),dec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+const chk=a=>{let h=7;for(const c of JSON.stringify(a))h=(h*31+c.charCodeAt(0))%99991;return h};
+const myRow=()=>({id:S.pid,n:S.name||'אני',a:S.all,w:S.wk.id===wkNow?S.wk.e:0,k:wkNow,x:S.ex,h:S.home,c:S.w2.id===wkNow?wSc():0,t:S.tr});
+function myCode(){const r=myRow(),lg=x=>Math.round(Math.log10(x+1)*1e5),a=[r.id,r.n,lg(r.a),lg(r.w),r.k,r.x,r.h,r.c,r.t];return 'AGR-'+enc([...a,chk(a)])}
+function addCodes(t){let n=0;for(const m of t.match(/AGR-[A-Za-z0-9+/]+/g)||[])try{const a=dec(m.slice(4)),c=a.pop();if(chk(a)!==c||![7,9].includes(a.length)||!a.slice(2).every(q=>Number.isFinite(q)))continue;const[id,nm,al,w,k,x,h,c2=null,t2=0]=a;if(id===S.pid)continue;S.fr=S.fr.filter(q=>q.id!==id);S.fr.push({id:String(id).slice(0,8),n:String(nm).slice(0,14),a:10**(Math.min(al,2e7)/1e5)-1,w:10**(Math.min(w,2e7)/1e5)-1,k,x:x|0,h:Math.min(8,Math.max(0,h|0)),c:c2==null?null:c2|0,t:t2|0});n++}catch(e){}S.fr=S.fr.slice(-30);return n}
+let lbk='';
+function board(){const v=r=>lbw?(r.k===wkNow?r.w:0):r.a,l=[myRow(),...S.fr].sort((a,b)=>v(b)-v(a)),h=l.map((r,i)=>`<div class="lb ${r.id===S.pid?'me':''}"><i>${i+1}</i><div><b>${esc(r.n)}${r.id===S.pid?' (אני)':''}</b><span>${HOME[r.h].n} · ${r.x} אקזיטים${r.t?` · ${r.t} גביעים`:''}</span></div><b>${f(v(r))}</b></div>`).join('')+(S.fr.length?'':'<p class="pad" style="padding-block:10px 0">כרגע אתה מקום ראשון מתוך אחד. מרשים, אבל כדאי להביא חברים.</p>');if(h!==lbk||!$('lb').firstChild){lbk=h;$('lb').innerHTML=h}}
+let lbk2='';function board2(){const l=[myRow(),...S.fr.filter(r=>r.k===wkNow&&r.c!=null)].sort((a,b)=>b.c-a.c),h=l.map((r,i)=>`<div class="lb ${r.id===S.pid?'me':''}"><i>${i+1}</i><div><b>${esc(r.n)}${r.id===S.pid?' (אני)':''}</b><span>${r.t||0} גביעים</span></div><b>${r.c}</b></div>`).join('')+(l.length<2?'<p class="pad">אין עדיין קודים מהשבוע. בלי יריב אין גביע.</p>':'');if(h!==lbk2||!$('lb2').firstChild){lbk2=h;$('lb2').innerHTML=h}}
+/* גיבוי */
+const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function bkOut(){const o=JSON.parse(JSON.stringify(S));o.last=Date.now();o.mk.forEach(m=>m.h=[m.p]);let b=new TextEncoder().encode(JSON.stringify(o)),t='0';if(window.CompressionStream)try{b=await pipe(b,new CompressionStream('gzip'));t='1'}catch(e){}let s='';for(const x of b)s+=String.fromCharCode(x);return 'AGB'+t+'-'+btoa(s)}
+async function bkIn(x){const m=x.replace(/\s+/g,'').match(/AGB([01])-([A-Za-z0-9+/=]+)/);if(!m)return null;try{let b=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));if(m[1]==='1')b=await pipe(b,new DecompressionStream('gzip'));const o=JSON.parse(new TextDecoder().decode(b));return o&&o.v&&Array.isArray(o.u)&&Number.isFinite(o.cash)?load(o):null}catch(e){return null}}
+let bkS=null;
+/* אופציה בינארית */
+let bp=[50];
+function drawBet(){const c=$('chart');if(!c)return;const p=bp.slice(-60),s=bt?bt.s:null;c.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${[25,50,75].map(y=>`<path d="M0 ${y}h100" stroke="#ffffff22" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('')}${s!=null?`<path d="M0 ${100-s}h100" stroke="#ffdf3d" stroke-dasharray="5 4" stroke-width="1.500" vector-effect="non-scaling-stroke"/>`:''}<path d="M${p.map((v,i)=>(i*100/59).toFixed(1)+' '+(100-v).toFixed(1)).join('L')}" fill="none" stroke="#5fd08c" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg>`}
+setInterval(()=>{let v=bp[bp.length-1];if(bt&&gT>0){const up=bt.w===!!bt.up,g=bt.s+(up?9:-9),k=1-gT/10;v+=(Math.random()-.5)*9*(1-k*.8)+(g-v)*k*.22;if(gT<.6)v=up?Math.max(v,bt.s+3):Math.min(v,bt.s-3)}else v+=(Math.random()-.5)*7+(50-v)*.05;bp.push(Math.max(6,Math.min(94,v)));if(bp.length>60)bp.shift();if(view()==='bin')drawBet()},200);
+function endBet(){const b=bt;bt=null;if(!b)return;S.cash+=S.pend;S.pend=0;if(b.w){win();toast(`ניחשת נכון: ${f(b.a*1.8)} חזרו לקופה`)}else{snd(180,.3);toast(`הפסדת ${f(b.a)}. ״אבל היית קרוב״, אמר הברוקר`)}if(S.bl>590)setTimeout(()=>dlg('<h2>הרשות לניירות ערך בדלת</h2><p>הברוקר יצא מהחלון. הזירה סגורה ל-10 דקות.</p><button class="buy" data-d="x">לא הכרתי אותו</button>'),600);save()}
+/* מדריך לשחקן חדש: תמיד רק הצעד הבא */
+function coach(){if(S.ex||S.taps<6)return null;
+ if(!S.u[0])return S.cash>=cost(0,1)?['יש לך מספיק לדוכן הפלאפל הראשון','biz','biz']:S.coin<1?['להמשיך להחליק. כשיהיה מספיק, יופיע כפתור צהוב למטבע גדול יותר']:null;
+ if(!mgd(0)&&S.pr[0]<0&&S.u[0]<3)return ['ללחוץ על חנות הפלאפל כדי להתחיל למכור','biz','biz'];
+ if(!S.mg.some(Boolean)&&!S.as.some(x=>x>=0)&&S.cash>=mgC(0))return ['אפשר לשכור מנהל, והפלאפל יעבוד לבד','biz','mng'];
+ if(S.car<1&&S.mg.some(Boolean)&&S.cash>=CAR[1].c*2)return ['הגיע הזמן לאופניים עם פדלים','home','car'];
+ if(S.home<1&&S.car&&S.cash>=HOME[1].c*1.5)return ['אפשר לצאת מהאוהל לפחון','home','home'];
+ return null}
+let cq='';
+function drawCoach(){const c=coach(),k=c?c.join():'';if(k!==cq){cq=k;const b=$('coach');b.style.display=c?'block':'none';if(c)b.textContent=c[0]}
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('pt',!!(c&&c[1]===b.dataset.tab&&tab!==c[1])));if(c&&c[1]&&tab===c[1]&&cur[c[1]]===c[2]&&c[2]!=='biz')$('coach').style.display='none';else if(c)$('coach').style.display='block'}
+let sc=0;
+function draw(){const v=view(),cashV=v==='cash';drawCoach();
+ $('money').style.display=cashV?'':'none';$('panel').hidden=cashV;$('qty').style.display=v==='biz'?'flex':'none';
+ const sb=SUB[tab],ks=sb?tab:'';if(sk!==ks){sk=ks;$('sub').style.display=sb?'flex':'none';$('sub').innerHTML=sb?sb.map(x=>`<button data-v="${x[0]}">${x[1]}<i></i></button>`).join(''):''}
+ if(!cashV){const k=vkey();if(k!==key){const same=key.slice(0,3)===k.slice(0,3),y=$('panel').scrollTop;key=k;$('panel').innerHTML=T[v]();$('panel').scrollTop=same?y:0}}
+ const cu=ups().some(u=>!u.lk&&u.c<=S.cash),nh=HOME[S.home+1],D={biz:vis().some(i=>!S.u[i]&&cost(i,1)<=S.cash),upg:cu,mng:BIZ.some((_,i)=>S.u[i]&&!S.mg[i]&&mgC(i)<=S.cash)||S.bd.c.some(x=>stC(x)<=S.cash),day:CHEST.some((_,j)=>chestOk(j)),car:CAR[S.car+1]&&CAR[S.car+1].c<=S.cash,home:nh&&nh.c<=S.cash||GEAR.some((g,i)=>S.gr[i]<3&&g.h<=S.home&&gearC(i)<=S.cash),est:S.e.some((e,i)=>!e.u&&estP(i,0)<=S.cash),fc:FC.some((c,i)=>!S.fc[i].o&&c.c<=S.cash),gog:SHOP.some((s,i)=>S.sh[i]<s.x&&shC(i)<=S.g),exit:exitPts()>0||FS.some((s,i)=>S.fs[i]<s.x&&fsC(i)<=S.cr),bat:[0,1,2].some(medOk)};
+ document.querySelectorAll('nav button').forEach(b=>{const t=b.dataset.tab;b.setAttribute('aria-selected',t===tab);const i=b.querySelector('i');if(i)i.style.display=t!==tab&&(SUB[t]?SUB[t].some(x=>D[x[0]]):D[t])?'block':'none'});
+ document.querySelectorAll('#sub button').forEach(b=>{const x=b.dataset.v;b.setAttribute('aria-pressed',x===v);b.lastChild.style.display=x!==v&&D[x]?'block':'none'});
+ document.querySelectorAll('#qty button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===S.q));
+ sc=Math.abs(S.cash-sc)<Math.max(1,Math.abs(S.cash)*.002)||document.hidden?S.cash:sc+(S.cash-sc)*.5;st($('cash'),f(sc));$('cash').className=(S.cash<0?'neg':'')+($('cash').textContent.length>14?' lg':'');st($('rate'),S.cash<0?'במינוס. ההכנסות יורדות ב-20%':`${f(Math.max(0,net()))} בשנייה · ${RANK.filter(r=>S.all>=r[0]).pop()[1]}`);
+ const gt=$('gg');if(!gt.firstChild)gt.innerHTML=gogS+'<span></span>';st(gt.lastChild,''+S.g);
+ if(cm!==S.coin+'|'+gold)setCoin();
+ if(cashV){const k=S.home+tod()+'|'+S.car+'|'+hol();if(k!==pk){pk=k;const h=hol(),t=tod();$('money').classList.toggle('nite',t==='n');$('money').classList.toggle('dusk',t==='g');
+   const g=$('bgi'),n=IM(S.home+t);if(g.getAttribute('src')!==n){g.style.opacity=.2;g.onload=()=>g.style.opacity=1;g.src=n}
+   const im=(e,n)=>n?e.src=IM(n):e.removeAttribute('src');im($('vei'),S.car&&'s'+S.car);im($('hoi'),h>=0&&'h'+h);$('sgn').innerHTML=S.home<3?sign(HOME[S.home]):'';$('hb').style.display=h>=0?'flex':'none';if(h>=0)$('hb').innerHTML=htPic(h)+HOL[h][0];lifeReset()}
+  {const c=COINS[S.coin+1],b=$('cu'),on=coinOk()&&S.cash>=c[1];b.style.display=on?'block':'none';if(on)st(b,`לעבור ל${S.coin<5?'מטבע':'שטר'}: ${c[2].replace('שטר של ','')}\n${f(c[1])}`)}
+  $('hint').style.display=S.taps<6?'':'none';
+  {const p=dPts(),a=CHEST.some((_,j)=>chestOk(j));st($('day'),a?'יש קופסה לפתוח!':`משימות היום ${p}/100`);$('day').className=a?'rdy':''}
+  const n=BIZ.findIndex((_,i)=>!S.u[i]),gl=$('goal'),bl=$('bill');if(!gl.firstChild)gl.innerHTML='<span></span><b></b><div class="pb"><u></u></div>';if(!bl.firstChild)bl.innerHTML='<span></span><b></b><div class="pb"><u></u></div>';
+  const c=n<0?goal():cost(n,1),h=n<0?S.run:S.cash;st(gl.children[0],n<0?'היעד: אקזיט':`הבא בתור: ${BIZ[n].n}`);st(gl.children[1],f(c));gl.querySelector('u').style.transform=`scaleX(${Math.min(1,Math.max(0,h/c))})`;
+  const b=bills().t;bl.style.visibility=b?'':'hidden';st(bl.children[0],`חשבונות בעוד ${tm(S.bill)}`);st(bl.children[1],f(b));bl.querySelector('u').style.transform=`scaleX(${1-S.bill/MONTH})`;
+  const bo=$('boost');bo.style.visibility=S.bo.length?'visible':'hidden';if(S.bo.length)st(bo,`${S.bo[0].b==null?'הכול ':Array.isArray(S.bo[0].b)?'אוכל ':BIZ[S.bo[0].b].n+' '}פי ${S.bo[0].m} · ${Math.ceil(S.bo[0].t)} שנ׳`)}
+ if(v==='biz')for(const i of vis()){const r=$('b'+i),n=S.q||maxN(i),c=cost(i,n),nx=MS.find(m=>m>S.u[i]),sx=SPD.find(m=>m>S.u[i]),sp=2**fast(S.u[i]),tg=r.querySelector('.spd');st(tg,sp>1?`מהיר פי ${sp}`:'');tg.style.display=sp>1?'':'none';r.classList.toggle('off',!S.u[i]);
+  st(r.querySelector('.pic b'),''+S.u[i]);{const c=cyc(i);st(r.querySelector('s'),S.u[i]?`${f(rev(i))} · ${c<10?+c.toFixed(1):Math.round(c)} שנ׳`:'להשכרה')}
+  st(r.querySelector('p'),!S.u[i]?'עוד לא פתחת':!mgd(i)&&S.pr[i]<0?'ללחוץ על החנות כדי להפעיל':sx&&(!nx||sx<nx)?`ב-${sx}: עובד פי 2 מהר`:nx?`ב-${nx}: הכנסה כפולה וגוגו`:'הגעת לשיא');const b=r.querySelector('.buy');st(b,`לקנות ${n}\n${f(c)}`);dis(b,S.cash<c)}
+ if(v==='day'){const p=dPts();st($('dp'),`היום צברת ${p} מתוך 100`);$('du').style.transform=`scaleX(${p/100})`;document.querySelectorAll('[data-a=chest]').forEach((b,j)=>{st(b,S.d.c>>j&1?'נפתח':`${CHEST[j]}\n${p>=CHEST[j]?'לפתוח':j===3?'קופסה':'בונוס'}`);dis(b,!chestOk(j))});
+  tasks().forEach((t,i)=>{const r=$('t'+i);if(!r)return;const d=tDone(t),ok=d>=t[1];r.className='tk'+(ok?' ok':'');st(r.querySelector('span'),`${t[3]} · ${d}/${t[1]}`);r.querySelector('u').style.transform=`scaleX(${d/t[1]})`;st(r.lastChild,ok?`✓ ${t[2]}`:`${t[2]} נק׳`)})}
+ if(v==='hol')document.querySelectorAll('[data-a=party]').forEach(b=>dis(b,S.g<12));
+ if(v==='mng'){st($('bdt'),S.u[0]?`מועמדים חדשים בעוד ${tm(Math.max(0,S.bd.t))}`:'המועמדים יגיעו אחרי שתפתח עסק ראשון');dis($('rdl'),S.g<3||!S.u[0])}
+ if(v==='upg'||v==='home'||v==='car'||v==='mng')document.querySelectorAll('#panel [data-c]').forEach(b=>dis(b,S.cash<+b.dataset.c));
+ if(v==='est')EST.forEach((_,k)=>{const r=$('e'+k),e=S.e[k];if(!r)return;const [b,n,s]=r.querySelectorAll('.buy'),p=estP(k,e.u),m=r.querySelector('.mk'),pc=Math.round((e.m-1)*100);
+  m.className='mk '+(pc>0?'dn':'up');st(m,pc?`השוק ${Math.abs(pc)}% ${pc>0?'מעל הרגיל':'מתחת לרגיל'}`:'מחיר רגיל');
+  const sp=e.u?estP(k,e.u-1)*.95:0,pf=sp-(e.u?e.paid/e.u:0);
+  st(r.querySelector('.ow'),e.u?`${e.u} מתוך 10 דירות · שכירות ${f(rent(k))} בשנייה · ${pf>=0?'רווח':'הפסד'} במכירה ${f(Math.abs(pf))}`:'אין לך פה דירות');
+  st(b,e.u>=10?'מלא':`לקנות\n${f(p)}`);dis(b,e.u>=10||S.cash<p);
+  st(n,e.rt?`משפצים\n${tm(e.rt)}`:e.ren>2?'שופץ עד הסוף':e.u?`לשפץ\n${f(renC(k))}`:'לשפץ');dis(n,!e.u||!!e.rt||e.ren>2||S.cash<renC(k));
+  st(s,e.u?`למכור\n${f(sp)}`:'למכור');dis(s,!e.u||!!e.rt)});
+ if(v==='stk'||v==='cry')MK.forEach((d,i)=>{const r=$('m'+i);if(!r)return;const m=S.mk[i],up=m.p>=m.h[0],s=r.querySelector('.sp'),z=m.h.length+'|'+m.p;if(s.dataset.z!==z){s.dataset.z=z;s.innerHTML=spark(m.h,up)}
+  const p=r.querySelector('.pr'),pc=(m.p/m.h[0]-1)*100;p.className='pr '+(up?'up':'dn');st(p,`${m.p.toFixed(2)} · ${up?'עלייה':'ירידה'} ${Math.abs(pc).toFixed(1)}%`);
+  const val=m.q*m.p*.99,g=val-m.paid;st(r.querySelector('.ow'),m.q?`יש לך ${f(val)} · ${g>=0?'רווח':'הפסד'} ${f(Math.abs(g))}`:'לא קנית עדיין');
+  const[a,b,c]=r.querySelectorAll('.buy');st(a,`לקנות ב-\n${f(Math.max(0,S.cash*.1))}`);st(b,`לקנות ב-\n${f(Math.max(0,S.cash*.5))}`);dis(a,S.cash<=1);dis(b,S.cash<=1);dis(c,!m.q)});
+ if(v==='fc'){st($('ftm'),`המחזור הבא בעוד ${Math.ceil(S.fT)} שנ׳. ניצחון מכניס 5% ממחיר הקבוצה, תיקו 2%.`);FC.forEach((c,i)=>{const x=S.fc[i],r=$('f'+i),b=r.querySelector('.buy');st(r.querySelector('.pic b'),x.o?'שלך':'למכירה');st(r.querySelector('.t'),x.o?`${x.r||'מתחממים'}. סיכוי לניצחון: ${Math.round(fcW(i)*100)}%`:c.t);b.dataset.a=x.o?'fup':'fbuy';st(b,!x.o?`לקנות\n${f(c.c)}`:x.l>4?'סגל מלא':`לקנות רכש\n${f(fcU(i))}`);dis(b,x.o&&x.l>4||S.cash<(x.o?fcU(i):c.c))})}
+ if(v==='bin'){st($('btx'),S.bl&&!bt?`הזירה סגורה. חוזרת בעוד ${tm(S.bl)}`:bt?`שמת ${f(bt.a)} על ${bt.up?'עלייה':'ירידה'}. עוד ${Math.ceil(gT)} שנ׳`:'');document.querySelectorAll('[data-a=bet]').forEach(b=>dis(b,!!bt||S.bl>0||S.cash<1))}
+ if(v==='frn'){board();document.querySelectorAll('[data-a=lbt]').forEach((b,i)=>b.classList.toggle('go',i!==lbw))}
+ if(v==='gog'){SHOP.forEach((s,i)=>{const r=$('s'+i),b=r.querySelector('.buy'),mx=S.sh[i]>=s.x;st(r.querySelector('.lv'),`רמה ${S.sh[i]} מתוך ${s.x}`);st(b,mx?'הגעת לשיא':`${shC(i)} גוגואים`);dis(b,mx||S.g<shC(i))});
+  SKIP.forEach((s,i)=>{const r=$('k'+i),w=net()*s[0]*60;st(r.querySelector('p'),w>0?`תקבל ${f(w)} אחרי הוצאות`:'צריך קודם מנהל אחד לפחות');dis(r.querySelector('.buy'),w<=0||S.g<s[1])})}
+ if(v==='bat'){const n=wSc(),w=wch();st($('bs'),''+n);MED.forEach((m,j)=>{const e=$('md'+j),b=e.querySelector('.buy');e.querySelector('u').style.transform=`scaleX(${Math.min(1,n/w[2][j])})`;st(b,S.w2.c>>j&1?'קיבלת':`${MEG[j]} גוגואים`);dis(b,!medOk(j))});board2()}
+ if(v==='exit'){FS.forEach((s,i)=>{const b=$('q'+i).querySelector('.buy'),mx=S.fs[i]>=s.x;st(b,mx?'הגעת לשיא':`${fsC(i)} מניות`);dis(b,mx||S.cr<fsC(i))});const p=exitPts(),x=q=>'פי '+(1+.05*q).toFixed(2);st($('x1'),x(S.pts));st($('x2'),p?x(S.pts+p):'—');st($('x3'),f(S.run));const g=Math.min(1,S.run/goal());$('x4').style.transform=`scaleX(${g})`;st($('x5'),g<1?`${Math.floor(g*100)}% מהיעד: ${f(goal())}`:'הגעת ליעד');
+  st($('x6'),p?`לעשות אקזיט · ${exCr()} מניות`:'עוד לא');dis($('x6'),!p);st($('x7'),!S.u[LAST]?'צריך גם סטארט-אפ אחד לפחות. בלי מצגת אין אקזיט.':p?'אפשר למכור עכשיו, או לחכות ולקבל מכפיל גדול יותר.':'ממשיכים להרוויח עד היעד.')}
+}
+/* ===== החלקת כסף ===== */
+/* שטר או מטבע מיוחד */
+let spT=0;const re=x=>{x.s=1;S.bo=S.bo.filter(b=>!(b.s&&b.m===x.m));S.bo.unshift(x)};
+function special(k){const nw=!S.sp[k]++,c=SPC[k];cnt('n60');let x='';
+ if(k===0){S.n60++;gogo(1)}if(k===1){const v=Math.max(20,pot()*60);earn(v);x=' '+f(v)}if(k===2)S.wv=1;if(k===3)re({m:2,t:40,b:null});if(k===4)gogo(3);if(k===5)re({m:3,t:45,b:FOOD});
+ nw?dlg(`<img src="${IM(c.i)}" alt="" style="width:100%;max-height:210px;object-fit:contain"><h2>חדש באלבום: ${c.n}</h2><p>${c.d}. ${c.p}${x&&':'+x}. כל כסף מיוחד ראשון מוסיף 2% קבוע להכנסות.</p><button class="buy" data-d="x">לשים באלבום</button>`):toast(`${c.n}! ${c.p}${x&&':'+x}`)}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let combo=0,ct=0;const P=new Map();
+function fling(dx,dy){S.taps++;cnt('sw');if(++combo===40)cnt('cb');combo=Math.min(41,combo);ct=1.5;const sp=gold;const v=tapV(1+Math.min(4,Math.floor(combo/10))*.5)*(sp===1?60:sp?10:1);earn(v);(gold?gold===1:S.coin>5)?paper():tink(combo);
+ const m=$('money'),r=m.getBoundingClientRect(),q=$('stack').getBoundingClientRect(),d=document.createElement('div');d.className='fl';d.innerHTML=$('stack').children[1].innerHTML;
+ d.style.cssText=`left:${q.left-r.left}px;top:${q.top-r.top}px;width:${q.width}px;height:${q.height}px`;m.append(d);
+ const an=d.animate(calm?[{opacity:1},{opacity:0}]:[{transform:`perspective(900px) translate(${dx}px,${dy}px)`},{transform:`perspective(900px) translate(${dx*2.6+(Math.random()-.5)*60}px,${-q.top-q.height}px) rotate3d(1,${(Math.random()-.5).toFixed(2)},.35,${S.coin>5||gold?70+Math.random()*50:300+Math.random()*200}deg) scale(.32)`}],{duration:calm?200:480,easing:'cubic-bezier(.2,.6,.5,1)'});an.onfinish=()=>d.remove();
+ txt(f(v),q.left-r.left+q.width*.5-34+(Math.random()-.5)*50,q.top-r.top-10);
+ if(sp){gold=0;special(sp-1);setCoin();win()}else if(S.taps>12&&performance.now()>spT&&Math.random()<.03){spT=performance.now()+25000;const z=Math.random();gold=z<.25?1:2+Math.floor((z-.25)/.15001);setCoin();snd(1200,.25,.06)}
+ if(Math.random()<.012*(1+gear('gog')+tg('gog'))){gogo(1);toast('מצאת גוגו מתחת לערימה!');snd(1320,.2,.06)}}
+function txt(t,x,y){const d=document.createElement('div');d.className='txt';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';$('money').append(d);setTimeout(()=>d.remove(),800)}
+const topE=$('stack').children[1],put=(x,y)=>topE.style.transform=`translate(${x}px,${y}px) rotate(${x*.12}deg)`;
+$('money').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY,ok:1,low:e.clientY,n:0});try{$('money').setPointerCapture(e.pointerId)}catch(_){}});
+$('money').addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;
+ if(p.ok){const dx=e.clientX-p.x,dy=Math.min(30,e.clientY-p.y);if(e.clientY>p.y+30){p.y=e.clientY-30}if(dy<-55){p.ok=0;p.n++;p.low=e.clientY;put(0,0);fling(dx,dy)}else put(dx*.8,dy)}
+ else{p.low=Math.min(p.low,e.clientY);if(e.clientY>p.low+35){p.ok=1;p.x=e.clientX;p.y=e.clientY}}});
+const endP=e=>{const p=P.get(e.pointerId);if(!p)return;P.delete(e.pointerId);put(0,0);if(e.type==='pointerup'&&!p.n&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<12)txt('להחליק למעלה',e.clientX-$('money').getBoundingClientRect().left-55,e.clientY-$('money').getBoundingClientRect().top-40)};
+$('money').addEventListener('pointerup',endP);$('money').addEventListener('pointercancel',endP);
+$('money').addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(tab==='cash'&&e.key==='ArrowUp'&&$('ov').style.display!=='grid'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();fling(0,-40)}});
+const goTab=(t,s)=>{tab=t;if(s)cur[t]=s;snd(400);draw()};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.tab)};
+$('gg').onclick=()=>goTab('more','gog');$('goal').onclick=()=>S.u.every(Boolean)?goTab('more','exit'):goTab('biz','biz');
+$('bill').onclick=()=>{const b=bills();dlg(`<h2>החשבונות של החודש</h2><p>חודש במשחק הוא ${MONTH} שניות, וכל עסק עם מנהל משלם. לא נשאר מספיק בקופה? נכנסים למינוס, וההכנסות יורדות ב-20% עד שיוצאים.</p><ul>${[['ארנונה',b.ar],['שכירות לעסקים',b.sh],['משכורות מנהלים',b.ms],['ועד בית ותיקונים בדירות',b.vb],['סך הכול',b.t]].map(x=>`<li class="ln"><span>${x[0]}</span><b>${f(x[1])}</b></li>`).join('')}</ul><button class="buy" data-d="x">הבנתי, כואב</button>`)};
+$('cu').onclick=()=>{if(A.coin()){snd(900,.12);win();setCoin();$('stack').animate([{transform:'translateX(-50%) scale(.86)'},{transform:'translateX(-50%) scale(1.05)'},{transform:'translateX(-50%)'}],320);draw();save()}};
+$('coach').onclick=()=>{const c=coach();if(c&&c[1])goTab(c[1],c[2])};
+$('day').onclick=()=>goTab('more','day');
+$('sub').onclick=e=>{const b=e.target.closest('button');if(b){cur[tab]=b.dataset.v;snd(400);draw()}};
+$('qty').onclick=e=>{const b=e.target.closest('button');if(b){S.q=+b.dataset.q;draw()}};
+$('panel').addEventListener('input',e=>{if(e.target.id==='nm'){S.name=e.target.value.trim();save()}});
+$('panel').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,i=+b.dataset.i;
+ if(a==='lbt'){lbw=i;return draw()}
+ if(a==='bko'){bkOut().then(async c=>{try{await navigator.clipboard.writeText(c);st($('bkt'),'הקוד הועתק. לשמור במקום בטוח.')}catch(e){$('bk').value=c;st($('bkt'),'לא הצלחתי להעתיק לבד. הקוד מחכה בתיבה למטה.')}});return}
+ if(a==='bki'){bkIn($('bk').value).then(o=>{if(!o)return toast('הקוד לא תקין או לא שלם');bkS=o;dlg(`<h2>לשחזר את הגיבוי?</h2><p>בגיבוי: ${f(o.all)} בסך הכול, ${o.ex|0} אקזיטים, גר ב: ${HOME[Math.min(8,o.home|0)].n}. ההתקדמות שיש עכשיו במכשיר הזה תימחק.</p><button class="buy rd" data-d="rest">לשחזר</button><button class="buy go" data-d="x">ביטול</button>`)});return}
+ if(a==='code'){if(!S.name){toast('קודם לכתוב שם');return $('nm').focus()}return share()}
+ if(a==='add'){const n=addCodes($('cd').value);if(n){$('cd').value='';win()}toast(n===1?'חבר אחד עודכן בטבלה':n?`${n} חברים עודכנו בטבלה`:'לא מצאתי קוד תקין. הקוד מתחיל ב-AGR');save();return draw()}
+ if(a==='bet'){const r=bet(i,.1);if(!r)return;bt={...r,s:bp[bp.length-1]};gT=10;snd(700);draw();return save()}
+ if(a==='mb1'||a==='mb5'){if(A.mbuy(i,a==='mb1'?.1:.5)){snd(620,.09);draw();save()}return}
+ if(a==='exit'){const p=exitPts();return dlg(`<h2>יש קונה!</h2><p>״${pick(['ענקית אמריקאית שלא הבינה מה אתם עושים','קרן מלוקסמבורג עם הרבה חליפות','בן דוד של המשקיע הראשון'])}״ רוצה לקנות הכול. המכפיל החדש: ${(1+.05*(S.pts+p)).toFixed(2)}. הסיבוב יתחיל מ-10 אגורות.</p><button class="buy" data-d="exit">חותמים</button><button class="buy go" data-d="x">עוד לא, אפשר להוציא מהם יותר</button>`)}
+ if(a==='slot'){const l=TEAM.map((_,x)=>x).filter(x=>S.st[x]).sort((p,q)=>(TEAM[q].f===i)-(TEAM[p].f===i)||TEAM[q].q-TEAM[p].q);return dlg(`<h2>מי מנהל את: ${BIZ[i].n}?</h2><ul class="pk">${l.map(x=>`<li><button data-d="put" data-i="${i}" data-x="${x}">${face(x)}<span><b>${TEAM[x].n}, ${TEAM[x].r}</b>${pwT(x,TEAM[x].f===i?2:1)}${TEAM[x].f===i?' · חנות אהובה':''}${S.as.includes(x)?S.as[i]===x?' · כבר כאן':` · עכשיו ב: ${BIZ[S.as.indexOf(x)].n}`:''}</span></button></li>`).join('')||'<li>האוסף ריק. שוכרים מישהו בלוח הדרושים למעלה.</li>'}</ul>${S.as[i]>=0?`<button class="buy go" data-d="put" data-i="${i}" data-x="-1">להוציא מהמשמרת</button>`:''}<button class="buy" data-d="x">סגור</button>`)}
+ if(a==='card'){const t=TEAM[i],h=S.st[i];return dlg(`<div class="big1 ${h?'':'lk'}">${face(i)}</div><h2>${h?t.n:'עוד לא הכרתם'}</h2><p><b>${t.r}</b> · ${QN[t.q]}${h?' · '+stars(h):''}</p>${h?`<p>״${t.t}״</p>`:''}<p>${pwT(i)}. חנות אהובה: ${BIZ[t.f].n}, ושם הכוח כפול.</p>${h?'':'<p>מופיע מדי פעם בלוח הדרושים, או בבונוס של 80 נקודות.</p>'}<button class="buy" data-d="x">סגור</button>`)}
+ const r=A[a](i);if(!r)return;a==='run'?snd(460,.09):till();b.animate([{transform:'scale(.93)'},{transform:'scale(1)'}],140);
+ if(a==='biz'&&r>1){toast(`${BIZ[i].n}: ${[,,'ההכנסה הוכפלה, וקיבלת גוגו','עובד עכשיו פי 2 מהר','פי 2 מהר, הכנסה כפולה, וגוגו'][r]}`);win();const e=$('b'+i);if(r>2&&e)e.animate([{background:'#ffdf3d'},{background:'#fff'}],700)}
+ if(a==='coin'){toast(`עברת ל: ${COINS[S.coin][2]}`);win()}if(a==='mgr'){toast(`${BIZ[i].m} ${BIZ[i].f?'התחילה':'התחיל'} לעבוד`);win()}
+ if(a==='shop'){toast(`${SHOP[i].n}: רמה ${S.sh[i]}`);win()}if(a==='skip'){toast(`עברו ${SKIP[i][0]} דקות. נכנסו ${f(r)}`);win()}
+ if(a==='car'){toast(`חדש בחניה: ${CAR[S.car].n}`);win();$('panel').scrollTop=0}if(a==='party'){win();toast(`${HOL[i][0]} שמח! 10 דקות של חגיגה`);goTab('cash')}
+ if(a==='chest'){win();dlg(`<h2>${i===3?'קופסת ה-100 נפתחה':'בונוס '+CHEST[i]+' נקודות'}</h2>${r[2]!=null?`<p>מצאת בבוידעם: <b>${NOS[r[2]]}</b>${r[3]?'. כבר היה לך, אז קיבלת עוד 8 גוגואים.':'. תוספת קבועה של 2% להכנסות.'}</p>`:''}${r[4]!=null&&r[4]>=0?`<div class="big1">${face(r[4])}</div><p><b>${TEAM[r[4]].n}, ${TEAM[r[4]].r}</b>: ${S.st[r[4]]>1?'עכשיו ברמה '+S.st[r[4]]:'חדש באוסף'}.</p>`:''}<p>קיבלת ${r[0]}${r[1]?` ועוד ${f(r[1])}`:''}.</p><button class="buy" data-d="x">תודה רבה</button>`)}
+ if(a==='hire'){win();const t=TEAM[i];dlg(`<div class="big1">${face(i)}</div><h2>${S.st[i]>1?`${t.n}: רמה ${S.st[i]}`:`חדש בצוות: ${t.n}`}</h2><p><b>${t.r}</b> · ${QN[t.q]}</p><p>״${t.t}״</p><p>${pwT(i)}. חנות אהובה: ${BIZ[t.f].n}.</p><button class="buy" data-d="x">יאללה, לעבודה</button>`)}
+ if(a==='fs'){toast(`${FS[i].n}: רמה ${S.fs[i]}`);win()}if(a==='med'){toast(`${MED[i]}! קיבלת ${MEG[i]} גוגואים`);win()}
+ if(a==='gear'){toast(`חדש בבית: ${GEAR[i].n[S.gr[i]-1]}`);win()}
+ if(a==='home'){win();$('panel').scrollTop=0;dlg(`<h2>מזל טוב על הדירה!</h2><p>עברת ל: ${HOME[S.home].n}. ${HOME[S.home].t}.</p><button class="buy" data-d="x">לתלות מזוזה</button>`)}
+ if(a==='fbuy'){toast(`${FC[i].n} שלך. האוהדים כבר מבקשים רכש`);win()}if(a==='fup')toast('הוחתם חלוץ. הוא אומר שחלם על זה מילדות');
+ if(a==='msell')toast(r>0?`מכרת ברווח של ${f(r)}`:'מכרת בהפסד. ״זה רק על הנייר״ נגמר');
+ if(a==='esell')toast(r>0?'נמכר ברווח!':'נמכר בהפסד. גם זה ניסיון');draw();save()};
+async function share(){const t=`${S.name} במאגורה לאקזיט: ${f(S.all)} בסך הכול, גר ב: ${HOME[S.home].n}. הקוד שלי לטבלה:\n${myCode()}`;try{await navigator.clipboard.writeText(t);toast('הקוד הועתק. להדביק בקבוצה')}catch(e){dlg(`<h2>להעתקה</h2><p style="overflow-wrap:anywhere;user-select:text;-webkit-user-select:text">${esc(t)}</p><button class="buy go" data-d="x">סגור</button>`)}}
+/* ===== אירועים: [עסק נדרש או null, כותרת, טקסט, אפשרויות] =====
+ אפשרות: [כיתוב, עלות בשניות הכנסה, [[סיכוי, שניות הכנסה, מכפיל, משך, עסק, תוצאה],...]] */
+const EV=[
+ [0,'ביקורת של משרד הבריאות','המפקח עומד ליד הצ׳יפסר ושותק. זה אף פעם לא סימן טוב.',[['לנקות הכול עכשיו',20,[[1,0,3,60,0,'ציון 100. צילמת ותלית על הקיר. הפלאפל מכניס פי 3.']]],['״אולי תטעם משהו?״',0,[[.5,30,0,0,0,'טעם, נהנה, וביקש עוד טחינה.'],[.5,-25,0,0,0,'הוא צמחוני. ועל דיאטה. קיבלת קנס.']]]]],
+ [0,'״אחי, תעשה מחיר״','לקוח רוצה עשר מנות במחיר של שבע. ״כולם חברים שלי״.',[['לתת לו',8,[[.7,30,0,0,0,'הוא באמת הביא את כולם.'],[.3,0,0,0,0,'הוא לא חזר. אבל קרא לך ״גבר״.']]],['״זה כבר המחיר לאחים״',0,[[1,8,0,0,0,'חייך ושילם מחיר מלא. כבוד הדדי.']]]]],
+ [4,'ויכוח על החומוס הטוב בארץ','שני לקוחות צועקים. אחד מעכו, אחד מיפו. שניהם מנגבים אצלך.',[['לפתוח תחרות ניגוב',25,[[1,0,4,45,4,'כל השכונה באה לשפוט. חומוס פי 4.']]],['לסגור מוקדם, ״נגמר״',0,[[.6,20,0,0,0,'מחר יהיה תור כפול. קלאסי.'],[.4,-10,0,0,0,'הם הלכו למתחרה. ביחד.']]]]],
+ [8,'קובי יצא למילואים','איש השווארמה קיבל צו. כל הפלוגה כבר יודעת איפה הוא עובד.',[['לשלוח מגשים לבסיס',20,[[1,0,3,75,8,'הפלוגה חזרה לאכול אצלך. שווארמה פי 3.']]],['לעמוד על הסכין בעצמך',0,[[.5,25,0,0,0,'חתכת דק. יש לך את זה.'],[.5,-12,0,0,0,'חתכת עבה. הלקוחות העירו.']]]]],
+ [10,'״יש לו רעש מוזר״','לקוחה מביאה רכב שעושה ״טק-טק-טק״. רק כשאתה לא שומע.',[['לבדוק באמת',12,[[1,40,0,0,0,'זה היה קומקום בתא המטען. היא מספרת לכולם שאתה ישר.']]],['״צריך להחליף גיר״',0,[[.4,45,0,0,0,'שילמה. לא ישנת בלילה.'],[.6,-30,0,0,0,'אח שלה מכונאי.']]]]],
+ [12,'קונה עם חבר ש״מבין״','החבר בועט בגלגל, מהנהן ואומר ״נו, לא יודע״.',[['לתת סיבוב על איילון',10,[[.7,45,0,0,0,'לא היו פקקים. נס. נסגרה עסקה.'],[.3,0,0,0,0,'שעתיים ליד השלום. הם עלו על רכבת.']]],['להחמיא לחבר',0,[[1,18,0,0,0,'״רואים שאתה מבין.״ נמכר.']]]]],
+ [15,'ורד מצאה כפל ביטוח','ללקוח יש שלושה ביטוחים על אותו אופניים.',[['לספר לו',10,[[1,0,3,60,15,'הוא העביר אליך את כל המשפחה. ביטוח פי 3.']]],['להציע לו רביעי',0,[[.4,50,0,0,0,'הוא שמח שיש מי שדואג.'],[.6,-30,0,0,0,'הוא כתב פוסט. ארוך.']]]]],
+ [16,'המשקיעים רוצים פגישה','יש לכם 40 דקות, מצגת של 90 שקפים ומוצר שעובד לפעמים.',[['לשלם על דמו אמיתי',30,[[1,0,5,45,16,'זה עבד! על הבמה! סטארט-אפ פי 5.']]],['להגיד ״AI״ 14 פעם',0,[[.5,60,0,0,0,'הם הנהנו ופתחו את הארנק.'],[.5,-20,0,0,0,'מישהו שאל ״איך זה עובד?״. שתיקה.']]]]],
+ [16,'העובדים רוצים יום גיבוש','בסקר עלו שלוש אפשרויות: צימר, חדר בריחה, ו״פשוט תנו כסף״.',[['פלאפל לכולם מהדוכן שלך',8,[[1,0,2,80,null,'הכסף נשאר במשפחה. כל העסקים פי 2.']]],['״נחזור לזה ברבעון הבא״',0,[[1,-8,0,0,0,'שניים עדכנו פרופיל וחיפשו עבודה.']]]]],
+ [null,'ערב חג','כולם קונים, כולם לחוצים, אין חניה ברדיוס של קילומטר.',[['להביא תגבור',15,[[1,0,2,70,null,'המשפחה כולה עבדה. גם סבתא. הכול פי 2.']]],['לסגור מוקדם וללכת לאמא',0,[[1,25,0,0,0,'חזרת עם 11 קופסאות אוכל. חיסכון אדיר.']]]]],
+ [null,'מכתב ממס הכנסה','מעטפה חומה עם חלון. הלב כבר יודע.',[['לשלוח לרואה החשבון',10,[[.7,35,0,0,0,'מגיע לך החזר! בלי צחוק.'],[.3,0,0,0,0,'סתם ברכת שנה טובה.']]],['לשים במגירה',0,[[.5,0,0,0,0,'שום דבר לא קרה. בינתיים.'],[.5,-30,0,0,0,'עכשיו יש גם ריבית.']]]]],
+ [null,'טופס 17ב נגמר','הפקידה אומרת שצריך טופס 17ב, שמקבלים רק עם אישור 17ב.',[['להביא מאפים לדלפק',6,[[1,40,0,0,0,'״למה לא אמרת קודם?״ חתום.']]],['לקחת מספר ולחכות',0,[[.4,20,0,0,0,'קראו לך! אחרי שעתיים!'],[.6,-8,0,0,0,'המספר 84. הם ב-12. והיא יצאה להפסקה.']]]]],
+ [null,'ישיבת ועד בית','נושא אחד על הפרק: מי שם את האופניים בלובי. חמש שעות.',[['לתרום מעלית חדשה',18,[[1,0,2,60,null,'השכנים קונים רק אצלך. הכול פי 2.']]],['לכתוב בקבוצה ״מסכים עם דליה״',0,[[.7,15,0,0,0,'מהלך מבריק. אף אחד לא יודע במה מדובר.'],[.3,-10,0,0,0,'דליה יצאה מהקבוצה.']]]]],
+ [null,'הדוד הביא רעיון','״תקשיב, אפליקציה. אבל לחניה. רק תשים כסף ואני מנהל.״',[['להשקיע',20,[[.35,90,0,0,0,'הוא מכר את זה. הדוד!'],[.65,0,0,0,0,'הייתה אפליקציה. לא הייתה חניה.']]],['״אני בפגישה, אחזור אליך״',0,[[1,0,0,0,0,'הוא יזכיר לך את זה בליל הסדר.']]]]],
+ [1,'״יש לך כרטיס שזוכה?״','גברת עם שקית ניילון מחזיקה את התור כבר רבע שעה ובודקת כל כרטיס מול האור.',[['לתת לה לבחור בנחת',8,[[.6,35,0,0,0,'היא זכתה ב-50 שקל וסיפרה שזה מיליון. יש תור עד הפינה.'],[.4,0,0,0,0,'היא לא זכתה. היא תחזור מחר. ומחרתיים.']]],['״גברת, יש אנשים״',0,[[.5,12,0,0,0,'התור זז.'],[.5,-15,0,0,0,'התור היה לצידה.']]]]],
+ [3,'ויכוח על צורת הבורקס','לקוח טוען שקיבל גבינה במקום תפוחי אדמה. אצלו בבית המשולש זה תפוחי אדמה.',[['להחליף לו ולהוסיף ביצה',10,[[1,0,3,60,3,'הוא חזר עם כל המשרד. בורקס ומיץ פי 3.']]],['להסביר לו את החוקים',0,[[.4,20,0,0,0,'הוא השתכנע. נולד אדם חדש.'],[.6,-15,0,0,0,'הוא צילם סרטון הסבר נגדי.']]]]],
+ [6,'שבת, שבע בבוקר','כל הבניין עומד בחדר המדרגות עם צלחות. אף אחד לא הזמין אותם. הריח הזמין.',[['לפתוח שולחן ברחוב',18,[[1,0,4,50,6,'מישהו הביא דרבוקה. ג׳חנון פי 4.']]],['למכור רק למי שהזמין',0,[[.5,25,0,0,0,'פתאום כולם ״הזמינו״.'],[.5,-15,0,0,0,'השכנה מקומה 2 לא תשכח את זה.']]]]],
+ [7,'סופגניות באוגוסט','נתן שואל אם זה מוקדם מדי. בחוץ 38 מעלות.',[['להוציא מגש ראשון',14,[[.75,50,0,0,0,'כולם התלוננו שזה מוקדם. עם ריבה על הפנים.'],[.25,-10,0,0,0,'הריבה נמסה. גם נתן.']]],['לחכות לספטמבר כמו בני אדם',0,[[1,12,0,0,0,'קיבלת מחיאות כפיים מלקוחה בת 80.']]]]],
+ [7,'יום שישי, אחת בצהריים','נשארה חלה אחת. שני לקוחות אוחזים בה, אחד מכל צד.',[['לאפות מהר עוד נגלה',15,[[1,0,3,60,7,'השמועה עברה: יש חלות חמות. מאפייה פי 3.']]],['לחתוך באמצע',0,[[.5,20,0,0,0,'הם הזמינו זה את זה לקידוש.'],[.5,-12,0,0,0,'אף אחד לא רצה את הצד בלי השומשום.']]]]],
+ [11,'משחק מטקות יצא משליטה','הכדור נחת במרק של שולחן 6. שולחן 6 דורש פיצוי.',[['אבטיח על חשבון הבית',10,[[1,0,3,60,11,'כל החוף ביקש ״כמו של שולחן 6״. חוף פי 3.']]],['״זה חוף ציבורי, אחי״',0,[[.4,20,0,0,0,'הוא הצטרף למשחק.'],[.6,-25,0,0,0,'הוא מבקר מסעדות.']]]]],
+ [13,'״יש קליטה בצימר?״','זוג מהמרכז הגיע להתנתק. הם מתנתקים כבר ארבע דקות ולא נושמים.',[['לסדר להם אינטרנט',20,[[1,0,3,70,13,'חמישה כוכבים: ״סוף סוף ניתוק אמיתי״. צימר פי 3.']]],['להפנות אותם לסוס',0,[[.5,35,0,0,0,'הם אימצו אותו. שילמו גם עליו.'],[.5,-15,0,0,0,'הסוס לא היה בעניין.']]]]],
+ [14,'900 איש, 600 מנות','החתן אמר ״אולי יבואו עוד כמה״. סבתא של הכלה כבר מחלקת אוכל לתיק.',[['להזמין תגבור מהשווארמה',20,[[1,0,4,50,14,'עמדת השווארמה הייתה הלהיט של הערב. אולם פי 4.']]],['להאריך את הנאומים',0,[[.4,40,0,0,0,'אף אחד לא שם לב. כולם בכו.'],[.6,-30,0,0,0,'הדוד לקח את המיקרופון. אי אפשר לקחת בחזרה.']]]]],
+ [14,'המעטפה הריקה','ספרו מעטפות. אחת ריקה, עם ״מזל טוב״ בכתב יד יפה מאוד.',[['להתקשר בעדינות',5,[[.6,40,0,0,0,'״וואי, שכחתי!״ הוא העביר כפול.'],[.4,0,0,0,0,'הוא לא עונה. שני סימני וי כחולים.']]],['לזכור לו לחתונה שלו',0,[[1,15,0,0,0,'הנקמה תוגש קרה. עם מעטפה ריקה.']]]]],
+ [null,'שר האוצר במסיבת עיתונאים','״יוקר המחיה בראש סדר העדיפויות.״ מאחוריו שלט עם שגיאת כתיב.',[['להצטייד לפני שהכול מתייקר',18,[[.7,60,0,0,0,'התייקר. הכול. חוץ ממה שכבר קנית.'],[.3,0,0,0,0,'הודיעו על ועדה. הוועדה תודיע על ועדה.']]],['לחכות לרפורמה',0,[[.3,30,0,0,0,'קיבלת מענק! אחרי 11 טפסים.'],[.7,-20,0,0,0,'הרפורמה נדחתה. החשבון לא.']]]]],
+ [null,'שוב בחירות','כל המועמדים רוצים להצטלם אצלך אוכלים. אף אחד לא יודע איך מחזיקים את זה.',[['לארח את כולם, בלי להתערב',12,[[1,0,2,75,null,'כל הערוצים שידרו מהדוכן. הכול פי 2.']]],['לתלות שלט ״פה אוכלים, לא מתווכחים״',0,[[1,20,0,0,0,'השלט נהיה סטיקר. מכרת גם אותו.']]]]],
+ [2,'״רק ביקשתי צהבהב טבעי״','הלקוחה קיבלה ניאון. היא מסתכלת על היד, אחר כך עליך, אחר כך שוב על היד.',[['לתקן ולהוסיף נצנצים',10,[[1,0,3,60,2,'היא העלתה סטורי. עכשיו כולן רוצות ניאון. לק ג׳ל פי 3.']]],['״זה הטרנד בתל אביב״',0,[[.5,20,0,0,0,'היא השתכנעה והביאה את אחותה.'],[.5,-15,0,0,0,'היא מתל אביב.']]]]],
+ [2,'ערב לפני חתונה','14 שושבינות, שעה וחצי, וכל אחת הביאה תמונה אחרת.',[['להביא עוד שתי מניקוריסטיות',16,[[1,0,4,50,2,'יצאתם בזמן. הכלה בכתה. מאושר. לק ג׳ל פי 4.']]],['לכולן אותו צבע',0,[[.6,30,0,0,0,'״וואו, איזה קונספט!״'],[.4,-20,0,0,0,'קבוצת הווטסאפ שלהן לא נחה מאז.']]]]],
+ [5,'״קצת קצר בצדדים״','הלקוח אמר קצת. איציק שמע אחרת. בחוץ מחכה אמא שלו.',[['קפה, מגבת חמה ופיצוי',9,[[.75,35,0,0,0,'האמא דווקא התלהבה. היא קבעה תור לאבא.'],[.25,0,0,0,0,'הוא קנה כובע.']]],['״זה צומח״',0,[[.5,15,0,0,0,'נכון, זה צומח.'],[.5,-15,0,0,0,'לא עד הבר מצווה ביום חמישי.']]]]],
+ [9,'חסר רק אחד','המונית עומדת 25 דקות. תשעה נוסעים, תשעה מבטים, מקום אחד ריק.',[['לצאת עכשיו',6,[[1,0,3,60,9,'השמועה עברה: יש מונית שיוצאת בזמן. שירות פי 3.']]],['״עוד דקה, נשמה״',0,[[.5,25,0,0,0,'הגיע אחד. עם מקרר.'],[.5,-12,0,0,0,'ירדו שלושה. עכשיו חסרים ארבעה.']]]]],
+ [9,'להעביר כסף קדימה','שטר של 200 עבר מהספסל האחורי. עכשיו כל המונית מחשבת עודף ביחד.',[['לעצור ולפרוט',5,[[1,25,0,0,0,'יצא מדויק. מחיאות כפיים.']]],['לסמוך על הנוסעים',0,[[.7,20,0,0,0,'העודף חזר עד השקל האחרון. יש תקווה.'],[.3,-10,0,0,0,'חסרים 7 שקלים. כולם מסתכלים מהחלון.']]]]],
+ [null,'חניה בכחול-לבן','חזרת לאוטו ויש פתק על השמשה. שמת שלט ״חוזר עוד דקה״ לפני שלוש שעות.',[['לשלם באותו יום',7,[[1,12,0,0,0,'קיבלת הנחה. מרגיש כמו ניצחון. זה לא.']]],['להגיש ערעור עם תמונות',0,[[.35,40,0,0,0,'הקנס בוטל! השלט היה מוסתר בפיקוס.'],[.65,-22,0,0,0,'הערעור נדחה. בצירוף ריבית.']]]]],
+ [null,'חתול התמקם אצלך','הוא ישן על הקופה. אף אחד לא מעז להזיז אותו.',[['לקנות לו אוכל',4,[[1,0,2,70,null,'הוא התפרסם. אנשים באים לראות אותו וקונים. הכול פי 2.']]],['להזיז אותו בעדינות',0,[[.3,10,0,0,0,'הוא זז. לכיסא שלך.'],[.7,-6,0,0,0,'שריטה, אנטיביוטיקה, והוא שוב על הקופה.']]]]],
+ [null,'חמסין','42 מעלות. האספלט רך. הלקוחות עומדים אצלך רק בגלל המזגן.',[['קרטיב לכל קונה',9,[[1,0,2,60,null,'יש תור רק בשביל הקרטיב. הכול פי 2.']]],['להוריד ל-16 מעלות',0,[[.5,25,0,0,0,'אנשים באו להתקרר ויצאו עם שקיות.'],[.5,-20,0,0,0,'חשבון החשמל הגיע עם מכתב אישי.']]]]],
+ ['c1','גנבו לך את הכידון','האופניים שם. המנעול שם. רק הכידון איננו.',[['לקנות כידון בשוק',5,[[.6,20,0,0,0,'זה הכידון שלך. קיבלת הנחה.'],[.4,0,0,0,0,'כידון של אופני ילדים, עם פרנזים. דווקא הולם.']]],['לרכב בלי ידיים',0,[[.4,25,0,0,0,'כל הרחוב מחא כפיים.'],[.6,-8,0,0,0,'פגשת את המיחזורית. מקרוב.']]]]],
+ ['c3','פקק בשביל האופניים','קורקינט, עגלה, כלב וארבעה תיירים. כולם בכיוון הלא נכון.',[['לעצור ולמכור להם משהו',6,[[1,30,0,0,0,'התיירים קנו הכול. גם את הכלב כמעט.']]],['לצלצל בפעמון',0,[[.4,12,0,0,0,'הם זזו! נס תחבורתי.'],[.6,-6,0,0,0,'הכלב נעלב.']]]]],
+ ['c6','טסט שנתי','הבוחן מסתכל על הרכב. הרכב מסתכל על הבוחן. משהו נפל.',[['להעביר קודם אצל שמעון',14,[[.8,45,0,0,0,'עבר! הבוחן ביקש להצטלם איתו.'],[.2,0,0,0,0,'נכשל על הוויש. תחזור מחר.']]],['לבוא עם ריחן חדש',0,[[.3,35,0,0,0,'ריח וניל. עבר.'],[.7,-22,0,0,0,'הבוחן אלרגי לווניל.']]]]],
+ ['c7','איילון דרום, 17:30','לפי האפליקציה: 9 דקות. לפי השמש: היא כבר שקעה.',[['לנהל את העסקים מהאוטו, בדיבורית',10,[[1,0,2,80,null,'סגרת שלושה ספקים עד מחלף השלום. הכול פי 2.']]],['לעקוף מהשול',0,[[.3,20,0,0,0,'הגעת. עם אשמה.'],[.7,-28,0,0,0,'השוטר חיכה בדיוק שם. גם הוא בפקק.']]]]],
+ ['c9','חניה כפולה','״רק דקה״, אמרת. חסמת אמבולנס, משאית אשפה, ואת דליה מוועד הבית.',[['לרוץ ולהתנצל עם מאפים',8,[[1,28,0,0,0,'סלחו לך. דליה לקחה שניים.']]],['להדליק ארבעה מהבהבים',0,[[.3,15,0,0,0,'המהבהבים הקסומים עבדו.'],[.7,-25,0,0,0,'גררו. עם המאפים בפנים.']]]]],
+ ['c11','הפדלים','רמזור ירוק, מנוע שואג, פדל שמאל, פדל ימין. מהירות: 11 קמ״ש.',[['לשתף ולתת לחברים סיבוב',15,[[1,0,3,60,null,'כולם באו לראות. וקנו פלאפל. הכול פי 3.']]],['לחפש חניה רחבה',0,[[.5,40,0,0,0,'מצאת! החניה הזאת שווה יותר מהרכב.'],[.5,-20,0,0,0,'שריטה ראשונה. דקת דומייה.']]]]]];
+const PROTS=['התקשרת לשוקי מהעירייה. ״עליי, אחי. מה שלום אמא?״','הזכרת את השם של הדוד. פתאום הביאו לך גם קפה.','״למה לא אמרת שאתה מכיר את רותי?״ הכול הסתדר.','החבר מהצבא עובד שם. הוא חייב לך משמרת מ-2016.','שלחת הודעה קולית של שלוש דקות לאדם הנכון. עבד.','מישהו הרים טלפון למישהו. עדיף לא לשאול.'];
+let ev=null,evT=35,evL=0,lastE=-1,pT=25,pL=0,lost=0;
+const evOk=()=>EV.map((_,i)=>i).filter(i=>i!==lastE&&(EV[i][0]==null||(typeof EV[i][0]==='string'?S.car>=+EV[i][0].slice(1):S.u[EV[i][0]])));
+const evEnd=()=>{lastE=ev;ev=null;evT=70+Math.random()*50;$('msg').style.display='none'};
+function openEv(){if(ev==null)return;const e=EV[ev],b=pot()+.05;$('msg').style.display='none';dlg(`<h2>${e[1]}</h2><p>${e[2]}</p>`+e[3].map((o,i)=>{const c=Math.min(o[1]*b,Math.max(0,S.cash)*.4);return `<button class="buy ${i?'go':''}" data-d="ev${i}" data-c="${c}">${o[0]}${o[1]?` · עולה ${f(c)}`:''}</button>`}).join('')+`<button class="buy" style="background:#22303a;color:#fff;border-color:#22303a" data-d="prot" ${S.pc>0?'disabled':''}>${S.pc>0?`פרוטקציה · חוזרת בעוד ${tm(S.pc)}`:'להפעיל פרוטקציה'}</button>`)}
+function prot(){if(S.pc>0||ev==null)return;const v=(pot()+.05)*50;earn(v);S.pc=protMax();S.pk++;cnt('pk');cnt('ev');evEnd();win();dlg(`<h2>${pick(PROTS)}</h2><p>הרווחת ${f(v)}. הטלפון הבא יהיה אפשרי בעוד ${tm(S.pc)}.</p><button class="buy go" data-d="x">לא ראית כלום</button>`);draw();save()}
+function choose(i,c){const o=EV[ev][3][i];pay(Math.min(c,Math.max(0,S.cash)));let r=Math.random(),k=o[2].find(x=>(r-=x[0])<0)||o[2][0],b=pot()+.05,t='';lost=0;
+ if(k[1]>0){const z=k[1]*b*(1+.3*S.fs[8]);earn(z);t='הרווחת '+f(z)}if(k[1]<0){lost=-k[1]*b*1.4*(1-Math.min(.9,tg('bad')));S.cash-=lost;t='הפסדת '+f(lost)}if(k[2]){S.bo.unshift({m:k[2],t:k[3],b:k[4]});t=`הבונוס פועל ${k[3]} שניות`}
+ cnt('ev');evEnd();k[1]<0?snd(180,.3):win();dlg(`<h2>${k[5]}</h2><p>${t}</p>${lost?`<button class="buy gb" data-d="undo" ${S.g<3?'disabled':''}>לבטל את ההפסד · 3 גוגואים</button>`:''}<button class="buy go" data-d="x">ממשיכים</button>`);draw();save()}
+$('msg').onclick=openEv;
+$('dlg').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;const d=b.dataset.d;
+ if(d==='x')return shut();if(d==='fsgo'){shut();goTab('more','exit');$('panel').scrollTop=430;return}if(d==='amb'){S.amb=S.amb?0:1;st(b,S.amb?'לכבות רעשי רחוב':'להדליק רעשי רחוב');amb();return save()}if(d==='put'){const x=+b.dataset.x,i=+b.dataset.i;if(A.put(i,x)){till();toast(x<0?'המקום התפנה':`${TEAM[x].n} במשמרת: ${BIZ[i].n}`)}shut();draw();return save()}if(d.startsWith('ev'))return choose(+d[2],+b.dataset.c);if(d==='prot')return prot();
+ if(d==='undo'){if(S.g>=3&&lost){S.g-=3;S.cash+=lost;lost=0;toast('כאילו לא קרה כלום')}shut();draw();return save()}
+ if(d==='snd'){S.snd=S.snd?0:1;st(b,S.snd?'לכבות צלילים':'להדליק צלילים');snd(700);return}
+ if(d==='exit'){const run=S.run,cg=exCr(),p=A.exit();if(!p)return shut();tab='cash';key=pk='';ev=null;bt=null;gT=0;$('msg').style.display='none';win();dlg(`<h2>אקזיט!</h2><p>מכרת אחרי שהרווחת ${f(run)}. מעכשיו כל הכנסה מוכפלת ב-${(1+.05*S.pts).toFixed(2)}, לתמיד. הקונה הבא ירצה חברה שהכניסה ${f(goal())}.</p><p>קיבלת <b>${cg} מניות מייסד</b>. בעמוד האקזיט קונים בהן שיפורים לתמיד.</p><button class="buy" data-d="fsgo">לקנות שיפורים</button><button class="buy go" data-d="x">מתחילים מחדש</button>`);draw();return save()}
+ if(d==='wipe')return dlg('<h2>למחוק את כל ההתקדמות?</h2><p>גם הבית, הרכב, האקזיטים, הגוגואים, ההישגים וטבלת החברים יימחקו, ואי אפשר לשחזר.</p><button class="buy rd" data-d="wipe2">למחוק הכול</button><button class="buy go" data-d="x">לא, חזרה למשחק</button>');
+ if(d==='rest'&&bkS){S=bkS;bkS=null;S.last=Date.now();tab='cash';key=pk='';ev=null;bt=null;gT=0;gold=0;$('msg').style.display='none';shut();toast('הגיבוי שוחזר');draw();return save()}
+ if(d==='wipe2'){S=fresh();tab='cash';key=pk='';ev=null;bt=null;gT=0;gold=0;$('msg').style.display='none';shut();draw();save()}};
+$('info').onclick=()=>dlg(`<h2>איך משחקים</h2><p>ב-10, 30, 60 ו-90 יחידות העסק עובד פי 2 מהר בכל פעם.</p><p>מחליקים כסף למעלה, ורצף מהיר שווה יותר. עסק בלי מנהל מפעילים בלחיצה על החנות. חשבונות מגיעים כל ${MONTH} שניות, אז לא לרוקן את הקופה. כשהמשחק סגור מצטבר הרווח נטו, עד 8 שעות.</p><h3>הישגים: ${S.ach.length} מתוך ${ACH.length}</h3><ul>${ACH.map((a,i)=>`<li class="${S.ach.includes(i)?'':'no'}">${S.ach.includes(i)?'✓ ':''}<b>${a[0]}</b> · ${a[1]}</li>`).join('')}</ul><button class="buy" data-d="x">חזרה למשחק</button><button class="lk" data-d="snd">${S.snd?'לכבות צלילים':'להדליק צלילים'}</button><button class="lk" data-d="amb">${S.amb?'לכבות רעשי רחוב':'להדליק רעשי רחוב'}</button><button class="lk" data-d="wipe">להתחיל הכול מאפס</button><p style="font-size:13px;margin:6px 0 0">המטבעות והשטרות הם איורי משחק. החברות והמטבעות הדיגיטליים מומצאים. אין קשר רשמי לקבוצות הכדורגל.</p>`);
+$('pita').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();getPita()});$('pita').onclick=e=>{if(!e.detail)getPita()};
+function getPita(){if(!pL)return;pL=0;$('pita').style.display='none';S.pt++;cnt('pt');pT=60+Math.random()*60;win();gogo(1);if(Math.random()<.5){const v=Math.max(2,pot()*30);earn(v);toast((hol()>=0?'פינוק לחג! ':'פיתת זהב! ')+'גוגו ועוד '+f(v))}else{S.bo.unshift({m:4,t:20,b:null});toast((hol()>=0?'פינוק לחג! ':'פיתת זהב! ')+'גוגו, וכל העסקים פי 4 ל-20 שניות')}}
+/* ===== שמירה ולולאה ===== */
+/* ===== רחוב חי: אוטובוס, קטנוע, הולכי רגל וחתול =====
+ כל דמות צולמה במרחק אחד. הגדלה סביב נקודת המגוז נותנת תנועה נכונה לאורך הרחוב */
+const VPX=.96985,VPY=.4448,MV={bus:[1,3.2,20,6.5,8,0],mop:[1,3.4,20,7,8,0],pa:[4,4.2,26,1.35,8,2.1],pb:[4,4.4,26,1.2,8,2.0],pc:[4,4.4,24,1.05,8,1.7],ct:[4,0,0,.9,6.2,2.6],cs:[2,0,0,0,5.6,.6]};
+let lf=null,lfN=2.5;
+const lifeReset=()=>{lf=null;lfN=1.5;$('mvl').innerHTML=''};
+function lifeGo(){const l=S.home<3?['pa','pb','pc','ct','cs']:['bus','mop','mop','pa','pb','pc','ct','cs'],k=window.__lk||pick(l),m=MV[k],d=document.createElement('div');d.className='mv';d.innerHTML=Array.from({length:m[0]},(_,i)=>`<img src="${IM('v'+k+i)}" alt="" class="${i?'':'on'}">`).join('');$('mvl').append(d);
+ lf={k,m,d,y:m[1],t:0,at:7.5+Math.random()*6,n:0};if(S.amb&&S.snd&&ac&&k==='mop')engine(95,150,3.2,.018);if(S.amb&&S.snd&&ac&&k==='bus')engine(48,38,5,.05)}
+function life(dt){if(calm||tab!=='cash')return;if(!lf){if((lfN-=dt)<=0)lifeGo();return}
+ const o=lf,m=o.m,e=o.d,w=e.clientWidth,h=e.clientHeight,s=Math.max(w/720,h/1040),ox=(w-720*s)*.92+VPX*720*s,oy=(h-1040*s)*.3+VPY*1040*s;o.t+=dt;let k,tx=0,op;
+ if(o.k==='ct'){const x=2.6-o.t*m[3];k=m[4]/o.at;tx=x*832/o.at*s;op=Math.min(1,o.t*2)*(x<-6.6?0:1);if(x<-7)o.end=1}
+ else if(o.k==='cs'){k=m[4]/(o.at+1);op=Math.min(1,o.t,16-o.t);if(o.t>16)o.end=1}
+ else{o.y+=m[3]*dt*Math.min(1,.35+o.t);k=m[4]/o.y;op=Math.min(1,o.t*1.6,(m[2]-o.y)/(m[2]*.3));if(o.y>m[2])o.end=1}
+ e.style.transformOrigin=`${ox}px ${oy}px`;e.style.transform=`translateX(${tx}px) scale(${k})`;e.style.opacity=Math.max(0,op);const z=o.k==='ct'||o.k==='cs'?o.at:o.y;$('mvl').style.zIndex=z<9?2:0;$('vei').style.zIndex=1;
+ if(m[0]>1){const n=Math.floor(o.t*(o.k==='cs'?1.3:o.k==='ct'?7:m[5]*2.1))%m[0];if(n!==o.n){e.children[o.n].className='';e.children[n].className='on';o.n=n}}
+ if(o.end){e.remove();lf=null;lfN=.8+Math.random()*3}}
+/* רעשי רחוב: זמזום, צפירה רחוקה, ציפורים ביום וצרצרים בלילה */
+let hum=null,aT=4;
+function engine(a,b,d,v){try{const o=ac.createOscillator(),g=ac.createGain(),q=ac.createBiquadFilter(),t=ac.currentTime;o.type='sawtooth';o.frequency.setValueAtTime(a,t);o.frequency.linearRampToValueAtTime(b,t+d);q.type='lowpass';q.frequency.value=420;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q).connect(g).connect(ac.destination);o.start();o.stop(t+d)}catch(e){}}
+function amb(){const on=S.amb&&S.snd&&ac&&!document.hidden;if(on&&!hum)try{const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let x=0;for(let i=0;i<d.length;i++){x=(x+(Math.random()*2-1)*.03)/1.012;d[i]=x*2.2*Math.min(1,i/9e3,(d.length-i)/9e3)}const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;q.type='lowpass';q.frequency.value=520;g.gain.value=.05;s.connect(q).connect(g).connect(ac.destination);s.start();hum={s,g}}catch(e){}
+ if(!on&&hum){try{hum.s.stop()}catch(e){}hum=null}}
+function ambT(dt){if(!hum){if(ac)amb();return}if(!S.snd||!S.amb)return amb();if(tab!=='cash'||(aT-=dt)>0)return;aT=4+Math.random()*7;const n=tod()==='n',z=Math.random();
+ if(n)for(let i=0;i<5;i++)setTimeout(()=>snd(4300,.05,.006),i*85);else if(z<.62||S.home<3)for(let i=0;i<3+Math.random()*4;i++)setTimeout(()=>snd(2600+Math.random()*1500,.07,.009),i*110);
+ if(!n&&z>.8&&S.home>2){snd(410,.22,.012);snd(520,.22,.012)}}
+const KEY='agora-exit-v1';
+function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function away(s){if(s<60)return;s=Math.min(s,28800+14400*S.fs[7]);const v=net()*s;if(v>0){earn(v);dlg(`<h2>חזרת! התגעגענו</h2><p>כשלא היית פה נכנסו ${f(v)}, אחרי שכבר שילמנו את החשבונות.</p><button class="buy" data-d="x">יופי, לקופה</button>`)}}
+let last=performance.now(),dT=0,sT=0;
+function loop(t){const dt=Math.min(1,(t-last)/1000);last=t;const open=$('ov').style.display==='grid';if(!open)step(dt);
+ life(dt);ambT(dt);if(S.wm&&!open){const m=S.wm;S.wm='';dlg(`<h2>הקרב השבועי נגמר</h2><p>${esc(m)}</p><button class="buy" data-d="x">לשבוע החדש</button>`)}
+ if((ct-=dt)<=0)combo=0;const m=1+Math.min(4,Math.floor(combo/10))*.5,c=$('combo');c.style.visibility=m>1?'visible':'hidden';st(c,`רצף פי ${m}`);
+ if(gT&&!open){if((gT-=dt)<=0){gT=0;endBet()}}
+ if(view()==='biz')for(const i of vis()){const u=$('b'+i)?.querySelector('u');if(u)u.style.transform=`scaleX(${mgd(i)&&cyc(i)<.35?1:Math.max(0,S.pr[i])})`}
+ if(!open){if(ev==null){if(S.u[0]&&(evT-=dt)<=0){ev=pick(evOk());evL=45;st($('msgt'),EV[ev][1]);$('msg').style.display='flex';snd(990,.15)}}else if((evL-=dt)<=0)evEnd();
+ if(pL){if((pL-=dt)<=0){pL=0;pT=60;$('pita').style.display='none'}}else if(S.u[0]&&tab==='cash'&&(pT-=dt)<=0){pL=11;const p=$('pita');if(!p.dataset.o)p.dataset.o=p.innerHTML;p.innerHTML=hol()>=0?htPic(hol()):p.dataset.o;p.style.display='block';p.style.left=(8+Math.random()*68)+'%';p.style.top=(20+Math.random()*20)+'%'}}
+ if((dT+=dt)>.15){dT=0;draw()}if((sT+=dt)>5){sT=0;save()}
+ requestAnimationFrame(loop)}
+let hid=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();amb();hid=Date.now()}else if(hid){away((Date.now()-hid)/1000);hid=0;last=performance.now()}});
+function start(d){let o=load(d);if(!o)try{o=load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+ if(o)S=o;if(S.pend){S.cash+=S.pend;S.pend=0}if(S.reset){S.reset=0;save();dlg(`<h2>המשחק עבר לסכומים אמיתיים</h2><p>דוכן ראשון ב-1,800 ₪, דירות במחירי 2026, ואקזיט בערך במיליארד. לכן מתחילים מחדש. השם ופריטי הנוסטלגיה נשמרו, ועוד 15 גוגואים מתנה.</p><button class="buy" data-d="x">יאללה, מהתחלה</button>`)}else away((Date.now()-S.last)/1000);draw();requestAnimationFrame(t=>{last=t;loop(t)})}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

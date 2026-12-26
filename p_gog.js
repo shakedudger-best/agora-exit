@@ -1,0 +1,1 @@
+const gogS='<svg viewBox="0 0 38 46" aria-hidden="true"><path d="M19 1q17 12 16 26-2 18-16 18T3 27Q2 13 19 1z" fill="#8a4f1d"/><path d="M19 1Q6 14 7 28q1 12 9 16Q3 42 3 27 2 13 19 1z" fill="#6b3a0f"/><path d="M19 3q5 20 0 41" stroke="#5a2f0b" stroke-width="2.500" fill="none"/><path d="M25 12q5 7 4 14" stroke="#d59a55" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
